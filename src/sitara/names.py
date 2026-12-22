@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass
 from functools import cache
 from importlib import resources
+from zlib import crc32
 
 from .text import is_arabic, key
 
@@ -44,18 +45,23 @@ TITLE = words("""الدكتور الدكتوره دكتور دكتوره الا�
     اسمي اسمه اسمها البروفيسور الكابتن د م أ أ.د mr mrs ms miss dr prof professor eng engr sir madam""")
 FEMALE_TITLE = words("الدكتوره دكتوره الاستاذه استاذه المهندسه السيده الاخت الشيخه اسمها الموظفه العميله المريضه الطالبه المستاجره ام بنت mrs ms miss")
 ROLE = words("""الموظف الموظفه العميل العميله المريض المريضه المستاجر المستاجره الطالب الطالبه المدير المديره المدعو المدعوه المؤجر
-    زميلي زميلتي صديقي صديقتي اخوي اخي اختي ولدي ابني بنتي ابنتي زوجي زوجتي عمي عمتي خالي خالتي جاري جارتي امي ابوي انا اني
+    اخو اخت زوج زوجه ابنه ولد خال خاله عم عمه صديق صديقه زميل زميله الحارس المعلم المعلمه المحاسب المحاسبه الممرض الممرضه السكرتيره المشرف
+    المشرفه المراجع المراجعه العامل العامله السائقه المواطن المواطنه المقيم النقيب العقيد الرائد اللواء الكاتب الطبيب الطبيبه الباحث الباحثه
+    المتقدم المتقدمه المرشح المرشحه الضيف الراكب المرسل الوالد الوالده زميلي زميلتي صديقي صديقتي اخوي اخي اختي ولدي ابني بنتي ابنتي زوجي زوجتي عمي عمتي خالي خالتي جاري جارتي امي ابوي انا اني
     ابو ام ابا ابي باسم يا عزيزي عزيزتي الاسم المستفيد السائق المندوب المحامي المقاول الكفيل حق مع عند
     dear hi hey hello name named patient guest tenant client customer colleague friend manager teacher driver doctor
     brother sister son daughter wife husband cc attn contact from to by with and for ask tell told met call""")
 OPEN_LATIN = words("dear hi hey hello name named patient guest tenant client customer colleague cc attn")
 TITLE_BEFORE_NAME = words("السيد السيده باسم الشيخ الشريف القاضي الخطيب")  # titles that are also names: a title when a name follows
-LOWER_WORDS = words("said rehab lama nada martin salem rose grace faith dean dale")  # only a name with a capital letter
+LOWER_WORDS = words("""said rehab lama nada martin salem rose grace faith dean dale grant drew frank jack robin tiffany mercy cherry dawn
+    crystal amber heather hazel misty penny sandy sunny rocky buddy basil angel lance miles chase chance pierce wade norm gene duke earl carol
+    marina gloria florence sage iris jade pearl opal melody harmony destiny trinity autumn stuart clay reed cliff glen heath forest woody
+    dusty randy rusty chuck skip buck hans pascal julia ruby swift kotlin perl anand prakash asha maya usha varun""")  # only a name with a capital letter
 JOIN = words("بن بنت ابن آل bin bint ibn abu al el de dela del la van von der da dos san st")
 # "علي" is a name, and also "on me". After these words it is the second.
 ON_ME = words("""رد ردت ردوا يرد ترد سلم اتصل دخل طلع زعل يجب لازم واجب صعب سهل حرام غصب يطلع تطلع مر حسبت انخصم خصم خصموا يخصم سجلوا تاخر
-    تاخرت ضحك كذب عتب يعز تعز وصلني حق دين باقي ما لا ليس اللي الذي التي فرض يطلب صار ارد يصرف""")
-SPEAKS = words("said says asked asks told tells called calls wants needs wrote sent replied joined left thinks agreed will is was has and")
+    تاخرت اقترح اقترحت طلب عرض اشر قل قال وفر يوفر عندي لي ضحك كذب عتب يعز تعز وصلني حق دين باقي ما لا ليس اللي الذي التي فرض يطلب صار ارد يصرف""")
+SPEAKS = words("said says asked asks told tells called calls wants needs wrote sent replied joined left thinks agreed will is was has")
 PLACE_BEFORE = words("""النبي الرسول سيدنا الملك الملكه الامير الاميره الامام جامعه بجامعه مستشفى بمستشفى مطار بمطار مدرسه مسجد جامع شركه بنك مصرف مؤسسه مدينه
     محل مطعم حديقه ميدان ملعب نادي معرض برج king queen prince princess saint lake mount port san fort university ibn""")
 PLACE_AFTER = words("""university hospital airport street road avenue bank school college mosque city district inc ltd llc group company
@@ -67,7 +73,7 @@ Alan Turing|Florence Nightingale|Albert Einstein|Isaac Newton|Marie Curie|Ada Lo
 Elon Musk|William Shakespeare|Jane Austen|Charles Dickens|George Washington|Abraham Lincoln|Nelson Mandela|Martin Luther King
 Mahatma Gandhi|Leonardo da Vinci|Naguib Mahfouz|Khalil Gibran|Kahlil Gibran|Ibn Battuta|Ibn Khaldun|Omar Khayyam|Agatha Christie""".replace("\n", "|").split("|"))
 
-NOT_NAMES = words("""aws i the a an it he she we you they this that my your our his her their is are was am be not no yes ok please thanks thank regards
+NOT_NAMES = words("""وجود بوجود روي روى رايت سكوت بقول اذا نسبا رضاعا شيخنا دليل بني لي له لك لنا به بي سعاده رييس رييسه بريدي ايميلي بارك هاني aws i the a an it he she we you they this that my your our his her their is are was am be not no yes ok please thanks thank regards
     best kind warm sincerely yours dear hi hello hey sir madam team all everyone hiring customer support manager hr admin service sales
     monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november
     december riyadh jeddah dammam khobar mecca makkah medina madinah dubai qatar kuwait bahrain oman saudi arabia egypt london paris
@@ -88,7 +94,7 @@ NOT_NAMES = words("""aws i the a an it he she we you they this that my your our 
     رقم رقمه رقمها رقمي جوال جواله جوالها هاتف بريد عنوان هويه اقامه والله يعني طيب شكرا مرحبا اهلا سلام السلام عليكم صباح مساء""")
 
 WORD = re.compile(
-    r"عبد ال[ء-ي]+|(?:نور|صلاح|علاء|عز|سيف|شمس|بهاء|جمال|حسام|محي|تقي|ضياء|عماد|فخر|كمال|خير|شهاب|ناصر) الدين|ضيف الله|[ء-ي]+"
+    r"عبد ال[ء-ي]+|(?:نور|صلاح|علاء|عز|سيف|شمس|بهاء|جمال|حسام|محي|تقي|ضياء|عماد|فخر|كمال|خير|شهاب|ناصر) الدين|(?:رفيق|نور|سيف|شمس|عز|شفيق|نظر|فخر|رشيد) الإسلام|ضيف الله|[ء-ي]+"
     r"|\b[Aa]bd(?:[aeu]l)?[ -](?:[AaEe]l[ -]?)?[A-Z][a-z]+|\b(?:[AaEe]l|AL|EL)[ -][A-Z][A-Za-z]+"
     r"|\b(?:O|D)'[A-Z][a-z]+|[A-Za-zÀ-ÖØ-öø-ɏ]+"
 )
@@ -116,7 +122,9 @@ class Word:
             return False
         if not self.arabic and self.text.isupper() and len(self.text) <= 3:
             return False  # AWS, not Aws
-        return self.arabic or self.text[0].isupper() or (len(self.text) >= 4 and self.key not in LOWER_WORDS)
+        if self.arabic or self.text[0].isupper():
+            return True  # without a capital, an English surname is usually a word: reed, weaver, wells
+        return len(self.text) >= 4 and self.key not in LOWER_WORDS and self.known.group != "western-family"
 
     @property
     def title_case(self) -> bool:
@@ -153,9 +161,11 @@ def _split(text: str) -> list[Word]:
                 if rest.startswith("ل") and front.endswith("ل") and (hit := known.get("ا" + key(rest))):
                     entry, glued = hit, cut  # "for the X": the article lost its first letter
                     break
-                if hit := known.get(key(rest)):
+                if key(rest) not in NOT_NAMES and (hit := known.get(key(rest))):
                     entry, glued = hit, cut
                     break
+        if entry is None and arabic and raw.endswith((" الدين", " الإسلام", " الله")):
+            entry = Known(10**6 + crc32(key(raw).encode()), "man", False, raw, "")  # "نور الدين", "رفيق الإسلام"
         near = bool(found) and GAP.fullmatch(text[last:start]) is not None
         found.append(Word(start + glued, end, raw[glued:], key(raw[glued:]), arabic, entry, near and not glued, glued))
         last = end
@@ -169,6 +179,16 @@ def _unknown_ok(w: Word) -> bool:
     if w.arabic:
         return not w.text.startswith(("ال", "لل", "وال", "بال")) or NISBA.match(w.text) is not None
     return w.text[0].isupper() and (len(w.text) < 2 or not w.text.isupper() or len(w.text) > 3)
+
+
+INITIAL = re.compile(r"(?<![\w.])[A-Z]\. ?(?=[A-Z][a-z]{2})([A-Z][a-z]+)")
+
+
+def _labelled(text: str, ws: list[Word], i: int) -> bool:
+    """Does this name begin a field or a line, or follow a title?"""
+    while i and ws[i].joined:
+        i -= 1
+    return re.search(r"(?:^|[:\n|])\s*$", text[max(0, ws[i].start - 4) : ws[i].start]) is not None or (i > 0 and ws[i - 1].key in TITLE)
 
 
 def _first_name_shape(w: Word) -> bool:
@@ -188,13 +208,13 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
             return ""
         between = text[ws[i - 1].end : ws[i].start - ws[i].glued]
         word = ws[i - 1].key
-        if word.startswith("و") and word[1:] in TITLE | ROLE:
+        if word not in TITLE | ROLE and word[:1] in "وفبلك" and word[1:] in TITLE | ROLE:
             word = word[1:]
         return word if re.fullmatch(r"[ \t]*[.:،,]?[ \t]*[\"'«“]?", between) else ""
 
     def blocked(i: int) -> bool:
         j = i
-        while j > max(0, i - 6) and ws[j].near and (ws[j - 1].known or ws[j - 1].key in JOIN):
+        while j > max(0, i - 6) and ws[j].near and ws[j - 1].key not in PLACE_BEFORE and (ws[j - 1].known or ws[j - 1].key in JOIN):
             j -= 1
         before = ws[j - 1].key if j > 0 and (ws[j].near or ws[j].glued) else ""
         k = i
@@ -212,13 +232,15 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
             off[i] = True
         elif w.known and (w.strong or w.key in seen):
             w.name = True
+        elif (w.key in PLACE_BEFORE or w.key in PLACE_AFTER) and before not in TITLE:
+            continue
         elif w.known and w.key in NOT_NAMES:
             continue
         elif w.key in TITLE_BEFORE_NAME and i + 1 < len(ws) and ws[i + 1].near and (ws[i + 1].known or ws[i + 1].key in TITLE):
             off[i] = True
         elif w.known and (before in TITLE or before in ROLE):
             w.name = w.title_case
-        elif w.known and not w.arabic and w.title_case and i and before and before not in {"in", "of", "the", "on", "at", "this", "last", "next"}:
+        elif w.known and not w.arabic and w.title_case and not w.known.group.endswith("family") and i and before and before not in {"in", "of", "the", "on", "at", "this", "last", "next"}:
             w.name = w.key not in NOT_NAMES and not text[max(0, w.start - 8) : w.start].rstrip().endswith((".", "!", "?", ":"))
         elif not w.known and _unknown_ok(w):
             bare_letter = len(before) == 1 and "." not in text[w.start - 2 : w.start]  # "م" alone is not a title, "م." is
@@ -232,6 +254,13 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
             n = ws[i + 1] if i + 1 < len(ws) and ws[i + 1].near else None  # "Grace Whitmore": a listed first name, then any capital
             w.name = n is not None and not n.arabic and n.title_case and (n.known is not None or _unknown_ok(n)) and n.key not in NOT_NAMES
             w.name = w.name or (n is not None and n.key in SPEAKS and w.key not in LOWER_WORDS - {"grace", "dean", "dale", "rose", "faith"})
+    for i in range(1, len(ws) - 1):  # "grace dela cruz", "نور بنت حسن": two listed names tied together are a name in any case
+        if ws[i].key in JOIN and ws[i].near and ws[i + 1].near and ws[i - 1].known and ws[i + 1].known and not off[i - 1]:
+            ws[i - 1].name = ws[i].name = ws[i + 1].name = ws[i].joined = ws[i + 1].joined = True
+    for m in INITIAL.finditer(text):  # "L. Whitfield"
+        for w in ws:
+            if w.start == m.start(1) and _unknown_ok(w):
+                w.name = True
     _introductions(text, ws)
     _spread(text, ws, off)
     return _parts(ws)
@@ -307,15 +336,20 @@ def _spread(text: str, ws: list[Word], off: list[bool]) -> None:
                     n.name = n.joined = True
                 elif same_script and n.arabic and NISBA.match(n.text) and n.key not in NOT_NAMES:
                     n.name = n.joined = True
+                elif same_script and n.arabic and n.text.startswith("ال") and n.key not in NOT_NAMES and _labelled(text, ws, i):
+                    n.name = n.joined = True  # "Landlord: Abdulmohsen Alrajeh". In running text this would be an ordinary noun.
                 elif same_script and not n.arabic and w.title_case and _unknown_ok(n) and len(n.text) > 1:
                     n.name = n.joined = True
             elif j < len(ws) and ws[j].near and ws[j].name:
                 ws[j].joined = True
-            if i and w.near and not ws[i - 1].name and ws[i - 1].known and not off[i - 1] and ws[i - 1].arabic == w.arabic and ws[i - 1].title_case:
+            if i and w.near and not ws[i - 1].name and ws[i - 1].known and not off[i - 1] and ws[i - 1].key not in NOT_NAMES and ws[i - 1].arabic == w.arabic and ws[i - 1].title_case:
                 ws[i - 1].name = w.joined = True
             if i > 1 and w.near and ws[i - 1].near and ws[i - 1].key in JOIN and ws[i - 2].known and not off[i - 2] and ws[i - 2].title_case:
                 ws[i - 2].name = ws[i - 1].name = ws[i - 1].joined = w.joined = True  # "Adel bin Fahad"
             before = ws[i - 1] if i and w.near else None  # "Rodel Bautista", "أسيل الغامدي": an unlisted first name, then a sure family name
+            if before and not w.arabic and w.strong and w.title_case and not w.joined and not before.known and not before.arabic and _first_name_shape(before):
+                if not re.search(r"(?:^|[.!?:\n\"“(*-])\s*$", text[max(0, before.start - 8) : before.start]):
+                    before.name = w.joined = True  # "Copy Waqas Ahmed": not when the unlisted word opens the sentence
             sure_family = w.known is not None and w.known.group.endswith("family") and not w.known.everyday
             if before and sure_family and not w.joined and not before.known and before.arabic == w.arabic and _first_name_shape(before):
                 before.name = w.joined = True
@@ -324,7 +358,7 @@ def _spread(text: str, ws: list[Word], off: list[bool]) -> None:
                     there = b if a == i else a
                     other = ws[there]
                     gap = text[ws[a].end : ws[b].start]
-                    if other.known and not other.name and not off[there] and other.title_case and re.fullmatch(r"\s*[،,/&]?\s*و?|\s*[,/&]\s*", gap):
+                    if other.known and not other.name and not off[there] and other.title_case and other.key not in NOT_NAMES and re.fullmatch(r"\s*(?:[،,/&]\s*و?|\sو)|\s*[,/&]\s*", gap):
                         other.name = other.arabic == w.arabic
         sure = {w.key for w in ws if w.name and w.key not in JOIN}
         for i, w in enumerate(ws):

@@ -16,7 +16,7 @@
 ~أمل | Amal
 منى | Mona Muna
 ~هدى | Huda Hoda
-لطيفة لطيفه | Latifah Latifa
+~لطيفة ~لطيفه | Latifah Latifa
 منيرة منيره | Munirah Munira Muneera
 ~حصة | Hessa Hissah Hussah
 ~الجوهرة ~جوهرة | Aljohara Aljawhara Jawhara
@@ -25,7 +25,7 @@
 ~عبير | Abeer Abir
 غادة | Ghada Ghadah
 لينا | Lina Leena
-دينا | Dina Deena
+~دينا | Dina Deena
 رنا | Rana
 رانيا | Rania Ranya
 ريما | Rima Reema
@@ -116,7 +116,7 @@
 إسراء اسراء | Esraa Israa
 ~شذى | Shatha Shaza
 رشا | Rasha
-هبة هبه | Heba Hiba
+~هبة ~هبه | Heba Hiba
 ~دعاء | Doaa Duaa
 مروة مروه | Marwa Marwah
 ~آية ~ايه ~اية | ~Aya Ayah
@@ -146,7 +146,7 @@
 خولة خوله | Khawla Khawlah
 ~رجاء | Rajaa
 ~زينة | Zeina
-سناء | Sanaa
+سناء | Sanaa Sana
 سهام | Siham Seham
 سهى | Suha
 شادن | Shaden
@@ -409,7 +409,7 @@
 شوقي | Shawki Shawqi
 ~صابر | Saber Sabir
 صبحي | Sobhi
-عبده | Abdo Abdu
+~عبده | Abdo Abdu
 عزت | Ezzat
 فتحي | Fathi Fathy
 مجدي | Magdy Majdi
@@ -438,6 +438,18 @@
 مؤمن | Moamen Momen
 نائل | Nael
 وجيه | Wagih
+بخيت | Bakhit
+مرزوق | Marzouq Marzouk
+~مبروك | Mabrouk
+جمعان | Jumaan
+عايد | Ayid
+عبدالواحد | Abdulwahid
+عبدالمطلب | Abdulmuttalib
+فرحات | Farhat
+قيس | Qais Kais
+كنعان | Kanaan
+محي | Mohi
+هيف | Haif
 
 [family]
 القحطاني | Alqahtani Qahtani Alkahtani Kahtani
@@ -808,6 +820,724 @@
 كوامي | Kwame
 تشينوا | Chinua Chidi
 غابرييلا | Gabriela Gabriella
+جيروم | Jerome
+سنيها | Sneha
+وقاص | Waqas
+راميل | Ramil
+| Jayden
+| Aiden
+| Logan
+| ~Mason
+| Caleb
+ناثان | Nathan
+| Dylan
+| Connor
+أوين | Owen
+آيزاك | Isaac
+جوشوا | Joshua
+آرون | Aaron
+أدريان | Adrian
+ألبرت | Albert
+| Alfred
+آرثر | Arthur
+| ~Austin
+| Barry
+| Bernard
+| Bradley
+بروس | Bruce
+| Calvin
+كاميرون | Cameron
+| Clive
+| Colin
+| Craig
+| Curtis
+| Damian
+| Darren
+دينيس | Dennis
+| Derek
+| Dominic
+دونالد | Donald
+| Douglas
+| Duncan
+| Dwight
+| Edgar
+| Edmund
+| Elliot
+| Elliott
+| Ernest
+| Eugene
+فيليكس | Felix
+فرناندو | Fernando
+فرانسيس | Francis
+| Francisco
+فرانك | Frank
+| Fred
+| Frederick
+| Gavin
+| Gerald
+| Gerard
+| Gilbert
+| Glenn
+غوردون | Gordon
+| Graham
+| Greg
+غريغوري | Gregory
+| Harold
+| Harvey
+| Howard
+| Hugh
+| Hugo
+إيان | Ian
+| Jared
+| Jay
+جيريمي | Jeremy
+| Jesse
+| Joel
+| ~Jordan
+| Jorge
+جوليان | Julian
+كيث | Keith
+كينيث | Kenneth
+| Kurt
+| Kyle
+لورنس | Lawrence
+| Leo
+| Leon
+| Leonard
+| Lloyd
+| Manuel
+ماركوس | Marcus
+| Marcel
+ماريو | Mario
+| Mathew
+| Maurice
+| Maximilian
+| Melvin
+| Neil
+| Norman
+أوسكار | Oscar
+| Otto
+فيليب | Philip
+| Phillip
+| Ralph
+| Randall
+ريموند | Raymond
+| Reginald
+روجر | Roger
+| Roland
+روي | Roy
+| Russell
+شون | Sean
+| Sergio
+| Shaun
+| Shawn
+| Sidney
+| Spencer
+| Stanley
+ستيفان | Stefan
+| Terence
+| Terry
+| Theodore
+| Todd
+| Travis
+| Trevor
+| Tyler
+| Vernon
+فيكتور | Victor
+فنسنت | Vincent
+والتر | Walter
+| Warren
+| Wayne
+| Wesley
+| Xavier
+| Zachary
+أبيغيل | Abigail
+| Agnes
+ألكسندرا | Alexandra
+أليسيا | Alicia
+| Alison
+| Allison
+أميليا | Amelia
+إيمي | Amy
+أندريا | Andrea
+| Annette
+| ~April
+| Audrey
+آفا | Ava
+بياتريس | Beatrice
+| Bethany
+| Betty
+| Beverly
+| Bianca
+| Bonnie
+بريندا | Brenda
+| Bridget
+| Brittany
+| Camila
+| Camille
+كارلا | Carla
+كارمن | Carmen
+| Carrie
+| Cassandra
+| Cecilia
+| Celine
+| Chelsea
+كلوي | Chloe
+سيندي | Cindy
+كلارا | Clara
+كلوديا | Claudia
+| Colleen
+| Courtney
+| ~Crystal
+سينثيا | Cynthia
+| Danielle
+| Daphne
+| ~Dawn
+| Deborah
+| Debra
+| Denise
+| Dolores
+| Dorothy
+| Edith
+| Eileen
+| Elaine
+| Eleanor
+إيلا | Ella
+إيلين | Ellen
+| Eloise
+| Erica
+| Erika
+| Erin
+إستر | Esther
+إيفا | Eva
+إيفلين | Evelyn
+فيونا | Fiona
+| ~Florence
+| Frances
+| Gemma
+| Gina
+| Giulia
+غلوريا | Gloria
+| Gwen
+| Heather
+| Heidi
+| ~Holly
+| Imogen
+إنغريد | Ingrid
+إيرين | Irene
+| ~Iris
+| Isla
+| ~Ivy
+جاكلين | Jacqueline
+جانيت | Janet
+| Janice
+جاسمين | Jasmine
+| Jeanette
+| Jill
+جوان | Joan
+| Joanna
+| Joanne
+| Josephine
+| Judith
+| Judy
+| ~June
+| Kathleen
+| Kimberly
+| Kirsten
+| Lena
+| Leslie
+| Lillian
+ليلي | Lily
+| Lindsay
+| Lorraine
+لويز | Louise
+ليديا | Lydia
+| Lynn
+| Madeleine
+ماديسون | Madison
+| Marcia
+| Marianne
+| Marilyn
+مارينا | Marina
+| Marjorie
+مارثا | Martha
+| Matilda
+| Maureen
+ميا | Mia
+| Mildred
+| Miranda
+| Miriam
+| Molly
+مونيكا | Monica
+| Monique
+| Naomi
+نيكول | Nicole
+نينا | Nina
+| Norma
+| ~Olive
+باميلا | Pamela
+باتريشيا | Patricia
+باولا | Paula
+| Pauline
+| Penelope
+| Phoebe
+| Rachael
+| Regina
+| Renee
+| Rhonda
+ريتا | Rita
+| Roberta
+| ~Rosemary
+| ~Ruby
+روث | Ruth
+سابرينا | Sabrina
+سامانثا | Samantha
+شارون | Sharon
+| Sheila
+| Sherry
+| Shirley
+سيمون | Simone
+| Stella
+| ~Summer
+سيلفيا | Sylvia
+| Tanya
+| Tara
+تيفاني | Tiffany
+تينا | Tina
+| Tracy
+| Ursula
+فاليري | Valerie
+فانيسا | Vanessa
+| Vera
+فيرونيكا | Veronica
+فيفيان | Vivian
+| Wendy
+| Yolanda
+| Yvonne
+زوي | Zoe
+| Aarav
+أبهيشيك | Abhishek
+| Aditya
+أجاي | Ajay
+| Akash
+| Akshay
+| Anand
+| Aniket
+أنيتا | Anita
+| Anjana
+| Ankit
+| Ankita
+| Anupam
+| Aparna
+| Aravind
+| Arvind
+آشا | Asha
+أشوك | Ashok
+| Ashwin
+| Bhavna
+| Chandra
+| Chetan
+دينيش | Dinesh
+| Ganesh
+| Gaurav
+| Geeta
+| Girish
+| Gopal
+| Govind
+| Harish
+| Harpreet
+| Isha
+| Jaspreet
+| Jyoti
+| Kamala
+كارتيك | Karthik
+| Kishore
+كريشنا | Krishna
+| Lalit
+| Lata
+ماهيش | Mahesh
+مانيش | Manish
+مانوج | Manoj
+مينا | Meena
+ميرا | Meera
+موهان | Mohan
+موكيش | Mukesh
+| Naresh
+نافين | Naveen
+| Nikhil
+نيشا | Nisha
+| Nitin
+| Pankaj
+| Parvati
+براديب | Pradeep
+براكاش | Prakash
+| Pramod
+| Prasad
+| Prashant
+| Preeti
+راكيش | Rakesh
+| Ranjit
+ريخا | Rekha
+| Ritu
+| Rohan
+روهيت | Rohit
+| Sachin
+سانديب | Sandeep
+| Sangeeta
+| Santosh
+| Sarita
+| Satish
+| Shankar
+| Shilpa
+| Shreya
+| Shyam
+| Siddharth
+| Smita
+| Srinivas
+| Subhash
+| Sudha
+| Sudhir
+| Sumit
+| Surya
+| Swati
+| Tejas
+| Uma
+| Usha
+| Varun
+| Venkat
+| Vidya
+| Vikas
+| Vinay
+فينود | Vinod
+| Vishal
+فيفيك | Vivek
+| Yogesh
+| Aamir
+| Abid
+| Adeel
+| Afzal
+| Aftab
+| Ahsan
+| Akhtar
+| Altaf
+عارف | Arif
+| Arshad
+| Asad
+| Asghar
+| Ashfaq
+آصف | Asif
+| Atif
+| Ayub
+أزهر | Azhar
+| Babar
+| ~Danish
+| Ejaz
+| Faheem
+| Faizan
+فاروق | Farooq
+| Fazal
+| Habibur
+| Hafeez
+| Hammad
+| Haroon
+| Iftikhar
+| Ikram
+| Imtiaz
+| Inam
+| Ishaq
+| Ishtiaq
+| Jahangir
+جاويد | Javed
+جنيد | Junaid
+| Kabir
+| Kashif
+| Khurram
+| Mahmudul
+| Majeed
+| Manzoor
+| Maqsood
+| Masood
+| Mizanur
+| Moin
+| Mubashir
+| Mudassar
+| Mujeeb
+| Munawar
+| Muzaffar
+| Nasreen
+| Nazia
+| Nazir
+| Noman
+| Parvez
+| Pervez
+| Qaiser
+| Rafiqul
+| Raheel
+| Rashida
+| Raza
+| Rehana
+رضوان | Rizwan
+| Rubina
+| Sadia
+| Saima
+| Sajid
+| Samina
+| Saqib
+| Sarfraz
+| Shabana
+| Shafiq
+| Shahbaz
+| Shahzad
+| Shakeel
+| Shamim
+| Sharjeel
+| Shazia
+| Shehzad
+سهيل | Sohail
+طاهر | Tahir
+| Talha
+| Tauseef
+| Usman
+| Wajid
+| Waqar
+| Wasim
+| Yasin
+| Zafar
+زاهد | Zahid
+| Zeeshan
+| Zia
+| Zulfiqar
+إيلين | Aileen
+| Alvin
+أنالين | Analyn
+| Angelito
+| Angelo
+| Antonette
+| Arlene
+| Arturo
+| Benjie
+| Carmela
+| Cesar
+| ~Cherry
+| Cristy
+| Danilo
+| Danica
+| ~Darwin
+| Dindo
+| Editha
+| Eduardo
+| Efren
+| Elmer
+إيمانويل | Emmanuel
+| Ernesto
+| Erwin
+| Evangeline
+| Ferdinand
+| Gerardo
+| Glenda
+| Imelda
+| Jaime
+| Janine
+| Jasper
+| Jenalyn
+| Jericho
+| Jerry
+| Jessa
+| Jomar
+| Joey
+| Jovelyn
+| Joven
+| Leonardo
+| Liezl
+| Liza
+| Lorna
+| Lourdes
+| Luis
+| Luz
+| Manny
+| Marlon
+| Marvin
+ماريبيل | Maribel
+| Marilou
+| Merlyn
+| Mylene
+| Nelia
+| Nestor
+| Noel
+| Noemi
+| ~Orlando
+| Ramon
+| Randy
+| Raul
+| Raymart
+| Regine
+| Reynaldo
+| Ricardo
+| Rico
+| Rizal
+| Roberto
+| Rodel
+| Rodolfo
+| Rogelio
+| Rolando
+| ~Romeo
+| Ronaldo
+| Ronnie
+| Rosario
+| Rowena
+| Ruel
+| Sheryl
+| Teodoro
+| Virgilio
+| Wilfredo
+| Abebe
+| Abena
+| Adaeze
+| Ade
+| Adebayo
+| Adwoa
+| Akosua
+| Amara
+| Ayodele
+| Babatunde
+| Bekele
+| Chika
+| Chinedu
+| Chioma
+| Dawit
+| Desta
+| Efua
+| Ekene
+| Emeka
+| Esi
+| Femi
+| Folake
+| Getachew
+| Ifeoma
+| Ifeanyi
+| Kagiso
+| Kelechi
+| Kofi
+| Kwabena
+| Lerato
+| ~Mercy
+| Mulugeta
+| Mwangi
+| Naledi
+| Ngozi
+| Nkechi
+| Nnamdi
+| Obinna
+| Olumide
+| Oluwaseun
+| Otieno
+| Sipho
+| Tadesse
+| Temitope
+| Tendai
+| Tesfaye
+| Thabo
+| Thandiwe
+| Tigist
+| Tunde
+| Uche
+| Wanjiru
+| Yaw
+| Zanele
+| Zola
+| Agnieszka
+| Aleksandra
+| Andrei
+| Andrzej
+| Anton
+| Astrid
+| Bjorn
+| Bogdan
+| Boris
+| Dagmar
+| Dimitar
+| Ekaterina
+| Elif
+| Emre
+| Fatih
+| Freya
+| Gustav
+| Hakan
+| Helga
+إيغور | Igor
+إيرينا | Irina
+| Ivana
+| Jakub
+| Joao
+| Johan
+| Johann
+| Jurgen
+| Katarzyna
+| Katya
+| Lars
+| Luiza
+| Magda
+| Maja
+| Marek
+| Marta
+| Matteo
+| Mikhail
+| ~Milan
+| Milos
+| Nadja
+ناتاليا | Natalia
+| Nikolai
+| Nils
+| Oksana
+| Olena
+| Paolo
+| Pavel
+| Petra
+| Piotr
+| Radoslav
+| ~Roman
+| Selin
+سيرغي | Sergei
+| Sergey
+| Sven
+| Svetlana
+| Tatiana
+| Thiago
+| Tomasz
+| Ugur
+| Viktor
+فلاديمير | Vladimir
+| Volkan
+| Wolfgang
+| Yulia
+| Zeynep
+| Akira
+| Aiko
+| Chiara
+| Daisuke
+| Eun
+| Haruka
+| Haruki
+| Jing
+| Jiho
+| Keiko
+| Kaito
+| Mei
+| Minh
+| Naoki
+| Phuong
+| ~Sakura
+| Satoshi
+| Seung
+| Soo
+| Takashi
+| Takeshi
+| Thanh
+| Tomoko
+| Xiao
+| Yoko
+| Yuto
+| Zhen
 
 [western-family]
 سميث | Smith
@@ -906,7 +1636,7 @@
 ~إسلام |
 تشودري | Chaudhry Choudhury Chowdhury
 ~إقبال | Iqbal
-رييس | Reyes
+| Reyes
 ~كروز | ~Cruz
 باوتيستا | Bautista
 راموس | Ramos
@@ -936,3 +1666,583 @@
 مينساه | Mensah
 بيريرا | Pereira Perera
 | D'Souza Desouza
+باتيل | Patil
+| Dizon
+| Sheikh
+صديقي | Siddiqui
+| Siddique
+| Mirza
+| Malhotra
+| Mehta
+| Shah
+| Joshi
+| Desai
+| Agarwal
+| Aggarwal
+| Banerjee
+| Mukherjee
+| Chatterjee
+| Chatterji
+| Dutta
+| Ghosh
+| Bose
+| Rao
+| Naidu
+| Pillai
+| Kapoor
+| Kapur
+| Khanna
+| Chopra
+| Bhatia
+| Saxena
+| Srivastava
+| Tiwari
+| Mishra
+| Pandey
+| Trivedi
+| Verma
+| Varma
+| Yadav
+| Chauhan
+| Thakur
+| Rathore
+| Jain
+| Kulkarni
+| Deshmukh
+| Deshpande
+| Jadhav
+| Pawar
+| Shetty
+| Hegde
+| Kamath
+| Bhat
+| Subramanian
+| Venkataraman
+| Venkatesh
+| Krishnan
+| Krishnamurthy
+| Ramanathan
+| Raman
+| Rajan
+| Nambiar
+| Varghese
+| Kurian
+| Thapa
+| Gurung
+| Tamang
+| Shrestha
+| Adhikari
+| Bhattarai
+| Magar
+| Alam
+| Baig
+| Bajwa
+| Bhutto
+| Chaudhary
+| Chaudhari
+| Farooqi
+| Gill
+| Hashmi
+| Hussaini
+| Janjua
+| Javaid
+| Kazmi
+| Kiani
+| Lodhi
+| Memon
+| Mughal
+| Naqvi
+| Niazi
+| Rajput
+| Rizvi
+| Sarwar
+| Shafi
+| Uddin
+| Warraich
+| Zaidi
+| Miah
+| Sarkar
+| Sarker
+| Mondal
+| Talukder
+| Biswas
+| Akter
+| Begum
+| Khatun
+| Sultana
+| Abad
+| Aguilar
+| Alcantara
+| Alonzo
+| Alvarez
+| Andrade
+| Arellano
+| ~Austria
+| Balagtas
+| Baltazar
+| Bernardo
+| Bondoc
+| Buenaventura
+| Cabrera
+| Calderon
+| Concepcion
+| Cordero
+| Corpuz
+| Cortez
+| Guzman
+| Delgado
+| Diaz
+| Domingo
+| Enriquez
+| Espinosa
+| Estrada
+| Evangelista
+| Flores
+| Gutierrez
+| Ignacio
+| Javier
+| Jimenez
+| Lacson
+| Legaspi
+| Lim
+| Lorenzo
+| Lozano
+| ~Luna
+| Macaraeg
+| Magno
+| Malonzo
+| Manalo
+| Mangubat
+| Marquez
+| ~Medina
+| Mercado
+| Molina
+| Morales
+| Navarro
+| Ocampo
+| Ortega
+| Ortiz
+| Pacheco
+| Padilla
+| Pangilinan
+| Pascual
+| Peralta
+| Perez
+| Pineda
+| Quiambao
+| Ramirez
+| Rivera
+| Robles
+| Romero
+| Rosales
+| Salazar
+| ~Salvador
+| Samson
+| ~Santiago
+| Sarmiento
+| Soriano
+| Suarez
+| Tolentino
+| Valdez
+| Valencia
+| Vargas
+| Vasquez
+| Velasco
+| Vergara
+| ~Villa
+| Vicente
+| Zamora
+| Abbott
+| Armstrong
+| Atkinson
+| Bailey
+| Baldwin
+| Barker
+| Barnes
+| Barrett
+| Bates
+| Beck
+| Benson
+| ~Berry
+| ~Bishop
+| ~Black
+| Blackwell
+| Blake
+| Bowman
+| Boyd
+| Bradford
+| Brady
+| Brennan
+| Brooks
+| Buchanan
+| Burke
+| Burns
+| Burton
+| Butler
+| Byrne
+| Caldwell
+| Carlson
+| Carpenter
+| Carroll
+| Carr
+| Carver
+| Chambers
+| Chandler
+| Chapman
+| Christensen
+| Coleman
+| Connolly
+| Cole
+| Crawford
+| Cunningham
+| Curry
+| Dalton
+| Daniels
+| Dawson
+| Dean
+| Dixon
+| Donovan
+| Doyle
+| Drake
+| Duffy
+| Dunn
+| Eaton
+| Ellis
+| Erickson
+| Farrell
+| Ferguson
+| Finch
+| Fitzgerald
+| Fitzpatrick
+| Fleming
+| Fletcher
+| ~Ford
+| Foster
+| Fowler
+| ~Fox
+| Franklin
+| Fraser
+| Freeman
+| Frost
+| Fuller
+| Gallagher
+| Gardner
+| Garner
+| Gibbs
+| Gibson
+| Gilmore
+| Goodman
+| Goodwin
+| Graves
+| Griffin
+| Griffith
+| Hale
+| ~Hall
+| Hamilton
+| Hammond
+| Hansen
+| Hanson
+| Harding
+| Hardy
+| Harper
+| Hart
+| Hartley
+| Hawkins
+| Hayes
+| Haynes
+| Higgins
+| Hodges
+| Hogan
+| ~Holland
+| Holloway
+| Holmes
+| Holt
+| Hopkins
+| Horton
+| ~Houston
+| Howe
+| Hubbard
+| Hudson
+| Hunt
+| ~Hunter
+| Hutchinson
+| Jacobs
+| Jenkins
+| Jennings
+| Jensen
+| Keller
+| Kennedy
+| Kerr
+| ~Knight
+| Lambert
+| ~Lane
+| Larson
+| Lawson
+| Lindqvist
+| Lindgren
+| ~Little
+| ~Long
+| Lowe
+| Lynch
+| Lyons
+| MacDonald
+| McDonald
+| McCarthy
+| McCoy
+| McKenzie
+| McLean
+| McMahon
+| Maguire
+| Malone
+| Manning
+| Marsh
+| Marshall
+| Matthews
+| Maxwell
+| Mcgregor
+| Meyer
+| Mills
+| Montgomery
+| Moran
+| Morgan
+| Mullen
+| Myers
+| Nash
+| Newman
+| Newton
+| Nichols
+| Nielsen
+| Nolan
+| Norris
+| Oakley
+| Olsen
+| Olson
+| Osborne
+| Owens
+| ~Page
+| Palmer
+| Patterson
+| Payne
+| Pearce
+| Pearson
+| Perkins
+| Perry
+| Porter
+| Potter
+| Powell
+| Pratt
+| Preston
+| ~Price
+| Pritchard
+| Quinn
+| Ramsey
+| Randolph
+| Reed
+| Reeves
+| Reid
+| Reynolds
+| Rhodes
+| ~Rice
+| Riley
+| Rodgers
+| Rowe
+| Sanders
+| Saunders
+| Schultz
+| Schwartz
+| ~Sharp
+| Shaw
+| Shelton
+| Shepherd
+| Sheppard
+| ~Short
+| Simmons
+| Simpson
+| Sinclair
+| Snyder
+| Steele
+| Stephens
+| Stevens
+| Stevenson
+| ~Stone
+| Strickland
+| Sutherland
+| Swanson
+| Sweeney
+| Tate
+| Townsend
+| Tucker
+| Underwood
+| Vaughan
+| Wade
+| Wagner
+| Wallace
+| Walsh
+| Walters
+| Warner
+| Watkins
+| Watson
+| Watts
+| Weaver
+| Webb
+| Weber
+| Webster
+| Welch
+| Wells
+| ~West
+| Wheeler
+| Whitaker
+| Whitehead
+| Whitfield
+| Whitmore
+| Wilkinson
+| Willis
+| Winters
+| Wolfe
+| Woodward
+| Yates
+| Adeyemi
+| Afolabi
+| Agyeman
+| Appiah
+| Asante
+| Balogun
+| Boateng
+| Danso
+| Diallo
+| Diop
+| Gebre
+| Haile
+| Kamau
+| Kariuki
+| Kimani
+| Mbeki
+| Mokoena
+| Moyo
+| Mutua
+| Ncube
+| Ndlovu
+| Nkosi
+| Nwosu
+| Oduya
+| Okeke
+| Oladipo
+| Omondi
+| Onyango
+| Osei
+| Owusu
+| Oyelaran
+| Sesay
+| Toure
+| Traore
+| Wanjiku
+| Zulu
+| Andersson
+| Bauer
+| Becker
+| Bianchi
+| Brandt
+| Dahl
+| Eriksson
+| Esposito
+| Fontana
+| Gomes
+| Gustafsson
+| Haas
+| Horvat
+| Jansen
+| Johansson
+| Karlsson
+| Klein
+| Kovac
+| Kowalski
+| Kozlov
+| Kruger
+| Larsen
+| Laurent
+| Lefebvre
+| Leroy
+| Lindberg
+| Lombardi
+| Martins
+| Mazur
+| Moreau
+| Moretti
+| Morozov
+| Neumann
+| Nilsson
+| Novak
+| Nowak
+| Nunes
+| Papadopoulos
+| Popov
+| Ribeiro
+| Ricci
+| Richter
+| Romano
+| Schäfer
+| Schulz
+| Sokolov
+| Sorensen
+| Svensson
+| Volkov
+| Vogel
+| Weiss
+| Wolf
+| Zimmermann
+| Demir
+| Kaya
+| Ozturk
+| Şahin
+| Sahin
+| Yildiz
+| Aydin
+| Choi
+| Chung
+| Chan
+| Cheung
+| Fang
+| Feng
+| Gao
+| Guo
+| Hashimoto
+| Hoang
+| Huang
+| Inoue
+| Ito
+| Jiang
+| Jung
+| Kang
+| Kato
+| Kimura
+| Kobayashi
+| Lai
+| Lam
+| Lau
+| Leung
+| Lin
+| Luo
+| Matsumoto
+| Mori
+| Nakamura
+| Ogawa
+| Pham
+| Phan
+| Saito
+| Sasaki
+| Sato
+| Shimizu
+| Shin
+| Song
+| ~Sun
+| Tang
+| Wong
+| Xie
+| Yamada
+| Yang
+| Yoon
+| Yoshida
+| Zhao
+| Zheng
+| Zhou
+| Zhu

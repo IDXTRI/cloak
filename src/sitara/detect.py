@@ -41,7 +41,7 @@ def entropy(text: str) -> float:
 # --- Secrets ----------------------------------------------------------------------------------------------------------
 TOKENS = re.compile(
     r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{30,}|glpat-[\w-]{16,}|(?:AKIA|ASIA)[0-9A-Z]{12,}|AIza[\w-]{25,}"
-    r"|xox[abeprs]-[\w-]{10,}|(?:sk|pk|rk)[-_][\w-]{16,}|hf_[A-Za-z0-9]{20,}|npm_[A-Za-z0-9]{20,}|SG\.[\w-]{16,}\.[\w-]{16,}"
+    r"|xox[abeprs]-[\w-]{10,}|(?:sk|pk|rk)[-_][\w-]{16,}|hf_[A-Za-z0-9]{20,}|hooks\.slack\.com/services/[\w/]{20,}|discord(?:app)?\.com/api/webhooks/[\w/-]{20,}|npm_[A-Za-z0-9]{20,}|SG\.[\w-]{16,}\.[\w-]{16,}"
     r"|eyJ[\w-]{8,}\.[\w-]{8,}(?:\.[\w-]+)?)(?![\w-])"
 )
 PRIVATE_KEY = re.compile(r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----[\s\S]*?(?:-----END (?:[A-Z]+ )*PRIVATE KEY-----|\Z)")
@@ -62,6 +62,9 @@ PLACEHOLDER = re.compile(
     r"|placeholder.*|none|null|true|false|undefined|string|str|required|optional|secret|password|token|[a-z_]+\(.*)$"
 )
 LONG_RANDOM = re.compile(r"(?<![\w/+.=-])[A-Za-z0-9_+/-]{24,}={0,2}(?![\w/+-])")
+TYPED_PASSWORD = re.compile(r"(?<![\w/.@:#-])[A-Za-z0-9#!@$%^&*_+~-]{8,40}(?![\w/@=:]|\.\w)")
+WIFI = re.compile(r"(?i)\bwi-?fi\b|واي ?فاي|الشبكة")
+CODE = re.compile(r"(?i)(?<!error )(?<!status )(?<!zip )(?<!promo )(?<!course )(?<!discount )(?<!country )(?<!area )(?<!postal )\bcode\b(?: \w+)?(?: is| هو|:)? ?(\d{4,8})(?![\w]|[.,]\d)")
 HASH_WORD = re.compile(r"(?i)(?:sha\d*|md5|hash|integrity|commit|checksum|digest|etag|uuid)\W{0,4}\w{0,8}\W{0,3}$")
 
 
@@ -79,6 +82,16 @@ def _secrets(t: str) -> Iterator[tuple[int, int]]:
             yield m.start(group), end
     for m in SPOKEN.finditer(t):
         yield from _spoken(t, m.end())
+    for m in TYPED_PASSWORD.finditer(t):
+        if all(re.search(p, m.group()) for p in ("[a-z]", "[A-Z]", r"\d", "[#!@$%^&*]")):
+            yield m.span()
+    yield from (m.span(1) for m in CODE.finditer(t))
+    for m in WIFI.finditer(t):  # the word "password" is often left out
+        line = t[m.end() : m.end() + 50].split("\n")[0]
+        for v in re.finditer(r"[A-Za-z0-9!@#$%^&*_-]{8,40}", line):
+            if re.search(r"\d", v.group()) and re.search(r"[A-Za-z]", v.group()):
+                yield m.end() + v.start(), m.end() + v.end()
+                break
     for m in LONG_RANDOM.finditer(t):
         v = m.group()
         mixed = re.search(r"\d", v) and re.search(r"[a-z]", v) and re.search(r"[A-Z]", v)
@@ -178,7 +191,7 @@ def _numbers(t: str) -> Iterator[tuple[str, int, int]]:
 
 # --- Places -------------------------------------------------------------------------------------------------------------
 _AR = r"[ء-ي]+"
-_HONOR = r"(?:الملك|الملكة|الأمير|الامير|الأميرة|الإمام|الامام|الشيخ|أبو|ابو|أبي|ابي|عبد|بن|ابن|أم|ام|خالد|عمر|عثمان|علي|طارق|سعد|زيد|صلاح)"
+_HONOR = r"(?:الملك|الملكة|الأمير|الامير|الأميرة|الإمام|الامام|الشيخ|أبو|ابو|أبي|ابي|عبد|بن|ابن|أم|ام|بني|وادي|جبل|عين|بئر|دار|باب|ذات|خالد|عمر|عثمان|علي|طارق|سعد|زيد|صلاح)"
 _STREET_NAME = rf"(?:رقم )?(?:\d+|(?:{_HONOR} )*{_AR}(?: بن {_AR}(?: {_AR})?)?)"
 NOT_ROAD = r"(?!الع?ودة|العودة|البحث|الخط[أا]|البريد|التطبيق|الموقع|البنك|المطار|السفر|واحد|طويل|ال?عام)"
 NUM = r"(?:رقم ?)?\d+[A-Za-zأ-ي]?(?![\w])"
@@ -188,20 +201,21 @@ STRONG_AR = [
     re.compile(r"(?<![ء-ي])((?:ص ?\. ?ب\.?|صندوق (?:ال)?بريد|(?:ال)?رمز (?:ال)?بريدي)(?: هو| رقم)?[ :]{0,3}\d{3,6})"),
 ]
 STREET_AR = re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:شارع|طريق|ممر|مجمع) {NOT_ROAD}{_STREET_NAME})")
-WEAK_AR = re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:(?:ال)?دور|(?:ال)?طابق|مكتب|غرفة|غرفه|برج|قطعة|وحدة|مدخل|رقم|خلف|بجوار|مقابل|قرب) (?:{NUM}|(?:ال)?(?:[أا]رضي|[أا]ول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن)))")
+WEAK_AR = re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:(?:ال)?دور|(?:ال)?طابق|مكتب|غرفة|غرفه|برج|قطعة|وحدة|مدخل|منزل|بيت|رقم|خلف|بجوار|مقابل|قرب) (?:{NUM}|(?:ال)?(?:[أا]رضي|[أا]ول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن))|(?:عمارة|عماره|برج|مجمع|مبنى|سكن) ال[ء-ي]+)")
 _CAP = r"(?:[A-Z][\w'.-]*|\d{1,3}(?:st|nd|rd|th))"
-_KIND = r"(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Lane|Ln\.?|Drive|Boulevard|Blvd\.?|Court|Ct\.?|Way|Close|Place|Square|Terrace|Crescent|Highway|Hwy|Gardens|Grove|Row|Mews|Walk|Heights)"
+_KIND = r"(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Lane|Ln\.?|Drive|Boulevard|Blvd\.?|Court|Ct\.?|Way|Close|Place|Square|Terrace|Crescent|Highway|Hwy|Gardens|Grove|Row|Mews|Walk|Heights|Gate|View|Hill|Quay|Rise|Parade|Circle|Loop|Alley)"
 STRONG_EN = [
     re.compile(rf"\b\d{{1,5}}[A-Za-z]?,? (?:{_CAP} ){{1,4}}{_KIND}(?![\w])"),
     re.compile(r"(?i)\b(?:flat|apt\.?|apartment|villa|building|bldg\.?|house|unit|suite)\s?(?:no\.?|number|#)?\s?\d+[A-Za-z]?\b"),
     re.compile(r"(?i)\bP\.? ?O\.? ?Box:?\s?(?:no\.? ?)?\d+"),
     re.compile(r"\b(?:Al[ -]?)?[A-Z][a-z]+ (?:District|Dist\.|Neighborhood|Neighbourhood|Compound|[Dd]istrict|[Nn]eighbou?rhood)\b"),
-    re.compile(r"(?i)\b(?:postal code|post ?code|zip(?: code)?)\s?(?:is|:)?\s?(\d{5}(?:-\d{4})?)\b"),
+    re.compile(r"(?i)\b(?:postal code|post ?code|zip(?: code)?)\s?(?:is|:)?\s?\d{5}(?:-\d{4})?\b"),
+    re.compile(r"\bStreet \d{1,4}\b"),
     re.compile(r"\b[A-Z]{1,2}\d[\dA-Z]? \d[A-Z]{2}\b"),
     re.compile(r"\b(?:hayy?|Hayy?) [Aa]l[ -]?\w+"),
 ]
 STREET_EN = re.compile(rf"\b(?:{_CAP} ){{1,4}}(?:Street|St\.|Road|Rd\.?|Avenue|Ave\.?|Lane|Boulevard|Blvd\.?)(?![\w])")
-WEAK_EN = re.compile(r"(?i)\b(?:floor|room|block|tower|gate|level|office|building|villa)\s?(?:no\.?|#)?\s?(?:\d+[A-Z]?|[A-Z])\b|\b\d{1,2}(?:st|nd|rd|th) floor\b|\b(?-i:Al[ -][A-Z][a-z]+)\b")
+WEAK_EN = re.compile(r"(?i)\b(?-i:(?:[A-Z][a-z]+ ){1,3}(?:Center|Centre|Towers?|Plaza|Building|Mall|Residences?|Complex|Industrial (?:City|Area)))\b|\b(?:lane|road|floor|room|block|tower|gate|level|office|building|villa)\s?(?:no\.?|#)?\s?(?:\d+[A-Z]?|[A-Z])\b|\b\d{1,2}(?:st|nd|rd|th) floor\b|\b(?-i:Al[ -][A-Z][a-z]+)\b")
 CITY_CODE = re.compile(r"(?i)(?:riyadh|jeddah|dammam|khobar|makkah|mecca|madinah|medina|dhahran|jubail|taif|abha|tabuk|buraidah|hail|jazan|الرياض|جدة|جده|الدمام|الخبر|مكة|المدينة|الظهران|الجبيل|الطائف|أبها|ابها|تبوك|بريدة|حائل|جازان)[ ,،-]{1,3}(\d{5}(?:-\d{4})?)(?!\d)")
 SHORT_ADDRESS = re.compile(r"(?<![\w])[A-Z]{4} ?\d{4}(?![\w])")
 SHORT_WORD = re.compile(r"(?i)عنوان|address|الوطني")

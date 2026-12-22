@@ -23,7 +23,7 @@ FAMILIES = [
 # Names used for women and men alike, because the list does not say which a Western name is.
 WESTERN_FIRST = [
     ("أفيري", "Avery"), ("كوين", "Quinn"), ("مارلو", "Marlowe"), ("إليري", "Ellery"), ("لينوكس", "Lennox"), ("هوليس", "Hollis"),
-    ("إيمرسون", "Emerson"), ("ساتون", "Sutton"), ("تاتوم", "Tatum"), ("روان", "Rowan"),
+    ("إيمرسون", "Emerson"), ("ساتون", "Sutton"), ("تاتوم", "Tatum"), ("ويندل", "Wendell"),
 ]
 WESTERN_FAMILY = [
     ("آشكومب", "Ashcombe"), ("ثيسلوود", "Thistlewood"), ("ميريويذر", "Merriweather"), ("بينيفيذر", "Pennyfeather"),

@@ -12,11 +12,11 @@ ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "src"))
 from sitara import Wall  # noqa: E402
 from sitara.detect import find  # noqa: E402
-from sitara.names import find_doubtful  # noqa: E402
+from sitara.names import find_doubtful, lexicon  # noqa: E402
 from sitara.text import key  # noqa: E402
 
 TAG = re.compile(r"</?([a-z_]+)>")
-TITLES = {key(w) for w in "Mr Mrs Ms Miss Dr Prof Eng د م أ السيد السيدة الدكتور الدكتورة الأستاذ الأستاذة المهندس الشيخ أبو أم بن بنت bin bint al el de la dela del".split()}
+TITLES = {key(w) for w in "Mr Mrs Ms Miss Dr Prof Eng د م أ السيد السيدة الدكتور الدكتورة الأستاذ الأستاذة المهندس الشيخ أبو أم بن بنت آل bin bint al el de la dela del".split()}
 
 
 def strip_tags(marked: str) -> tuple[str, list[tuple[str, int, int]]]:
@@ -99,7 +99,10 @@ def fixed_wall() -> Wall:
         ("family", "القحطاني", "Al-Qahtani", "الياسميني", "Al-Yasmini"), ("family", "الدوسري", "Al-Dossari", "المرجاني", "Al-Murjani"),
         ("western-first", "", "Emily", "روينا", "Rowena"), ("western-family", "", "Carter", "آشكومب", "Ashcombe"),
     ]:
-        wall.entries.append(Entry("person", {k: v for k, v in (("ar", ar), ("en", en)) if v}, {"ar": s_ar, "en": s_en}, group=group))
+        known = lexicon()[key(en)]
+        entry = Entry("person", {k: v for k, v in (("ar", ar), ("en", en)) if v}, {"ar": s_ar, "en": s_en}, group=group)
+        entry.other = {"ar": known.arabic, "en": known.latin}  # as Wall does for a name typed in one script only
+        wall.entries.append(entry)
     for n, kind, real in [
         (101, "phone", "0551234567"), (102, "national_id", "1000022010"), (103, "iban", "SA5280000000129944532028"), (104, "email", "sarah.q@noorclinic.sa"),
         (105, "address", "حي النرجس، شارع الندى 12"), (106, "address", "14 Palm Street, Flat 3"), (107, "secret", "sk-test-9fK2mQ7xLw4ZrT8vBn3C"),
@@ -118,12 +121,13 @@ def answers(name: str, show: bool) -> dict:
         ok = got.text == line["expected"]
         count[line["kind"]]["answers"] += 1
         count[line["kind"]]["right"] += ok
+        count[line["kind"]]["right except capitals"] += got.text.lower() == line["expected"].lower()
         count[line["kind"]]["wrong, but warned"] += not ok and bool(got.leftovers)
         if show and not ok:
             print(f"{line['id']} {line['kind']}\n  answer   {line['answer']!r}\n  expected {line['expected']!r}\n  got      {got.text!r}\n  warned   {got.leftovers}")
     print(f"\n{name}: chatbot answers restored exactly as expected")
     for kind in ("exact", "changed", "none"):
-        print(f"  {kind:8}{count[kind]['right']:3} of {count[kind]['answers']}")
+        print(f"  {kind:8}{count[kind]['right']:3} of {count[kind]['answers']}   (if capitals do not matter: {count[kind]['right except capitals']})")
     return {k: dict(c) for k, c in count.items()}
 
 

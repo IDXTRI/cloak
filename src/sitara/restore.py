@@ -82,8 +82,10 @@ def _code_hits(e, t: str):  # type: ignore[no-untyped-def]
     elif e.kind == "username":
         front = rf"(?:user{SEP})?"
     elif e.kind == "address":
-        front, back = r"(?:شارع\s+)?", r"(?:\s+(?:Street|St\b\.?))?"
+        front, back = r"(?:شارع(?:\*\*\s+\*\*|\s+))?", r"(?:(?:\*\*\s+\*\*|\s+)(?:Street|St\b\.?))?"
     for m in re.finditer(rf"(?<![^\W_اأإآبةتثجحخدذرزسشصضطظعغفقكلمنهويىئؤء])(?:{front})(?:{core}){back}", t, re.I):
+        if len(re.sub(rf"[^{X[1:-1]}]", "", m.group())) < 4 and t[m.start()] in X:
+            continue  # three X's and nothing in front could be anybody's error code
         start = m.start()
         while start < m.end() and t[start] in " *_-.":
             start += 1
@@ -102,7 +104,7 @@ def _written_like(e, m: re.Match[str]) -> str:  # type: ignore[no-untyped-def]
     if not digits.startswith("9665"):
         return real
     if m.group("world") and style == "local":
-        return "+" + digits
+        return ("00" if m.group("world").startswith("00") else "+") + digits
     if m.group("home") and style == "world":
         return "0" + digits[3:]
     return real
@@ -140,7 +142,7 @@ def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
     words = "|".join(sorted({_loose(w) for w in bare}, key=len, reverse=True))
     glue = rf"(?P<glue>[وف]?{M}[بكل]?{M})"
     article = rf"(?P<article>[اأ]{M}ل{M}|(?<=ل)ل{M}|(?<=ل{chr(0x650)})ل{M})?" if family else "(?P<article>)"
-    for m in re.finditer(rf"{LEFT}{glue}{article}(?P<name>{words})(?P<tail>[ةه]?{M}ا?{M}){RIGHT}", t):
+    for m in re.finditer(rf"{LEFT}{glue}{article}(?P<name>{words})(?P<tail>{"[ةه]?" if family else ""}{M}ا?{M}){RIGHT}", t):
         real, guess = _real(e, "ar")
         glue_text, art, tail = m.group("glue"), m.group("article") or "", m.group("tail")
         kept = "".join(re.findall(rf"[{MARKS}]+$", m.group("name")))  # the vowel at the end belongs to the grammar, not to the name
@@ -158,6 +160,10 @@ def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
         if "ا" in tail and re.search("[ةاءىه]$", real):
             tail = tail.replace("ا", "")
         yield Hit(m.start() + len(glue_text), m.end(), real + tail, "person", guess)
+    if e.group.startswith("western") and len(stand) >= 6:  # long foreign names lose or change a letter in Arabic
+        for m in re.finditer(rf"{LEFT}[وفبلك]?(?P<name>{key(stand)[0]}[ء-ي]{{4,}}){RIGHT}", t.translate(str.maketrans("أإآ", "ااا"))):
+            if key(m.group("name")) != key(stand) and _distance(key(m.group("name")), key(stand)) == 1:
+                yield Hit(m.start("name"), m.end(), *(lambda r: (r[0], "person", r[1]))(_real(e, "ar")))
 
 
 def _consonants(word: str) -> str:
@@ -175,7 +181,7 @@ def _distance(a: str, b: str) -> int:
     return row[-1]
 
 
-LATIN_WORD = re.compile(r"(?<![^\W_])(?P<al>[AaEe][Ll](?:[\s\-‐‑–'’]|(?=[A-Za-z]{5})))?(?P<name>[A-Za-z]{3,})(?![^\W_])")
+LATIN_WORD = re.compile(r"(?<![^\W_])(?P<al>[AaEe][Ll](?:[\s\-‐‑–'’]{1,2}|(?=[A-Za-z]{5})))?(?P<name>[A-Za-z]{3,})(?![^\W_])")
 
 
 def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
@@ -199,6 +205,8 @@ def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
         real, guess = _real(e, "en")
         if family and not al:
             real = re.sub(r"^[AaEe]l[ -](?=\w)", "", real)
+        if al and al[0] == "a" and name[0].isupper():
+            real = re.sub(r"^A(?=l[ -])", "a", real)  # keep "al-" small where the chatbot did
         shout = name.isupper() and len(name) > 3
         yield Hit(start, m.end(), (real.upper() if shout else real) + plural, "person", guess)
 
@@ -206,4 +214,9 @@ def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
 def _sounds_like(name: str, core: str, after_al: bool) -> bool:
     if len(name) < 4 or not (name[0].isupper() or after_al) or name.lower() in ENGLISH:
         return False
-    return name[0].lower() == core[0].lower() and _consonants(name) == _consonants(core) and _distance(name.lower(), core.lower()) <= 2
+    return name[0].lower() == core[0].lower() and _consonants(name) == _consonants(core) and _distance(_vowels(name), _vowels(core)) <= 1
+
+
+def _vowels(word: str) -> str:
+    """People write the same Arabic vowel as o or u, and as e, i or y."""
+    return re.sub(r"(.)\1+", r"\1", word.lower().replace("ou", "u").translate(str.maketrans("oey", "uii")))
