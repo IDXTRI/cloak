@@ -11,6 +11,7 @@ from .standins import POOLS, SHAPES
 from .text import MARKS, fold, is_arabic, key
 
 FIRST_NUMBER = 101
+INITIALS = "XVUYOICDPJGKWTNSLRHFBMAEQZ"  # rare first letters of stand-ins come first
 
 
 @dataclass
@@ -133,14 +134,26 @@ class Wall:
             return f"+9665XXXX{entry.number}"
         return entry.stand[""]
 
+    def _initial(self, letter: str) -> str:
+        """Every real initial gets its own other letter, one that no stand-in name begins with."""
+        entry = self._by_value.get(("initial", letter))
+        if entry is None:
+            used = {e.stand["en"] for e in self.entries if e.group == "initial"}
+            entry = Entry("person", {"en": letter}, {"en": next(c for c in INITIALS if c not in used)}, group="initial")
+            self._by_value["initial", letter] = entry
+            self.entries.append(entry)
+        return entry.stand["en"]
+
     def _name(self, part: Part, raw: str) -> str:
+        if part.initial:
+            return self._initial(raw)
         script = "ar" if is_arabic(raw) else "en"
         cut = script == "ar" and part.known is not None and part.known.arabic.startswith("ال") and raw.startswith("ل") and not key(raw).startswith("ال")
         shown = "ا" + raw if cut else raw  # "for the X" is written with one letter missing
         self._names.add(key(shown))
         entry = self._by_value.get((script, key(shown)))
         if entry is None and part.known is not None:
-            entry = next((e for e in self.entries if e.person == part.known.person and script not in e.real), None)
+            entry = next((e for e in self.entries if e.group != "initial" and e.person == part.known.person and script not in e.real), None)
             if entry is not None:
                 entry.real[script] = shown
                 self._by_value[script, key(shown)] = entry

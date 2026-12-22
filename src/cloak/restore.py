@@ -25,6 +25,9 @@ ENGLISH = frozenset("""fires fears ferrous forces ferris mason amazon mizzen moi
     latency lennix sudden satin sitting totem rowing ruin rain razing raisin reason risen lesion lagoon legion""".split())
 
 
+NO_TANWEEN = frozenset("عمر أحمد إبراهيم إسماعيل يوسف يعقوب إسحاق يونس إدريس موسى عيسى يحيى سليمان عثمان سلمان عدنان مروان عمران غسان حمدان زيدان شعبان رمضان يزيد أشرف أكرم أمجد أيمن أنور أسعد أسامة حمزة طلحة معاوية".split())
+
+
 class Hit(NamedTuple):
     start: int
     end: int
@@ -39,6 +42,8 @@ def restore(entries: list, answer: str):  # type: ignore[no-untyped-def, type-ar
     hits: list[Hit] = []
     folded = fold(answer)
     for e in entries:
+        if e.group == "initial":
+            continue
         if e.number:
             for h in _code_hits(e, folded.text):
                 a, b = folded.span(h.start, h.end)
@@ -60,15 +65,25 @@ def restore(entries: list, answer: str):  # type: ignore[no-untyped-def, type-ar
         pieces.append(Piece(answer[at:], start=at, end=len(answer)))
     rest = " ".join(p.text for p in pieces if not p.kind)
     left = [m.group() for m in re.finditer(rf"{LEFT}\w{{0,6}}?{X}{{3,}}[\s-]?\d*", rest)]
-    left += [s for e in entries if not e.number for s in e.stand.values() if re.search(LEFT + re.escape(s) + RIGHT, rest, re.I)]
+    left += [s for e in entries if not e.number and e.group != "initial" for s in e.stand.values() if re.search(LEFT + re.escape(s) + RIGHT, rest, re.I)]
     return Result(pieces, left)
 
 
 def _initials(entries: list, t: str, hits: list[Hit]) -> list[Hit]:  # type: ignore[type-arg]
     """ "L. Al-Yasmini": the letter belongs to the stand-in's first name, so it has to change as well."""
-    firsts = [e for e in entries if not e.number and not e.group.endswith("family")]
+    letters = {e.stand["en"]: e.real["en"] for e in entries if e.group == "initial"}
+    firsts = [e for e in entries if not e.number and e.group != "initial" and not e.group.endswith("family")]
     found = []
     for h in hits:
+        if letters:  # letters we handed out ourselves, on either side of a name
+            before = re.search(r"(?<![\w.])(?:[A-Z]\.[ \u00a0]?){1,3}$", t[max(0, h.start - 10) : h.start])
+            after = re.match(r"[ \u00a0]([A-Z])\.", t[h.end : h.end + 4])
+            mine = [max(0, h.start - 10) + before.start() + m.start() for m in re.finditer("[A-Z]", before.group())] if before else []
+            mine += [h.end + 1] if after else []
+            mine = [at for at in mine if t[at] in letters]
+            found += [Hit(at, at + 1, letters[t[at]], "person") for at in mine]
+            if mine:
+                continue
         m = re.search(r"(?<![\w.])([A-Z])\.[ \u00a0]?$", t[max(0, h.start - 4) : h.start])
         owners = {_real(e, "en")[0][:1] for e in firsts if m and e.stand["en"].startswith(m.group(1))}
         if m and len(owners) == 1 and (letter := owners.pop()).isascii():
@@ -94,6 +109,10 @@ def _code_hits(e, t: str):  # type: ignore[no-untyped-def]
         front, back = rf"(?:(?:e-?)?mail{SEP})?", r"(?:\s?(?:@|\[at\]|\(at\)|\bat\b)\s?example\s?(?:\.|\[dot\]|\(dot\)|\bdot\b)\s?com)?"
     elif e.kind == "secret":
         front = rf"(?:KEY{SEP})?"
+    elif e.kind == "birthdate":
+        front = rf"(?:DATE{SEP})?"
+    elif e.kind == "plate":
+        front = rf"(?:PLATE{SEP})?"
     elif e.kind == "username":
         front = rf"(?:user{SEP})?"
     elif e.kind == "address":
@@ -175,6 +194,8 @@ def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
             real = "ل" + real[2:]
         if "ا" in tail and re.search("[ةاءىه]$", real):
             tail = tail.replace("ا", "")
+        if e.group == "woman" or real in NO_TANWEEN:  # "لعمر", never "لعمرٍ"
+            tail = re.sub("[ًٌٍ]|ا(?=[ً]?$)", "", tail)
         yield Hit(m.start() + len(glue_text), m.end(), real + tail, "person", guess)
     if e.group.startswith("western") and len(stand) >= 6:  # long foreign names lose or change a letter in Arabic
         for m in re.finditer(rf"{LEFT}[وفبلك]?(?P<name>{key(stand)[0]}[ء-ي]{{4,}}){RIGHT}", t.translate(str.maketrans("أإآ", "ااا"))):
@@ -225,8 +246,13 @@ def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
             real = re.sub(r"^[AaEe]l[ -](?=\w)", "", real)
         if al and al[0] == "a" and name[0].isupper():
             real = re.sub(r"^A(?=l[ -])", "a", real)  # keep "al-" small where the chatbot did
-        shout = name.isupper() and len(name) > 3
-        yield Hit(start, m.end(), (real.upper() if shout else real) + plural, "person", guess)
+        if name.isupper() and len(name) > 3:
+            real = real.upper()
+        elif name.islower() and not al.strip(" -‐‑–'’").istitle():
+            real = real.lower()
+            if al and al.isalpha():  # "alyasmini" in a user name
+                real = re.sub("^al-", "al", real)
+        yield Hit(start, m.end(), real + plural, "person", guess)
 
 
 def _sounds_like(name: str, core: str, after_al: bool) -> bool:

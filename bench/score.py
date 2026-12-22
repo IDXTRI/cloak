@@ -1,4 +1,4 @@
-"""Score the engine. Usage: python bench/score.py [practice|heldout|heldout2|heldout3] [--show] [--json]
+"""Score the engine. Usage: python bench/score.py [practice|practice2|heldout|heldout2|heldout3|heldout4] [--show] [--json]
 
 --show prints the misses. Never use it on a sealed set before the engine is frozen.
 """
@@ -16,7 +16,7 @@ from cloak.names import find_doubtful, lexicon  # noqa: E402
 from cloak.text import key  # noqa: E402
 
 TAG = re.compile(r"</?([a-z_]+)>")
-TITLES = {key(w) for w in "Mr Mrs Ms Miss Dr Prof Eng د م أ السيد السيدة الدكتور الدكتورة الأستاذ الأستاذة المهندس الشيخ أبو أم بن بنت آل bin bint al el de la dela del".split()}
+TITLES = {key(w) for w in "Mr Mrs Ms Miss Dr Prof Eng د م أ السيد السيدة الدكتور الدكتورة الأستاذ الأستاذة المهندس الشيخ أبو أم بن بنت آل bin bint al el de la dela del ولد ديلا دي".split()}
 
 
 def strip_tags(marked: str) -> tuple[str, list[tuple[str, int, int]]]:
@@ -31,7 +31,7 @@ def strip_tags(marked: str) -> tuple[str, list[tuple[str, int, int]]]:
     return text + marked[last:], gold
 
 
-KINDS = ["person", "phone", "national_id", "iban", "card", "email", "address", "secret"]
+KINDS = ["person", "phone", "national_id", "iban", "card", "email", "address", "secret", "birthdate", "plate"]
 
 
 def grade(text: str, a: int, b: int, hidden: list[tuple[int, int]]) -> str:
@@ -80,6 +80,8 @@ def detection(name: str, show: bool) -> dict:
     total = collections.Counter()
     for kind, c in count.items():
         total += c
+        if not c:
+            continue  # the first sets have no birth dates or plates
         print(f"{kind:12}{c['items']:6}{c['hidden']:8}{c['partly']:8}{c['missed']:8}{c['alarms']:14}")
     print(f"{'all':12}{total['items']:6}{total['hidden']:8}{total['partly']:8}{total['missed']:8}{total['alarms']:14}")
     print(f"not fully hidden, but the page asks about them: {total['asked']}")
@@ -106,6 +108,7 @@ def fixed_wall() -> Wall:
     for n, kind, real in [
         (101, "phone", "0551234567"), (102, "national_id", "1000022010"), (103, "iban", "SA5280000000129944532028"), (104, "email", "sarah.q@noorclinic.sa"),
         (105, "address", "حي النرجس، شارع الندى 12"), (106, "address", "14 Palm Street, Flat 3"), (107, "secret", "sk-test-9fK2mQ7xLw4ZrT8vBn3C"),
+        (108, "birthdate", "14/03/1998"), (109, "plate", "ح د ر 4821"),
     ]:
         wall.entries.append(Entry(kind, {"": real}, {"": ""}, number=n, sent="local"))
     return wall

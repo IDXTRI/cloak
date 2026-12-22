@@ -81,9 +81,9 @@ def act(path: str, body: dict[str, Any]) -> dict[str, Any]:
 
 def _back(wall: Wall, wrote: str) -> dict[str, Any]:
     result = wall.restore(wrote)
-    as_sent = {s for e in wall.entries for s in e.stand.values()} | {f"+9665XXXX{e.number}" for e in wall.entries if e.kind == "phone"}
+    as_sent = {s for e in wall.entries if e.group != "initial" for s in e.stand.values()} | {f"+9665XXXX{e.number}" for e in wall.entries if e.kind == "phone"}
     as_sent |= {s[2:] for s in as_sent if s.startswith("ال")}
-    bent = sum(1 for p in result.pieces if p.kind and not any(s in p.real for s in as_sent if s))
+    bent = sum(1 for p in result.pieces if p.kind and len(p.real) > 1 and not any(s in p.real for s in as_sent if s))
     return {"pieces": _pieces(result), "leftovers": result.leftovers, "bent": bent}
 
 

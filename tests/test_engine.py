@@ -32,6 +32,27 @@ def sent(text: str) -> str:
     ("أرسل لـtalent@nimbus-labs.sa", "أرسل لـmailXXXX101@example.com"),
     ("my landlord mr. khan", "my landlord mr. Ashcombe"),
     ("الرمز OTP ما يوصل على 0522 222 111", "الرمز OTP ما يوصل على 05XXXX101"),
+    ("رقمي السري للبطاقة 7731 لا تنساه", "رقمي السري للبطاقة KEYXXXX101 لا تنساه"),
+    ("رقم البوابة السري 9021", "رقم البوابة السري KEYXXXX101"),
+    ("حسابي في البنك رقمه 10200000456789", "حسابي في البنك رقمه SAXXXX101"),
+    ("my ssn is 078-05-1120", "my ssn is 0XXXX101"),
+    ("plate 34 ABC 123", "plate PLATEXXXX101"),
+    ("رمز الخزنة 664021", "رمز الخزنة KEYXXXX101"),
+    ("رمز الدخول صار 1953 من اليوم", "رمز الدخول صار KEYXXXX101 من اليوم"),
+    ("the safe is 48-17-93", "the safe is KEYXXXX101"),
+    ("Next of kin 07700 900123.", "Next of kin 05XXXX101."),
+    ("ring (020) 7946 0958 ext. 4412", "ring 05XXXX101"),
+    ("أنا من مواليد 14 مارس 1998 في أبها", "أنا من مواليد DATEXXXX101 في أبها"),
+    ("DOB: 1424-02-29", "DOB: DATEXXXX101"),
+    ("my son was born on the 2nd of August 2017", "my son was born on DATEXXXX101"),
+    ("لوحتها ح د ر 4821", "لوحتها PLATEXXXX101"),
+    ("a car, LM68 XKP, outside", "a car, PLATEXXXX101, outside"),
+    ("the flat is 112 al nakheel st, Jeddah", "the flat is XXXX101 Street, Jeddah"),
+    ("في مجمع الندى السكني، مبنى C، شقة 204", "في شارع XXXX101"),
+    ("CV: Zorvandi Quellmar | z.quellmar.dev@mail.com", "CV: Avery Ashcombe | mailXXXX101@example.com"),
+    ("متى توصل الشحنة يا ذيبانة؟", "متى توصل الشحنة يا فراس؟"),
+    ("name,team\nSarah Orvellin,QA\nZorvandi Quell,Ops", "name,team\nLujain Ashcombe,QA\nAvery Thistlewood,Ops"),
+    ("Signed, Thomas K. Whitfield", "Signed, Avery X. Ashcombe"),
     (r"C:\Users\noura.s\cv.docx", r"C:\Users\userXXXX101\cv.docx"),
 ])
 def test_hides(text, expected):
@@ -42,6 +63,8 @@ def test_hides(text, expected):
     "والوضع كريم وجميل، أمل أن يستمر", "وسارت الأمور لدينا بشكل حسن", "جامعة الملك سعود وجامعة الملك فيصل", "محمد صلى الله عليه وسلم",
     "رقم طلبي 1000017672 لم يصل", "Order 4000-7781-2290 shipped", "API_KEY=<your-key-here> and process.env.API_KEY", "Alan Turing wrote this in 1950",
     "version 4.12.1, call 920012345", "In May the rose garden was green", "King Fahd University of Petroleum", "commit 9f8c2ab41d", "The password policy changed in 2026.",
+    "إيميلي هو الأفضل للتواصل", "The Dean of Science will speak", "راحت فلوسي كلها", "طلعت النتيجة اليوم", "Order account number 12", "ما علي دين لأحد", "أنا محتاج مساعدة في الواجب", "الموعد يوم الأحد الساعة 5", "Our toll-free line is 800 123 4567",
+    "Meeting on 14 March 2026 at 5", "عيد الفطر 1 شوال 1447", "2 people on the road", "name,size\nDEBUG,3\nVite,4", "رمز المنتج 48213", "رمز الخصم SAVE2026", "أ ب ج",
 ])
 def test_leaves_alone(text):
     assert sent(text) == text
@@ -49,14 +72,15 @@ def test_leaves_alone(text):
 
 # (what the chatbot wrote, what the person should read), against the table in bench/score.py
 BENT = [
-    ("Dear LUJAIN AL-YASMINI,", "Dear SARAH AL-QAHTANI,"), ("lujain's file", "Sarah's file"), ("Lojayn Alyasmini", "Sarah Al-Qahtani"), ("Ms. Yasmini", "Ms. Qahtani"),
+    ("Dear LUJAIN AL-YASMINI,", "Dear SARAH AL-QAHTANI,"), ("lujain's file", "sarah's file"), ("Lojayn Alyasmini", "Sarah Al-Qahtani"), ("Ms. Yasmini", "Ms. Qahtani"),
     ("**Lujain** and _Firas_", "**Sarah** and _Khalid_"), ("وللجين وفراس", "ولسارة وخالد"), ("رأيتُ فراسًا ولجينَ", "رأيتُ خالدًا وسارةَ"), ("إلى فراسٍ", "إلى خالدٍ"),
     ("للياسميني", "للقحطاني"), ("والياسميني", "والقحطاني"), ("آل ياسميني", "آل قحطاني"), ("لُجَين", "سارة"), ("Al Yasmini, Lujain", "Al-Qahtani, Sarah"),
     ("05 XXXX 101", "0551234567"), ("05XX-XX-101", "0551234567"), ("+966 5XXXX101", "+966551234567"), ("٠٥XXXX١٠١", "0551234567"), ("SA XXXX 103", IBAN),
     ("saxxxx103", IBAN), ("key-xxxx-107", "sk-test-9fK2mQ7xLw4ZrT8vBn3C"), ("[x](mailto:mailXXXX104@example.com)", "[x](mailto:sarah.q@noorclinic.sa)"),
     ("بشارع XXXX 105", "بحي النرجس، شارع الندى 12"), ("at xxxx106 street, Riyadh", "at 14 Palm Street, Flat 3, Riyadh"), ("the Ashcombes", "the Carters"),
     ("لـLujain", "لـSarah"), ("tell Firās", "tell Khalid"), ("engineer F. Al-Yasmini", "engineer K. Al-Qahtani"), ("**شارع** **XXXX105**", "**حي النرجس، شارع الندى 12**"),
-    ("Dear Mr. al-Yasmini", "Dear Mr. al-Qahtani"), ("الياسمينيين", "القحطانيين"), ("عزيزتي روينا آشكوم", "عزيزتي إيميلي كارتر"),
+    ("Dear Mr. al-Yasmini", "Dear Mr. al-Qahtani"), ("born DATE XXXX 108.", "born 14/03/1998."), ("(datexxxx108)", "(14/03/1998)"), ("plate-xxxx-109", "ح د ر 4821"),
+    ("لوحة PLATEXXXX١٠٩", "لوحة ح د ر 4821"), ("لمازنٍ", "لعمر"), ("lujain.alyasmini", "sarah.alqahtani"), ("الياسمينيين", "القحطانيين"), ("عزيزتي روينا آشكوم", "عزيزتي إيميلي كارتر"),
     ("Error code XXX101", "Error code XXX101"), ("Rowan trees", "Rowan trees"), ("بفراسة عالية", "بفراسة عالية"), ("Section 101", "Section 101"), ("Fires are out", "Fires are out"), ("لجنة الفرسان", "لجنة الفرسان"),
 ]
 
@@ -108,6 +132,14 @@ def test_more_people_than_invented_names():
     wall = Wall()
     out = wall.hide(text).text
     assert not any(n in out for n in names) and wall.restore(out).text == text
+
+
+def test_initials_come_back_only_beside_their_name():
+    wall = Wall()
+    text = "Minutes by R. K. Venkataraman and Abdullah M. Al-Harbi"
+    out = wall.hide(text).text
+    assert "R." not in out and "M." not in out and wall.restore(out).text == text
+    assert wall.restore("Vitamin X. is fine").text == "Vitamin X. is fine"
 
 
 def test_unrestored_codes_are_reported():

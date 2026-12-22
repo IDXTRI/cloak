@@ -10,7 +10,7 @@ const WORDS = {
     clear: "Nothing private found.", clearUnder: "Read it once yourself before you send it.",
     stays: (list) => `${list} ${list.includes(" and ") || !/^(One|1) /.test(list) ? "stay" : "stays"} home.`, staysUnder: "The first box is yours. The second is all that leaves this PC. Click a piece of cloth to change your mind.",
     kinds: { person: ["name", "names"], phone: ["phone number", "phone numbers"], national_id: ["ID number", "ID numbers"], iban: ["bank account", "bank accounts"], card: ["card", "cards"], email: ["email", "emails"],
-      address: ["address", "addresses"], secret: ["password or key", "passwords or keys"], username: ["user name", "user names"], other: ["thing you picked", "things you picked"] },
+      address: ["address", "addresses"], secret: ["password or key", "passwords or keys"], username: ["user name", "user names"], birthdate: ["birth date", "birth dates"], plate: ["car plate", "car plates"], other: ["thing you picked", "things you picked"] },
     doubt: "Is this private too?", noDoubt: "Missed something? Select it and press “Hide selected”.", legend: "The same person always gets the same stand-in.",
     ask: "Ask the practice chatbot to", tasks: { reply: "write a reply", summary: "summarise", translate: "switch language" }, go: "Send", paste: "Use a real chatbot instead",
     bot: "The practice chatbot is a small script, not an AI. It only gets what is in the second box.", pasteNote: "1. Copy the second box into any chatbot.  2. Paste its answer here.", pasteHint: "Paste the chatbot's answer",
@@ -26,7 +26,7 @@ const WORDS = {
     empty: "اكتب كما تكتب عادةً.", emptyUnder: "الأسماء والأرقام والعناوين وكلمات السر تبقى في جهازك، ويصل إلى الذكاء الاصطناعي بديل عنها.",
     clear: "لم أجد شيئًا خاصًا.", clearUnder: "اقرأه مرة بنفسك قبل الإرسال.",
     stays: (list) => `يبقى عندك: ${list}.`, staysUnder: "المربع الأول لك، والثاني هو كل ما يغادر جهازك. اضغط على قطعة القماش إن غيّرت رأيك.",
-    kinds: { person: "الأسماء", phone: "أرقام الهاتف", national_id: "أرقام الهوية", iban: "الحسابات البنكية", card: "البطاقات", email: "البريد", address: "العناوين", secret: "كلمات السر", username: "أسماء المستخدم", other: "ما اخترته أنت" },
+    kinds: { person: "الأسماء", phone: "أرقام الهاتف", national_id: "أرقام الهوية", iban: "الحسابات البنكية", card: "البطاقات", email: "البريد", address: "العناوين", secret: "كلمات السر", username: "أسماء المستخدم", birthdate: "تواريخ الميلاد", plate: "لوحات السيارات", other: "ما اخترته أنت" },
     doubt: "هل هذا خاص أيضًا؟", noDoubt: "فاتنا شيء؟ حدده ثم اضغط «أخفِ المحدد».", legend: "للشخص نفسه البديل نفسه دائمًا.",
     ask: "اطلب من روبوت التجربة أن", tasks: { reply: "يكتب ردًا", summary: "يلخّص", translate: "يغيّر اللغة" }, go: "أرسل", paste: "استخدم روبوتًا حقيقيًا",
     bot: "روبوت التجربة برنامج صغير وليس ذكاءً اصطناعيًا، ولا يصله إلا ما في المربع الثاني.", pasteNote: "١. انسخ ما يراه الذكاء الاصطناعي إلى أي روبوت محادثة.  ٢. الصق جوابه هنا.", pasteHint: "الصق الجواب هنا",
@@ -74,10 +74,10 @@ function drawPieces(box, pieces, make) {
 function counts(pieces) {
   const c = new Map(), seen = new Set();
   for (const p of pieces) if (p.kind && !seen.has(p.text)) { seen.add(p.text); if (!(p.kind === "person" && p.glued)) c.set(p.kind, (c.get(p.kind) || 0) + 1); }
-  const people = pieces.filter((p) => p.kind === "person");  // "Sarah Al-Qahtani" is one name, not two
+  const people = pieces.filter((p) => p.kind === "person" && p.real.length > 1);  // "Sarah Al-Qahtani" is one name, not two
   if (people.length) {
     const full = []; let end = -9;
-    pieces.forEach((p) => { if (p.kind !== "person") return; if (p.start - end <= 1 && full.length) full[full.length - 1].push(p.text); else full.push([p.text]); end = p.end; });
+    pieces.forEach((p) => { if (p.kind !== "person" || p.real.length < 2) return; if (p.start - end <= 1 && full.length) full[full.length - 1].push(p.text); else full.push([p.text]); end = p.end; });
     const firsts = new Set(full.map((f) => f[0]));
     c.set("person", firsts.size);
   }

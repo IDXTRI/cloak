@@ -50,12 +50,22 @@ ASSIGNED = re.compile(
     r"(?:bearer\s+)?(?:\"([^\"\n]{4,200})\"|'([^'\n]{4,200})'|([^\s\"',;،)}\]]{4,200}))"
 )
 IN_URL = re.compile(r"(?i)\b[a-z][a-z0-9+]{2,20}://[^\s:/@]{0,60}:([^\s@/]{3,100})@")
+# "رمز" is a code of any kind; after it, these words mean one that is no secret: post, product, course, discount, error, country...
+NOT_SECRET = r"(?!(?:ال)?(?:بريد|منتج|مقرر|ماد[ةه]|خصم|خط[أا]|حال[ةه]|دول[ةه]|مدين[ةه]|مشروع|شعب[ةه]|طلب|حجز|قسم|فرع|سهم|تداول|كوبون|تخفيض|موديل|قطع[ةه]|صنف|رحل[ةه]|جهاز|منطق[ةه]|برنامج|برمج|مصدر|جديد|قديم))"
+GATE_CODE = re.compile(r"(?:رقم|رمز|كود) [ء-ي]+ (?:ال)?(?:سري|خاص)[ةه]?(?: هو)?[ :]{1,2}(?P<code>\d{3,8})(?![\w.-])")  # "the gate's secret number"
 SPOKEN = re.compile(
     r"(?i)(?:\b(?:pass(?:word|code|phrase)|pwd|pin|otp|cvv|cvc|(?:verification|security|access|login|one[- ]time|auth\w*|door|gate|entry) code"
     r"|secret (?:key|code|word))\b"
-    r"|كلم[ةه] (?:ال)?(?:مرور|سر)|كلم[ةه] مرور|(?:ال)?رقم (?:ال)?سري|(?:ال)?رمز(?: (?:ال)?(?:تحقق|دخول|[أا]مان|سري|تفعيل|موقت|مؤقت|بوابة|باب)|(?! (?:ال)?[ء-ي]))"
-    r"|(?:ال)?با?سو+رد|(?:ال)?باسو?ورد|(?:ال)?كود|(?:ال)?بن كود)"
+    r"|\b(?:safe|vault|locker|padlock|alarm|unlock|lock) (?:code|combo|combination|number)|\bcomb(?:o|ination)\b"
+    r"|كلم[ةه] (?:ال)?(?:مرور|سر)|كلم[ةه] مرور|(?:ال)?رقم(?:ي|ه|ها|ك)? (?:ال)?سري|(?:ال)?رقم (?:ال)?(?:خزن[ةه]|قفل)"
+    rf"|(?:ال)?(?:رمز|كود|شفر[ةه])(?:ي|ه|ها|ك)?(?: {NOT_SECRET}(?:ال)?[ء-ي]+|(?! (?:ال)?[ء-ي]))"
+    r"|(?:ال)?با?سو+رد|(?:ال)?باسو?ورد|(?<![ء-ي])(?:ال)?باس(?![ء-ي])|(?:ال)?بن كود|(?:ال|حق )بن(?= \d{4}(?!\d))|قفل (?:ال)?(?:جوال|خزن|باب|شاش|لابتوب|[آا]يفون|شنط)[ء-ي]*)"
 )
+COMBO = re.compile(r"(?i)\b(?:safe|vault|locker|padlock|lock|combo|combination)\b[ :=]*(?:is|was)?[ :=]*(\d{1,2}(?:[- ]\d{1,2}){2,3}|\d{4,8})(?![\w-]|[.,/]\d)")
+DIAL = re.compile(r"(?i)(?:يسار|يمين|\bleft|\bright)\s{0,2}(\d{1,2})(?!\d)")
+DIAL_ROW = re.compile(r"(?<![\w/.-])\d{1,2}-\d{1,2}-\d{1,2}(?![\w/-]|\.\d)")
+DIAL_WORD = re.compile(r"(?i)\b(?:safe|combo|combination|vault)\b|خزن[ةه]|شفر[ةه]")
+KEYPAD = re.compile(r"(?<![\w*#])#?(?P<code>\d{3,8}[*#])(?![\w*#])")  # "2580*" at a gate
 SECRET_WORD = re.compile(r"\b\d{3}[ -]\d{3}\b|[A-Za-z0-9!@#$%^&*_+=~?./\\-]{3,64}")
 PLACEHOLDER = re.compile(
     r"(?i)^(?:<.*|\$.*|\{.*|\[.*|%.*|process\.env.*|os\.(?:environ|getenv).*|env[.(].*|your[-_ ]?.*|x{3,}.*|\*{3,}|\.{3,}|example.*|change[-_]?me.*"
@@ -80,12 +90,19 @@ def _secrets(t: str) -> Iterator[tuple[int, int]]:
             while group == 3 and t[end - 1] in ".:?!" and end - m.start(group) > 4:
                 end -= 1
             yield m.start(group), end
+    yield from (m.span("code") for m in GATE_CODE.finditer(t))
     for m in SPOKEN.finditer(t):
         yield from _spoken(t, m.end())
     for m in TYPED_PASSWORD.finditer(t):
         if all(re.search(p, m.group()) for p in ("[a-z]", "[A-Z]", r"\d", "[#!@$%^&*]")):
             yield m.span()
     yield from (m.span(1) for m in CODE.finditer(t))
+    yield from (m.span(1) for m in COMBO.finditer(t) if not re.fullmatch(r"(?:19|20)\d\d", m.group(1)))
+    yield from (m.span("code") for m in KEYPAD.finditer(t))
+    yield from (m.span() for m in DIAL_ROW.finditer(t) if DIAL_WORD.search(t, max(0, m.start() - 30), m.start()))
+    turns = list(DIAL.finditer(t))
+    if len(turns) > 1 and DIAL_WORD.search(t):
+        yield from (m.span(1) for m in turns)
     for m in WIFI.finditer(t):  # the word "password" is often left out
         line = t[m.end() : m.end() + 50].split("\n")[0]
         for v in re.finditer(r"[A-Za-z0-9!@#$%^&*_-]{8,40}", line):
@@ -112,7 +129,8 @@ def _spoken(t: str, at: int) -> Iterator[tuple[int, int]]:
         symbols = bool(re.search(r"[!@#$%^&*]", value))
         long_enough = len(value) >= 4 or (len(value) == 3 and re.match(r"(?i)\W*(?:is|:|=|هو)?\W*$", line[: m.start()]) is not None and digits == 3)
         if long_enough and (digits or symbols and re.search(r"\w", value)) and not PLACEHOLDER.match(value):
-            if re.fullmatch(r"(?:19|20)\d\d|\d+[./-]\d+(?:[./-]\d+)?|v?\d+(?:\.\d+)+", value):
+            year = re.fullmatch(r"(?:19|20)\d\d", value) and re.search(r"(?i)(?:\b(?:in|since|from|of|by|for|until|before|after)|عام|سن[ةه]|منذ|في|من|قبل|بعد)\s*$", line[: m.start()])
+            if year or re.fullmatch(r"\d+[./]\d+(?:[./-]\d+)?|\d{1,2}-\d+(?:-\d+)?|\d{4}-\d\d?-\d\d?|v?\d+(?:\.\d+)+", value):
                 continue
             yield at + m.start(), at + m.start() + len(value)
             return
@@ -131,6 +149,12 @@ ODD_MOBILE = re.compile(r"(?<![A-Za-z0-9_.+-])05\d{1,2}(?:[ .-]\d{3,4}){2}(?![\w
 SA_LAND = re.compile(r"(?<![A-Za-z0-9_.+-])(?:(?:\+|00)966[ -]?|0)1[1-7](?:[ -]?\d){7}(?![\w]|[.-]\d)")
 WORLD_PHONE = re.compile(r"(?<![A-Za-z0-9_.+-])(?:\+|00)[1-9]\d{0,2}[ .-]?(?:\(0?\d{1,4}\)[ .-]?)?\d{1,4}(?:[ .-]?\d{2,5}){1,4}(?![\w]|[.-]\d)")
 US_PHONE = re.compile(r"(?<![A-Za-z0-9_.+-])(?:\(\d{3}\) ?|\d{3}[-. ])\d{3}[-. ]\d{4}(?![\w]|[.-]\d)")
+LOCAL_PHONE = re.compile(  # numbers as people write them at home: Britain, Egypt, Jordan, Turkey, the Philippines, India
+    r"(?<![A-Za-z0-9_.+/#-])(?:\(0\d{2,4}\)[ -]?\d{3,4}[ -]?\d{3,4}|0\d{2,4}[ -]\d{3,4}[ -]?\d{3,4}(?:[ -]\d{2,4})?"
+    r"|0(?:1[0125]\d{8}|7\d{8,9}|6\d{8}|[59]\d{9})|[6-9]\d{4} \d{5})(?![\w]|[.,/-]\d)"
+)
+TOLL_FREE = re.compile(r"^(?:\+?1)?(?:8(?:00|88|77|66|55|44|33)|0800|0808|9200)")
+EXTENSION = re.compile(r"(?i)[ ,،]{0,2}(?:\(?\b(?:ext\.?|extension|x)\s?|تحويل[ةه] )(?:رقم )?\d{2,5}\)?")
 PHONE_WORD = re.compile(r"(?i)phone|mobile|\bcell|\btel\b|\bcall\b|whats ?app|\btext me|\breach|جوال|هاتف|تلفون|اتصل|واتس|رقمي|رقمه|رقمها|موبايل|كلمني")
 SOME_NUMBER = re.compile(r"(?<![A-Za-z0-9_.+/#-])\d(?:[ -]?\d){6,12}(?![\w]|[.,/-]\d)")
 SA_ID = re.compile(r"(?<![A-Za-z0-9_.+/#-])[12](?:[ -]?\d){9}(?![\w]|[.-]\d)")
@@ -139,6 +163,8 @@ ORDER_WORD = re.compile(
     r"(?i)order|invoice|track|shipment|ticket|reference|\bref\b|booking|serial|transaction|case (?:no|number)|item|sku|barcode|\bpo\b"
     r"|طلب|فاتور|شحن|تذكر|مرجع|حجز|معامل|عملي[ةه]|بلاغ|تتبع|منتج|تسلسل"
 )
+SOCIAL = re.compile(r"(?i)\b(?:ssn|social security)\b[^\n\d]{0,20}?(\d{3}-?\d{2}-?\d{4})(?![\w-])")
+BANK_ACCOUNT = re.compile(r"(?i)(?:\b(?:bank )?(?:account|acct|a/c)(?: (?:no\.?|number|is))+|(?:ال)?حساب(?:ي|ه|ها|ك)?(?![ء-ي])[^\n\d]{0,28}?رقم(?:ه|ها|ي)?|رقم (?:ال)?حساب(?:ي|ه|ها|ك)?)[^\n\w]{0,4}(?:هو |في [ء-ي ]{2,16}[: ]{1,2})?(\d{10,18})(?!\w)")
 PASSPORT = re.compile(r"(?i)(?:passport|جواز)[^\n\d]{0,25}?\b([A-Z]{1,2}\d{6,8})\b")
 HOME = re.compile(r"(?:[A-Za-z]:[\\/]{1,2}Users[\\/]{1,2}|/Users/|/home/)([^\\/\s\"'<>|:*?,;)\]}`$%{]{2,40})")
 NOBODY = frozenset("user username users you your name me runner ubuntu root admin app node vscode public default shared test work build git".split())
@@ -162,9 +188,15 @@ def _nearest_word(t: str, start: int, end: int) -> str:
     return best
 
 
+def _with_extension(t: str, m: re.Match[str]) -> tuple[int, int]:
+    more = EXTENSION.match(t, m.end())
+    return m.start(), more.end() if more else m.end()
+
+
 def _numbers(t: str) -> Iterator[tuple[str, int, int]]:
     yield from (("email", *m.span()) for m in EMAIL.finditer(t) if not PUBLIC_MAIL.search(m.group()))
     yield from (("iban", *m.span()) for m in SA_IBAN.finditer(t))
+    yield from (("iban", *m.span(1)) for m in BANK_ACCOUNT.finditer(t))
     for m in IBAN.finditer(t):
         if iban_ok(m.group()) or (IBAN_WORD.search(t, max(0, m.start() - 40), m.start()) and re.search(r"\d{4}", m.group())):
             yield "iban", *m.span()
@@ -173,18 +205,19 @@ def _numbers(t: str) -> Iterator[tuple[str, int, int]]:
         if luhn(digits) or (len(digits) == 16 and _nearest_word(t, *m.span()) == "card"):
             yield "card", *m.span()
     for p in (SA_MOBILE, SA_LAND, ODD_MOBILE):
-        yield from (("phone", *m.span()) for m in p.finditer(t))
+        yield from (("phone", *_with_extension(t, m)) for m in p.finditer(t))
     for m in SA_ID.finditer(t):
         near = _nearest_word(t, *m.span())
         if near == "id" or (luhn(_digits(m.group())) and near != "order"):
             yield "national_id", *m.span()
-    yield from (("national_id", *m.span(1)) for m in PASSPORT.finditer(t))
+    yield from (("national_id", *m.span(1)) for p in (PASSPORT, SOCIAL) for m in p.finditer(t))
     for m in WORLD_PHONE.finditer(t):
-        if 8 <= len(_digits(m.group())) <= 15:
-            yield "phone", *m.span()
-    for m in US_PHONE.finditer(t):
-        if _nearest_word(t, *m.span()) != "order":
-            yield "phone", *m.span()
+        if 8 <= len(_digits(m.group())) <= 15 and not TOLL_FREE.match(m.group()):
+            yield "phone", *_with_extension(t, m)
+    for p in (US_PHONE, LOCAL_PHONE):
+        for m in p.finditer(t):
+            if 9 <= len(_digits(m.group())) <= 11 and not TOLL_FREE.match(_digits(m.group())) and _nearest_word(t, *m.span()) != "order":
+                yield "phone", *_with_extension(t, m)
     for m in SOME_NUMBER.finditer(t):
         near = _nearest_word(t, *m.span())
         if near == "id" or (near == "phone" and not re.match(r"9200|800", _digits(m.group()))):
@@ -192,38 +225,99 @@ def _numbers(t: str) -> Iterator[tuple[str, int, int]]:
     yield from (("username", *m.span(1)) for m in HOME.finditer(t) if m.group(1).lower() not in NOBODY)
 
 
+# --- Birth dates and number plates ------------------------------------------------------------------------------------------
+_MONTH = (
+    r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+    r"|يناير|فبراير|مارس|[أاإ]بريل|مايو|يوني[وه]|يولي[وه]|[أا]غسطس|سبتمبر|[أا]كتوبر|نوفمبر|ديسمبر|جانفي|فيفري|[أا]فريل|ماي|جوان|جويلي[ةه]|[أا]وت"
+    r"|كانون (?:ال)?(?:[أا]ول|ثاني)|شباط|[آا]ذار|نيسان|[أا]يار|حزيران|تموز|[آا]ب|[أا]يلول|تشرين (?:ال)?(?:[أا]ول|ثاني)"
+    r"|محرم|صفر|ربيع (?:ال)?(?:[أا]ول|ثاني|[آا]خر)|جماد[ىي] (?:ال)?(?:[أا]ول[ىي]?|ثاني[ةه]?|[آا]خر[ةه]?)|رجب|شعبان|رمضان|شوال|ذ[وي] (?:ال)?(?:قعد[ةه]|حج[ةه]))\.?"
+)
+_YEAR = r"(?:(?:19|20)\d\d|1[34]\d\d)"
+_ERA = r"(?: ?(?:هـ|ه|م|AH|CE)(?![ء-يA-Za-z]))?"
+FULL_DATE = rf"(?:\d{{1,4}} ?[/.-] ?\d{{1,2}} ?[/.-] ?\d{{2,4}}|(?:the )?\d{{1,2}}(?:st|nd|rd|th)?[ -](?:of |من |شهر )*{_MONTH}(?:,? (?:عام |سن[ةه] )?|-)\d{{2,4}}|{_MONTH} \d{{1,2}}(?:st|nd|rd|th)?,? {_YEAR}){_ERA}"
+SHORT_DATE = rf"(?:{_MONTH},? {_YEAR}|(?:the )?\d{{1,2}}(?:st|nd|rd|th)?[ -](?:of )?{_MONTH}(?![ء-يa-z])|{_MONTH} \d{{1,2}}(?:st|nd|rd|th)?(?!\d)|\d{{1,2}}[/-]\d{{1,2}}(?![\d/-]))"
+BIRTH = re.compile(
+    r"(?i)(?:\bd\.? ?o\.? ?b\b\.?|\bborn\b|\bbirth[ _-]?(?:date|day)?\b|\bb-?day\b|(?:ال|وال|و|ب)?ميلاد(?:ي|ك|ه|ها)?(?![ء-ي])|(?:ال|وال|و|من )?مواليد|مولود[ةه]?|[اإ]?نولدت?(?![ء-ي])|(?<![ء-ي])ولدت?(?= (?:في|يوم|عام|سن[ةه]|بتاريخ|\d)))"
+)
+AFTER_BIRTH = re.compile(rf"(?i)(?P<gap>[^\n.!?؟]{{0,34}}?)(?<!\d)(?:(?P<full>{FULL_DATE})|(?P<short>{SHORT_DATE}))(?!\d)")
+BIRTH_YEAR = re.compile(rf"(?i)[\s:=\"']{{0,4}}(?:(?:in|عام|سن[ةه]|في|من|هو|is)\s+){{0,2}}({_YEAR}{_ERA})(?![\d/.-]*\d)")
+BEFORE_BIRTH = re.compile(rf"(?i)(?<!\d)({FULL_DATE})\s?\(?(?:d\.?o\.?b|birth)")
+
+_L = r"[أاإآبحدرسصطعقكلمنهوىي]"
+AR_PLATE = re.compile(rf"(?<![ء-ي\d/.:-])(?:{_L}[ -]{{1,2}}{_L}[ -]{{1,2}}{_L}[ -]{{0,3}}\d{{1,4}}|\d{{1,4}}[ -]{{1,3}}{_L}[ -]{{1,2}}{_L}[ -]{{1,2}}{_L}(?![ -]{{1,2}}(?:{_L}(?![ء-ي])|\d)))(?![ء-ي\w]|[.:/]\d)")
+_PLATE = r"(?:\d{2} [A-Z]{1,3} \d{2,4}|[A-Z]{2}\d{2}[ -]?[A-Z]{3}|[A-Z]{1,3}[ -]?\d{1,3}[ -][A-Z]{1,3}|[A-Z](?: ?[A-Z]){0,3}[ -]?\d{2,5}|\d{1,5}[ -]?[A-Z](?: ?[A-Z]){1,3}|\d{1,3}[ -]?[A-Z]{1,3}[ -]?\d{2,4})(?![\w])"
+PLATE_WORD = re.compile(rf"(?i:\bplates?\b(?: (?:no\.?|number|is))*|\b(?:registration|reg\.?)(?: (?:no\.?|number|is|plate))+|\bnumber ?plate|لوح[ةه]|لوحت[هيك]?ا?)[^\n\d]{{0,22}}?(?<![\w])(?P<plate>{_PLATE}|{_L}{{3}} ?\d{{1,4}}(?!\w)|\d{{1,4}} ?{_L}{{3}}(?![ء-ي]))")
+CAR = re.compile(r"(?i:\b(?:car|vehicle|truck|van|taxi|suv|pickup|motorbike)\b|سيار[ةهت]|مركب[ةهت]|وانيت|شاحن[ةه]|باص|موتر|دباب)[^\n\d]{0,14}?(?<![\w])(?!BMW|GMC|KIA|RAM|SUV|MG )(?P<plate>[A-Z]{3}[ -]?\d{4}|\d{4}[ -][A-Z]{3}|[A-Z]{2}\d{2}[ -]?[A-Z]{3})(?![\w])")
+
+
+def _births(t: str) -> Iterator[tuple[int, int]]:
+    for m in BIRTH.finditer(t):
+        year = BIRTH_YEAR.match(t, m.end())
+        date = AFTER_BIRTH.match(t, m.end())
+        if date:
+            yield date.span("full" if date.group("full") else "short")
+        elif year:
+            yield year.span(1)
+    yield from (m.span(1) for m in BEFORE_BIRTH.finditer(t))
+
+
+def _plates(t: str) -> Iterator[tuple[int, int]]:
+    yield from (m.span() for m in AR_PLATE.finditer(t))
+    for p in (PLATE_WORD, CAR):
+        yield from (m.span("plate") for m in p.finditer(t))
+
+
 # --- Places -------------------------------------------------------------------------------------------------------------
 _AR = r"[ء-ي]+"
 _HONOR = r"(?:الملك|الملكة|الأمير|الامير|الأميرة|الإمام|الامام|الشيخ|أبو|ابو|أبي|ابي|عبد|بن|ابن|أم|ام|بني|وادي|جبل|عين|بئر|دار|باب|ذات|خالد|عمر|عثمان|علي|طارق|سعد|زيد|صلاح)"
-_STREET_NAME = rf"(?:رقم )?(?:\d+|(?:{_HONOR} )*{_AR}(?: بن {_AR}(?: {_AR})?)?)"
-NOT_ROAD = r"(?!الع?ودة|العودة|البحث|الخط[أا]|البريد|التطبيق|الموقع|البنك|المطار|السفر|واحد|طويل|ال?عام)"
-NUM = r"(?:رقم ?)?\d+[A-Za-zأ-ي]?(?![\w])"
+_STREET_NAME = rf"(?:رقم )?(?:\d+|(?!ال)[ء-ي]+ ال(?!يوم(?![ء-ي])|[آا]ن(?![ء-ي])|لي(?![ء-ي])|ذي|تي(?![ء-ي])|قريب|مزدحم|رئيسي)[ء-ي]+|(?:{_HONOR} )*{_AR}(?: بن {_AR}(?: {_AR})?)?)"
+NOT_ROAD = r"(?!(?:[إا]لى|من|في|على|عن|هو|هي|ما|لا|كان|لم|[إا]سقاط)(?![ء-ي])|الع?ودة|العودة|البحث|الخط[أا]|البريد|التطبيق|الموقع|البنك|المطار|السفر|واحد|طويل|ال?عام)"
+NUM = r"(?:رقم ?)?(?:\d+[A-Za-zأ-ي]?|[A-Z]-?\d{0,4})(?![\w])"
+_NTH = r"(?:ال)?(?:[أا]رضي|[أا]ول[ىي]?|ثاني[ةه]?|ثالث[ةه]?|رابع[ةه]?|خامس[ةه]?|سادس[ةه]?|سابع[ةه]?|ثامن[ةه]?|تاسع[ةه]?|عاشر[ةه]?|[أا]خير)"
+_BIG_CITY = r"(?:ال)?(?:رياض|دمام|خبر|منور[ةه]|قاهر[ةه]|كويت|دوح[ةه]|طائف|جد[ةه]|مك[ةه]|[أا]بها|تبوك|دبي|عمان|بيروت|بغداد|[اإ]سكندري[ةه])"
 STRONG_AR = [
     re.compile(rf"(?<![ء-ي])(?:[وف]?[بل]?)(حي (?=ال|\d|الأ|[أ-ي]+(?: ال|[،,])){_AR}(?: (?:الشرقي|الغربي|الشمالي|الجنوبي)[ةه]?)?)"),
     re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:ال)?(?:شقة|شقه|فيلا|فلة|عمارة|عماره|منزل رقم|بيت رقم|مبنى|وحدة رقم|بلوك|بناية|برج(?= {NUM})) {NUM})"),
-    re.compile(r"(?<![ء-ي])((?:ص ?\. ?ب\.?|صندوق (?:ال)?بريد|(?:ال)?رمز (?:ال)?بريدي)(?: هو| رقم)?[ :]{0,3}\d{3,6})"),
+    re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:ال)?حي {_NTH}(?![ء-ي]))"),
+    re.compile(r"(?<![ء-ي])[وف]?[بل]?((?:(?:ال)?(?:مجمع|كمباوند|كومباوند|[إا]سكان|قري[ةه]) (?:ال)?[ء-ي]+ (?:ال)?سكني[ةه]?)|(?:كمباوند|كومباوند) [ء-ي]+)"),
+    re.compile(r"(?<![ء-ي])[وف]?((?:ص ?\. ?ب\.?|صندوق (?:ال)?بريد|(?:ال)?رمز (?:ال)?بريدي)(?: هو| رقم)?[ :]{0,3}\d{3,6})"),
 ]
-STREET_AR = re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:شارع|طريق|ممر|مجمع) {NOT_ROAD}{_STREET_NAME})")
-WEAK_AR = re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:(?:ال)?دور|(?:ال)?طابق|مكتب|غرفة|غرفه|برج|قطعة|وحدة|مدخل|منزل|بيت|رقم|خلف|بجوار|مقابل|قرب|مستودع|محل|صالة) (?:{NUM}|(?:ال)?(?:[أا]رضي|[أا]ول|ثاني|ثالث|رابع|خامس|سادس|سابع|ثامن))|(?:ال)?(?:مبنى|بوابة|بلوك) [أ-ي](?![ء-ي])|(?:عمارة|عماره|برج|مجمع|مبنى|سكن) ال[ء-ي]+)")
+STREET_AR = re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:شارع|طريق|ممر) {NOT_ROAD}{_STREET_NAME})")
+WEAK_AR = re.compile(
+    rf"(?<![ء-ي])[وف]?[بل]?((?:(?:ال)?دور|(?:ال)?طابق|مكتب|غرفة|غرفه|برج|قطعة|قطعه|وحدة|مدخل|منزل|بيت|رقم|خلف|بجوار|مقابل|قرب|مستودع|محل|صالة|جاد[ةه]|حارة|زقاق|سكة) (?:{NUM}|{_NTH}(?![ء-ي]))"
+    rf"|(?:ال)?(?:مبنى|بوابة|بلوك) [أ-يA-Z](?![\w])|(?:عمارة|عماره|برج|مجمع|مبنى|سكن|ميدان|حارة|زقاق|درب) ال[ء-ي]+(?: ال(?:سكني|تجاري|طبي)[ةه]?)?"
+    rf"|(?:المدين[ةه] )?(?:ال)?صناعي[ةه] (?:{_NTH}|ال?جديد[ةه]|ال?قديم[ةه])(?![ء-ي])|مدين[ةه] (?!{_BIG_CITY})[ء-ي]+|(?:ال)?رمز(?: (?:ال)?بريدي)?[ :]{{1,2}}\d{{5}}(?!\d)"
+    r"|(?<=في )ال[ء-ي]+(?= (?:قطع[ةه]|بلوك) \d)"
+    r"|(?:وراء?|خلف|جنب|بجانب|بجوار|جوار|قدام|[أا]مام|مقابل|قرب|قريب من) (?:ال)?(?:مسجد|جامع|مدرس[ةه]|محط[ةه]|بقال[ةه]|صيدلي[ةه]|مستشفى|سوق|مطعم|دوار|[إا]شار[ةه]|بنك|مول|حديق[ةه]|محل|مجمع)(?: (?!في |و|على )[ء-ي]{3,})?"
+    rf"|(?:{_NTH}|[آا]خر) (?:بيت|شارع|عمار[ةه]|فيلا|لف[ةه]|دوار|باب)(?: على (?:ال)?(?:يمين|يسار|شمال)[كه]?)?)"
+)
 _CAP = r"(?:[A-Z][\w'.-]*|\d{1,3}(?:st|nd|rd|th))"
-_KIND = r"(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Lane|Ln\.?|Drive|Boulevard|Blvd\.?|Court|Ct\.?|Way|Close|Place|Square|Terrace|Crescent|Highway|Hwy|Gardens|Grove|Row|Mews|Walk|Heights|Gate|View|Hill|Quay|Rise|Parade|Circle|Loop|Alley)"
+_KIND = r"(?:Street|St\.?|Road|Rd\.?|Avenue|Ave\.?|Lane|Ln\.?|Drive|Dr\.?(?= ?,)|Boulevard|Blvd\.?|Court|Ct\.?|Way|Close|Place|Square|Terrace|Crescent|Highway|Hwy|Gardens|Grove|Row|Mews|Walk|Heights|Gate|View|Hill|Quay|Rise|Parade|Circle|Loop|Alley)"
+# Words that show a sentence, not a street: "2 people on the road".
+_PLAIN = r"(?:the|an?|of|on|in|at|to|and|or|for|from|with|by|is|are|was|people|cars?|way|lanes?|min(?:ute)?s?|hours?|km|miles?|metres?|meters?|days?|weeks?|months?|years?|times?|accidents?|blocks?|along|off|across|down|up|per|this|that|my|your|our|his|her)"
+_STATES = "A[KLRZ]|C[AOT]|D[CE]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY]"
 STRONG_EN = [
     re.compile(rf"\b\d{{1,5}}[A-Za-z]?,? (?:{_CAP} ){{1,4}}{_KIND}(?![\w])"),
     re.compile(r"(?i)\b(?:flat|apt\.?|apartment|villa|building|bldg\.?|house|unit|suite)\s?(?:no\.?|number|#)?\s?\d+[A-Za-z]?\b"),
     re.compile(r"(?i)\bP\.? ?O\.? ?Box:?\s?(?:no\.? ?)?\d+"),
     re.compile(r"\b(?:Al[ -]?)?[A-Z][a-z]+ (?:District|Dist\.|Neighborhood|Neighbourhood|Compound|[Dd]istrict|[Nn]eighbou?rhood)\b"),
     re.compile(r"(?i)\b(?:postal code|post ?code|zip(?: code)?)\s?(?:is|:)?\s?\d{5}(?:-\d{4})?\b"),
-    re.compile(r"\bStreet \d{1,4}\b"),
+    re.compile(r"(?i)\b(?:street|road)(?: no\.?)? \d{1,4}\b"),
+    re.compile(rf"(?i)\b(?:no\.? ?)?\d{{1,5}}[a-z]?,? (?:(?!{_PLAIN}\b)[a-z][a-z'-]+ ){{1,3}}(?:street|st|road|rd|avenue|ave|lane|ln|blvd|boulevard|crescent)\b(?!')\.?"),
+    re.compile(r"(?i)\b(?:al|el)[ -][a-z]+ (?:district|compound|neighbou?rhood|quarter)\b"),
+    re.compile(r"\b[A-ZÄÖÜ][\wäöüß-]*(?:stra(?:ß|ss)e|str\.) ?\d{1,4}[a-z]?\b"),
+    re.compile(r"(?i)\bh(?:ouse)?\.? ?no\.? ?\d[\w/-]*"),
+    re.compile(rf"\b(?:{_STATES}) (\d{{5}}(?:-\d{{4}})?)\b"),
     re.compile(r"\b\d{1,4},? (?:[Rr]ue|[Aa]venue|[Vv]ia|[Cc]alle|[Bb]oulevard) (?:(?:de|des|du|la|le|del|della|al|el) ){0,2}[A-Z]\w+"),
-    re.compile(r"\b[A-Z]{1,2}\d[\dA-Z]? \d[A-Z]{2}\b"),
+    re.compile(r"(?i)\b[a-z]{1,2}\d[\da-z]? \d(?!st\b|nd\b|rd\b|th\b|pm\b|am\b|kg\b|km\b|cm\b|mm\b|gb\b|mb\b|tb\b)[a-z]{2}\b"),
     re.compile(r"\b(?:hayy?|Hayy?) [Aa]l[ -]?\w+"),
 ]
 STREET_EN = re.compile(rf"\b(?:{_CAP} ){{1,4}}(?:Street|St\.|Road|Rd\.?|Avenue|Ave\.?|Lane|Boulevard|Blvd\.?)(?![\w])")
-WEAK_EN = re.compile(r"(?i)\b(?-i:(?:[A-Z][a-z]+ ){1,3}(?:Center|Centre|Towers?|Plaza|Building|Mall|Residences?|Complex|Industrial (?:City|Area)))\b|\b(?:warehouse|hall|shop|lane|road|floor|room|block|tower|gate|level|office|building|villa)\s?(?:no\.?|#)?\s?(?:\d+[A-Z]?|[A-Z])\b|\b\d{1,2}(?:st|nd|rd|th) floor\b|\b(?-i:Al[ -][A-Z][a-z]+)\b")
-CITY_CODE = re.compile(r"(?i)(?:riyadh|jeddah|dammam|khobar|makkah|mecca|madinah|medina|dhahran|jubail|taif|abha|tabuk|buraidah|hail|jazan|الرياض|جدة|جده|الدمام|الخبر|مكة|المدينة|الظهران|الجبيل|الطائف|أبها|ابها|تبوك|بريدة|حائل|جازان)[ ,،-]{1,3}(\d{5}(?:-\d{4})?)(?!\d)")
+WEAK_EN = re.compile(r"(?i)\b(?-i:(?:[A-Z][a-z]+ ){1,3}(?:Center|Centre|Towers?|Plaza|Building|Mall|Residences?|Complex|Hills|Nagar|Colony|Enclave|Village|(?:Industrial |Business |Trading )?(?:Estate|Park)|Free Zone(?: (?:North|South|East|West))?|Industrial (?:City|Area)))\b|\b(?:warehouse|hall|shop|lane|road|floor|room|block|tower|gate|level|office|building|villa|plot|sector|phase)\s?(?:no\.?|#)?\s?(?:\d+[A-Z]?|(?-i:[A-Z])-?\d*)\b|\bno\.? \d{1,4}\b|\b\d{1,2}(?:st|nd|rd|th) floor\b|\b(?-i:Al[ -][A-Z][a-z]+)\b")
+CITY_CODE = re.compile(r"(?i)(?:hyderabad|mumbai|delhi|bangalore|bengaluru|chennai|pune|kolkata|lahore|karachi|islamabad|dhaka|cairo|amman|muscat|manila|makati|istanbul|ankara|casablanca|rabat|tunis|مسقط|القاهرة|عمان|اسطنبول|الدار البيضاء|riyadh|jeddah|dammam|khobar|makkah|mecca|madinah|medina|dhahran|jubail|taif|abha|tabuk|buraidah|hail|jazan|الرياض|جدة|جده|الدمام|الخبر|مكة|المدينة|الظهران|الجبيل|الطائف|أبها|ابها|تبوك|بريدة|حائل|جازان)[ ,،-]{1,3}(\d{5,6}(?:-\d{4})?|PC ?\d{3})(?!\d)")
 SHORT_ADDRESS = re.compile(r"(?<![A-Za-z0-9_])[A-Z]{4} ?\d{4}(?![\w])")
 SHORT_WORD = re.compile(r"(?i)deliver|\bdrop\b|pick ?up|location|توصيل|موقع|سكن|عنوان|address|الوطني")
-BETWEEN = re.compile(r"[\s،,.–/-]{0,4}(?:و|في |رقم )?")
+BETWEEN = re.compile(r"[\s،,.–/-]{0,4}(?:و|في |رقم |ب|ل)?")
 PUBLIC_ROAD = re.compile(r"الملك|الأمير|الامير|King |Prince ")
 
 
@@ -267,10 +361,21 @@ def find(source: str, seen: frozenset[str] = frozenset()) -> list[Found]:
 
     for a, b in _secrets(t):
         take("secret", a, b)
+    for a, b in _births(t):
+        take("birthdate", a, b)
+    for a, b in _plates(t):
+        take("plate", a, b)
     for kind, a, b in _numbers(t):
         take(kind, a, b)
     for a, b in _places(t):
-        take("address", a, b)
+        for run in re.finditer(b"\0+", taken[a:b]):  # a code in the middle must not let the rest of the address go
+            start, end = a + run.start(), a + run.end()
+            while start < end and not t[start].isalnum():
+                start += 1
+            while end > start and not (t[end - 1].isalnum() or t[end - 1] == "."):
+                end -= 1
+            if (start, end) == (a, b) or re.search(r"\w{2}", t[start:end]):
+                take("address", start, end)
     for part in find_names(t, seen):
         take("person", part.start, part.end, part)
     return sorted(found, key=lambda f: f.start)
