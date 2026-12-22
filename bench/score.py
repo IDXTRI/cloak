@@ -1,4 +1,4 @@
-"""Score the engine. Usage: python bench/score.py [practice|heldout|heldout2] [--show] [--json]
+"""Score the engine. Usage: python bench/score.py [practice|heldout|heldout2|heldout3] [--show] [--json]
 
 --show prints the misses. Never use it on a sealed set before the engine is frozen.
 """

@@ -4,7 +4,7 @@
 
 ![What you write on the left, what the chatbot sees on the right](docs/media/page-en.jpg)
 
-**Despite the name, it does not catch everything.** On 110 new test texts it fully hid 94 of every 100 private details. Always read the right side before you send it.
+**Despite the name, it does not catch everything.** On 110 new test texts it fully hid 96 of every 100 private details. Always read the right side before you send it.
 
 ## Try it
 
@@ -42,34 +42,32 @@ Everything stays in memory and is forgotten when you close it.
 
 ## How well it works
 
-Two sets of invented texts were written by an AI model that never saw this code. Each was committed before it was scored, and scored before I read a single miss.
+I tested it on invented texts written by an AI model that never saw the code. The texts were committed before they were scored, and the score was committed before I read a single miss.
 
-This is the second set, 110 texts with 243 private details:
+This is the code you see here, on 110 new texts with 238 private details:
 
 | Type | Details | Hidden | Partly | Missed | False alarms |
 |---|---|---|---|---|---|
-| Names | 101 | 95 | 0 | 6 | 4 |
-| Addresses | 32 | 27 | 3 | 2 | 0 |
-| Phones | 28 | 26 | 1 | 1 | 0 |
-| Passwords and keys | 24 | 24 | 0 | 0 | 0 |
-| Emails | 20 | 19 | 0 | 1 | 0 |
-| Saudi IDs | 18 | 18 | 0 | 0 | 1 |
+| Names | 100 | 98 | 0 | 2 | 5 |
+| Addresses | 28 | 24 | 3 | 1 | 1 |
+| Phones | 28 | 27 | 0 | 1 | 2 |
+| Passwords and keys | 24 | 22 | 0 | 2 | 0 |
+| Emails | 20 | 20 | 0 | 0 | 0 |
+| Saudi IDs | 18 | 18 | 0 | 0 | 0 |
 | IBANs | 12 | 12 | 0 | 0 | 0 |
 | Cards | 8 | 8 | 0 | 0 | 0 |
-| **All** | **243** | **229 (94.2%)** | **4** | **10** | **5** |
+| **All** | **238** | **229 (96.2%)** | **3** | **6** | **8** |
 
-- Of the 28 texts with nothing private in them, 1 was changed by mistake.
-- Of 53 invented answers with altered stand-ins, 45 came back exactly right. Unaltered: 15 of 15.
-- The first set, with an earlier version, gave 90.4% (265 of 293).
+- Of the 26 texts with nothing private in them, 1 was changed by mistake.
+- Of 53 invented answers with altered stand-ins, 50 came back exactly right. Unaltered: 15 of 15.
+- Two earlier versions, each on its own new texts, got 90.4% and then 94.2%.
 
-I then fixed what the misses showed. The code here scores 99.2% on that same set, but **that is not a fair number**, because I had seen the answers. The fixed version has no fresh score yet.
-
-Run it yourself with `python bench/score.py heldout2`. The original results are in [bench](bench/README.md).
+Another 110 texts would give a slightly different number. Run it yourself with `python bench/score.py heldout3`. All results are in [bench](bench/README.md).
 
 ## Limits
 
 - The texts were invented by an AI model. Real messages are messier, so expect more misses.
-- It mostly misses names that are not in its list and have no hint around them, and names that are also everyday words, like رمضان.
+- It misses names that are not in its list and have no hint around them, names that are also everyday words, like رمضان, some PINs, and parts of unusual addresses.
 - It does not look for birth dates, car plates, company names or IP addresses.
 - Hiding a name does not hide a story. "The only dentist in my village" can still point to one person.
 - The chatbot cannot work with what it cannot see. Asked for the last four digits of a hidden number, it will get them wrong.

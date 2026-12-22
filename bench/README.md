@@ -7,14 +7,16 @@ Every person, number and address here is invented. The IDs, IBANs and cards were
 | `practice` | 60 texts I tuned on. Its score means little. |
 | `heldout` | First sealed set: 130 texts, 90 chatbot answers. |
 | `heldout2` | Second sealed set: 110 texts, 80 chatbot answers. |
+| `heldout3` | Third sealed set: 110 texts, 80 chatbot answers. The score in the README. |
 
 An AI model wrote the sealed sets from a description of the task, without seeing the engine. The order is in the git history: texts committed, engine frozen, score taken, only then were the misses read.
 
 - `first-score.txt` is the fair score, taken before any miss was read.
+- `heldout3` has only a first score: the engine has not changed since.
 - `after-fixes.txt` is the same set after I fixed what I saw. It is not a fair score.
 
 ```
-python bench/score.py heldout2          # add --show to list the misses
+python bench/score.py heldout3          # add --show to list the misses
 python bench/speed.py practice-x5
 ```
 
