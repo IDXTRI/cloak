@@ -28,6 +28,9 @@ ENGLISH = frozenset("""fires fears ferrous forces ferris mason amazon mizzen moi
 NO_TANWEEN = frozenset("عمر أحمد إبراهيم إسماعيل يوسف يعقوب إسحاق يونس إدريس موسى عيسى يحيى سليمان عثمان سلمان عدنان مروان عمران غسان حمدان زيدان شعبان رمضان يزيد أشرف أكرم أمجد أيمن أنور أسعد أسامة حمزة طلحة معاوية".split())
 
 
+NOT_A_FAMILY = re.compile("(?:شعاب|شعب|جزر|[أا]حجار|حجر|كائنات|حيوانات|مستعمرات) +ال?$|(?:الشعاب|الجزر|الشعب|الأحجار) +$")
+
+
 class Hit(NamedTuple):
     start: int
     end: int
@@ -130,6 +133,8 @@ def _written_like(e, m: re.Match[str]) -> str:  # type: ignore[no-untyped-def]
     if e.kind == "person":
         return _real(e, "ar" if re.search("[ء-ي]", m.string[max(0, m.start() - 20) : m.end() + 20]) else "en")[0]
     real: str = e.real[""]
+    if e.kind == "address" and "STREET" in m.group():
+        return real.upper()
     if e.kind != "phone":
         return real
     from .wall import _phone_id
@@ -183,6 +188,8 @@ def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
         kept = "".join(re.findall(rf"[{MARKS}]+$", m.group("name")))  # the vowel at the end belongs to the grammar, not to the name
         tail = kept + tail
         real_article = real.startswith("ال")
+        if family and tail.startswith(("ة", "ه")) and NOT_A_FAMILY.search(t, max(0, m.start() - 14), m.start()):
+            continue  # a coral reef
         if family and real_article:
             if not art:
                 real = real[2:]
@@ -195,7 +202,7 @@ def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
         if "ا" in tail and re.search("[ةاءىه]$", real):
             tail = tail.replace("ا", "")
         if e.group == "woman" or real in NO_TANWEEN:  # "لعمر", never "لعمرٍ"
-            tail = re.sub("[ًٌٍ]|ا(?=[ً]?$)", "", tail)
+            tail = re.sub("[ًٍ]|ا(?=[ً]?$)", "", tail.replace("ٌ", "ُ"))
         yield Hit(m.start() + len(glue_text), m.end(), real + tail, "person", guess)
     if e.group.startswith("western") and len(stand) >= 6:  # long foreign names lose or change a letter in Arabic
         for m in re.finditer(rf"{LEFT}[وفبلك]?(?P<name>{key(stand)[0]}[ء-ي]{{4,}}){RIGHT}", t.translate(str.maketrans("أإآ", "ااا"))):
@@ -238,7 +245,7 @@ def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
         name = "".join(c for c in unicodedata.normalize("NFD", name) if not unicodedata.combining(c))  # "Firās"
         low, plural = name.lower(), ""
         if low not in exact and low.endswith("s") and low[:-1] in exact:
-            low, name, plural = low[:-1], name[:-1], name[-1]
+            low, name, plural = low[:-1], name[:-1], "" if low.endswith("ss") else name[-1]  # "Firass" is a spelling, not a plural
         if low not in exact and not _sounds_like(name, core, bool(al)):
             continue
         real, guess = _real(e, "en")
@@ -250,7 +257,7 @@ def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
             real = real.upper()
         elif name.islower() and not al.strip(" -‐‑–'’").istitle():
             real = real.lower()
-            if al and al.isalpha():  # "alyasmini" in a user name
+            if al and al.isalpha() and t[max(0, start - 1) : start] in {".", "_", "@", "-"}:  # "sarah.alqahtani" in a user name
                 real = re.sub("^al-", "al", real)
         yield Hit(start, m.end(), real + plural, "person", guess)
 

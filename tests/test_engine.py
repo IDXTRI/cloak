@@ -50,6 +50,18 @@ def sent(text: str) -> str:
     ("my car KSA 4821 XRB", "my car PLATEXXXX101"),
     ("السباك أبانوس رقمه 0599990000", "السباك فراس رقمه 05XXXX101"),
     ("شهد وينك؟", "لجين وينك؟"),
+    ("نسيت رمز الخزنة؟ لا، لقيته: ٨٨٢٠٤١.", "نسيت رمز الخزنة؟ لا، لقيته: KEYXXXX101."),
+    ("Backup account uses Zq7-hT2m-Kp9x-Lw4c.", "Backup account uses KEYXXXX101."),
+    ("تاريخ ولادتها الخامس من شعبان ١٤٢٠هـ، كم عمرها", "تاريخ ولادتها DATEXXXX101، كم عمرها"),
+    ("born on the fifth of May 1990", "born on DATEXXXX101"),
+    ("Reem to send the budget", "Lujain to send the budget"),
+    ("اتصل على عمتك هدى", "اتصل على عمتك لجين"),
+    ('the passphrase is "copper kettle 9 moons"', 'the passphrase is "KEYXXXX101"'),
+    ("https://api.test/v1?key=ab12CD34ef56GH78", "https://api.test/v1?key=KEYXXXX101"),
+    ("رقمي صفر خمسة خمسة ستة ثلاثة ثلاثة اثنين واحد صفر تسعة", "رقمي 05XXXX101"),
+    ("username: r.delacroix", "username: userXXXX101"),
+    ("My landlord Giorgos is late", "My landlord Avery is late"),
+    ("قائمة الضيوف: بدرية، نوال، أم سعد", "قائمة الضيوف: لجين، رزان، أم فراس"),
     ("رمز الخزنة 664021", "رمز الخزنة KEYXXXX101"),
     ("رمز الدخول صار 1953 من اليوم", "رمز الدخول صار KEYXXXX101 من اليوم"),
     ("the safe is 48-17-93", "the safe is KEYXXXX101"),
@@ -76,7 +88,7 @@ def test_hides(text, expected):
     "والوضع كريم وجميل، أمل أن يستمر", "وسارت الأمور لدينا بشكل حسن", "جامعة الملك سعود وجامعة الملك فيصل", "محمد صلى الله عليه وسلم",
     "رقم طلبي 1000017672 لم يصل", "Order 4000-7781-2290 shipped", "API_KEY=<your-key-here> and process.env.API_KEY", "Alan Turing wrote this in 1950",
     "version 4.12.1, call 920012345", "In May the rose garden was green", "King Fahd University of Petroleum", "commit 9f8c2ab41d", "The password policy changed in 2026.",
-    "إيميلي هو الأفضل للتواصل", "What did Neil Armstrong say?", "أحفظه بطريقة آمنة", "حساسية من الفول السوداني", "max_tokens=4096", "وش الرمز البريدي؟\n12345 حق الرياض",
+    "إيميلي هو الأفضل للتواصل", 'He sent a "password reset" email and "try again" message', "https://shop.test/item?code=SUMMER2026&color=red", "user: postgres", "Hope to meet you soon", "Pick good user names. You can change them", "راتبي 9000 والقسط الشهري 800", "يا شيخ وش السالفة", "الاشتراك السنوي أرخص من الشهري", "use XXX 0000 as a car plate placeholder", "يسكن الناس قرب الأنهار", "What did Neil Armstrong say?", "أحفظه بطريقة آمنة", "حساسية من الفول السوداني", "max_tokens=4096", "وش الرمز البريدي؟\n12345 حق الرياض",
     "I bought a car, model GLE 450, for SAR 210000 in MAR 2024", "order ABC 1234 for car mats", "primary key user_accounts_2024_idx_main", "09:15:23 nginx: restarted", "What is the password policy?\nIt changed in 2026", "The Dean of Science will speak", "راحت فلوسي كلها", "طلعت النتيجة اليوم", "Order account number 12", "ما علي دين لأحد", "أنا محتاج مساعدة في الواجب", "الموعد يوم الأحد الساعة 5", "Our toll-free line is 800 123 4567",
     "Meeting on 14 March 2026 at 5", "عيد الفطر 1 شوال 1447", "2 people on the road", "name,size\nDEBUG,3\nVite,4", "رمز المنتج 48213", "رمز الخصم SAVE2026", "أ ب ج",
 ])
@@ -94,7 +106,8 @@ BENT = [
     ("بشارع XXXX 105", "بحي النرجس، شارع الندى 12"), ("at xxxx106 street, Riyadh", "at 14 Palm Street, Flat 3, Riyadh"), ("the Ashcombes", "the Carters"),
     ("لـLujain", "لـSarah"), ("tell Firās", "tell Khalid"), ("engineer F. Al-Yasmini", "engineer K. Al-Qahtani"), ("**شارع** **XXXX105**", "**حي النرجس، شارع الندى 12**"),
     ("Dear Mr. al-Yasmini", "Dear Mr. al-Qahtani"), ("born DATE XXXX 108.", "born 14/03/1998."), ("(datexxxx108)", "(14/03/1998)"), ("plate-xxxx-109", "ح د ر 4821"),
-    ("لوحة PLATEXXXX١٠٩", "لوحة ح د ر 4821"), ("لمازنٍ", "لعمر"), ("lujain.alyasmini", "sarah.alqahtani"), ("الياسمينيين", "القحطانيين"), ("عزيزتي روينا آشكوم", "عزيزتي إيميلي كارتر"),
+    ("لوحة PLATEXXXX١٠٩", "لوحة ح د ر 4821"), ("لمازنٍ", "لعمر"), ("lujain.alyasmini", "sarah.alqahtani"), ("| lujain alyasmini |", "| sarah al-qahtani |"), ("Firass is here", "Khalid is here"),
+    ("الشعاب المرجانية جميلة", "الشعاب المرجانية جميلة"), ("الياسمينيين", "القحطانيين"), ("عزيزتي روينا آشكوم", "عزيزتي إيميلي كارتر"),
     ("Error code XXX101", "Error code XXX101"), ("Rowan trees", "Rowan trees"), ("بفراسة عالية", "بفراسة عالية"), ("Section 101", "Section 101"), ("Fires are out", "Fires are out"), ("لجنة الفرسان", "لجنة الفرسان"),
 ]
 
@@ -173,3 +186,16 @@ def test_nothing_hidden_is_still_in_what_leaves():
 def test_odd_input_survives(text):
     wall = Wall()
     assert wall.restore(wall.hide(text).text).text == text
+
+
+def test_two_numbers_in_words_stay_two():
+    wall = Wall()
+    text = "zero five five one two three four five six seven, or: one two three four five six seven eight"
+    out = wall.hide(text).text
+    assert out == "05XXXX101, or: 05XXXX102" and wall.restore(out).text == text
+
+
+def test_every_listed_name_has_a_group():
+    from cloak.names import lexicon
+
+    assert {k.group for k in lexicon().values()} == {"woman", "man", "family", "western-first", "western-family"}

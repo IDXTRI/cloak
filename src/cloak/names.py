@@ -44,7 +44,7 @@ def words(text: str) -> frozenset[str]:
 TITLE = words("""الدكتور الدكتوره دكتور دكتوره الاستاذ الاستاذه استاذ استاذه المهندس المهندسه السيد السيده الاخ الاخت الشيخ الشيخه
     اسمي اسمه اسمها البروفيسور الكابتن د م أ أ.د mr mrs ms miss dr prof professor eng engr sir madam auntie aunty uncle coach captain capt sgt pastor sheikh sheikha""")
 FEMALE_TITLE = words("الدكتوره دكتوره الاستاذه استاذه المهندسه السيده الاخت الشيخه اسمها الموظفه العميله المريضه الطالبه المستاجره ام بنت mrs ms miss")
-ROLE = words("""السباك الكهربائي النجار الحلاق الطباخ المدرب المدربه الخياط الخياطه البواب الميكانيكي الدهان الحداد المزارع الخباز الجزار الصيدلي المربيه الطباخه الكوافيره المصور المصوره المترجم المترجمه
+ROLE = words("""عمتك عمتي عمته عمتها خالتك خالته خالتها عمك عمه عمها خالك خاله خالها اخوك اخوه اخوها اختك اخته اختها ولدك ولده ولدها بنتك بنته بنتها ابنك ابنها جارك جاركم صديقك صاحبك صاحبي صاحبتي زوجتك زوجك زميلك مديرك امك ابوك ربيعي خويي السباك الكهربائي النجار الحلاق الطباخ المدرب المدربه الخياط الخياطه البواب الميكانيكي الدهان الحداد المزارع الخباز الجزار الصيدلي المربيه الطباخه الكوافيره المصور المصوره المترجم المترجمه
     السمسار الوسيط البائع البائعه المالك المالكه الكاشير الجار الجاره جاري جارتي جارنا جارتنا سباك كهربائي نجار mom mum dad mother father brother sister wife husband son daughter fiance fiancee landlady plumber
     electrician driver nanny tutor dentist accountant lawyer العم العمه الموظف الموظفه العميل العميله المريض المريضه المستاجر المستاجره الطالب الطالبه المدير المديره المدعو المدعوه المؤجر
     جدي جدتي السواق الشغاله الخادمه خطيبي خطيبتي حماتي عمي مرت roommate boss neighbour neighbor landlord nephew niece uncle aunt cousin
@@ -92,7 +92,7 @@ Crystal Palace|Florence Nightingale|Rosa Parks|Sam Altman|Mark Zuckerberg|Satya 
 Linus Torvalds|Guido van Rossum|Grace Hopper|Stephen Hawking|Michael Jackson|محمد بن سلمان|كريستيانو رونالدو|ليونيل ميسي|تركي آل الشيخ|نزار قباني|أم كلثوم|محمد عبده|ألبرت أينشتاين
 Mahatma Gandhi|Leonardo da Vinci|Naguib Mahfouz|Khalil Gibran|Kahlil Gibran|Ibn Battuta|Ibn Khaldun|Omar Khayyam|Agatha Christie""".replace("\n", "|").split("|"))
 
-NOT_NAMES = words("""وجود بوجود روي روى رايت سكوت بقول اذا نسبا رضاعا شيخنا دليل بني لي له لك لنا به بي سعاده رييس رييسه بريدي ايميلي بارك هاني aws i the a an it he she we you they this that my your our his her their is are was am be not no yes ok please thanks thank regards
+NOT_NAMES = words("""المقدم المقدمه الاشتراك القسط السنوي الاسبوعي اليومي وجود بوجود روي روى رايت سكوت بقول اذا نسبا رضاعا شيخنا دليل بني لي له لك لنا به بي سعاده رييس رييسه بريدي ايميلي بارك هاني aws i the a an it he she we you they this that my your our his her their is are was am be not no yes ok please thanks thank regards
     best kind warm sincerely yours dear hi hello hey sir madam team all everyone hiring customer support manager hr admin service sales
     registrar dean professor editor recruiter landlord neighbour neighbor resident residents passenger sirs both everybody colleague colleagues
     monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november
@@ -212,8 +212,10 @@ def _unknown_ok(w: Word) -> bool:
 
 
 BY_PHONE = re.compile(r"\s?[:(–-]?\s?(?:\+|00|0)[1-9][\d -]{6,}")  # a name with a number right after it
+TO_DO = re.compile(r" to (?:send|check|book|call|write|review|update|fix|rotate|chase|prepare|confirm|follow|share|draft|finish|contact|email|schedule|order|bring|test|deploy|talk|ask|buy|get|make|set|clean|print|pay|submit|sign|join|present|handle|collect|speak|arrange|create|move|add|find|look|take|report|reply|meet|help|organi[sz]e|run)\b")
 THEIR_NUMBER = re.compile(r"[ ،,:(-]{0,3}(?:رقمه|رقمها|جواله|جوالها|هاتفه|هاتفها|واتسابه)(?![ء-ي])")
 WHERE_ARE_YOU = re.compile(r"[ ،,]{1,2}(?:وينك|وينج|فينك|كيفك|كيف حالك|شلونك|شخبارك|وش اخبارك|ردي|رد علي|ردي علي|تعال|تعالي|اتصلي|كلميني|كلمني|جاوبي|لو سمحتي|لو سمحت|ارسلي|ارسل لي|ترى|صباح الخير|مساء الخير|حبيبتي|حبيبي)(?![ء-ي])")
+MONTHLY = re.compile(r"(?:السنوي|سعر|[اإ]شتراك|قسط|دخل|راتب|[إا]يجار|تقرير|مبلغ|رسوم|دفع|هدف|اجتماع|فاتور[ةه]|معدل|بدل|سنوي)[ء-ي]*(?: [ء-ي]+){0,3} *$")
 INITIAL = re.compile(r"(?<![\w.])[A-Z]\. ?(?=[A-Z][a-z]{2})([A-Z][a-z]+)")
 
 
@@ -325,7 +327,9 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
             continue
         before = cue(i)
         after = ws[i + 1].key if i + 1 < len(ws) and ws[i + 1].near else ""
-        if (w.key == key("علي") and (before in ON_ME or before[1:] in ON_ME or after in ON_ME_BEFORE)) or re.match(r" *(?:صلى الله|ﷺ|رضي الله|عليه السلام)", text[w.end : w.end + 24]):
+        if w.key == key("الشهري") and MONTHLY.search(text[max(0, w.start - 60) : w.start]) and before not in TITLE | ROLE and not (i and w.near and ws[i - 1].known) or w.key == key("مولود") and re.match(r"\s*(?:في|يوم|عام|سنة|بتاريخ|[\d٠-٩])", text[w.end : w.end + 10]) or w.key == key("شيخ") and before == key("يا") and not (i + 1 < len(ws) and ws[i + 1].near and ws[i + 1].known):
+            off[i] = True  # "monthly", "born on", "hey man"
+        elif (w.key == key("علي") and (before in ON_ME or before[1:] in ON_ME or after in ON_ME_BEFORE)) or re.match(r" *(?:صلى الله|ﷺ|رضي الله|عليه السلام)", text[w.end : w.end + 24]):
             off[i] = True
         elif before == "the" and w.near and w.key in LOWER_WORDS:  # "the Dean of Science"
             off[i] = True
@@ -343,8 +347,14 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
             w.name = True
         elif not w.known and w.arabic and before in ROLE and before not in {"مع", "عند", "حق", "يا", "ابو", "ام", "ابا", "ابي"} and not re.fullmatch("م.{2}و.|.{3,}ي|موجود|جديد|ممتاز|كويس|زين|شاطر|غالي|رخيص|هنا|هذا|اللي", w.key) and THEIR_NUMBER.match(text, w.end) and _unknown_ok(w):
             w.name = True  # "the plumber X, his number is"
+        elif w.known and not w.arabic and w.title_case and w.key not in {"hope", "will"} and TO_DO.match(text, w.end) and re.search(r"(?:^|[;:.,•*\n-])\s*$", text[max(0, w.start - 4) : w.start]):
+            w.name = True  # "Reem to send the budget; Ben to book a room"
         elif w.known and w.arabic and (WHERE_ARE_YOU.match(text, w.end) and re.search(r"(?:^|[\n:.!؟\"“])\s*$", text[: w.start][-6:]) or before == "لي" and i > 1 and ws[i - 2].key in SAID_AR and text[w.end : w.end + 2].strip().startswith(":")):
             w.name = True  # "X, where are you?", "X told me:"
+        elif not w.arabic and not w.known and w.title_case and before in ROLE and w.near and _first_name_shape(w) and re.search(r"(?i)\b(?:my|our|his|her|their|your) (?:\w+ )?$", text[max(0, ws[i - 1].start - 14) : ws[i - 1].start]):
+            w.name = True  # "my landlord Giorgos"
+        elif w.arabic and re.fullmatch("عبدول|عبدل", w.key) and i + 1 < len(ws) and ws[i + 1].near and ws[i + 1].key not in NOT_NAMES:
+            w.name = ws[i + 1].name = ws[i + 1].joined = True  # "عبدول كريم", as Abdul Karim is often written
         elif w.arabic and not w.known and len(w.key) > 5 and w.key.startswith("عبدال"):
             w.name = True  # Servant of the ...: always a name
         elif w.known and w.title_case and BY_PHONE.match(text, w.end):
@@ -439,7 +449,7 @@ def _famous(text: str) -> list[tuple[int, int]]:
 
 
 INTRODUCED = re.compile(
-    r"(?im)(?:\bmy name(?:'s| is)|\bname\s*:(?!\s*[\w-]+-)|\bnamed|\bsigned by|\bthis is(?= [A-Z])|\bi am(?= [A-Z])|\bi'm(?= [A-Z])|اسمي|الاسم(?: الكامل)?\s*:|^\[?(?:\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}[,،T ]{1,2})?\d{1,2}:\d{2}(?::\d{2})?(?: ?[ap]m| ?[صم])?\]?(?: ?[-–])? ?(?!(?:error|info|warn\w*|debug|trace|fatal|notice|critical|system|server|client|note|total|status|user|admin|bot|nginx|docker|kernel|redis|postgres|mysql|node|npm|systemd|sshd|cron|app|api|db|web|worker|job|build|test|step)\b)(?=[^\W\d]+(?: [^\W\d]+){0,2}:))\s*"
+    r"(?im)(?:\bmaiden name(?:'s| is|:)(?= [A-Z])|\bmy name(?:'s| is)|\bname\s*:(?!\s*[\w-]+-)|\bnamed|\bsigned by|\bthis is(?= [A-Z])|\bi am(?= [A-Z])|\bi'm(?= [A-Z])|اسمي|الاسم(?: الكامل)?\s*:|^\[?(?:\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}[,،T ]{1,2})?\d{1,2}:\d{2}(?::\d{2})?(?: ?[ap]m| ?[صم])?\]?(?: ?[-–])? ?(?!(?:error|info|warn\w*|debug|trace|fatal|notice|critical|system|server|client|note|total|status|user|admin|bot|nginx|docker|kernel|redis|postgres|mysql|node|npm|systemd|sshd|cron|app|api|db|web|worker|job|build|test|step)\b)(?=[^\W\d]+(?: [^\W\d]+){0,2}:))\s*"
 )
 SIGNED = re.compile(r"(?i)(?:regards|sincerely|thanks|thank you|cheers|best|yours|faithfully|تحياتي|التحيه|التحية|شكرا|تقديري|الاحترام|المخلص|المخلصه)(?:[,،.!]?\s*\n+\s*|, (?=[A-Z][a-z]+ [A-Z]))")
 
@@ -448,8 +458,8 @@ _AR_WHO = r"(?:موظف|عميل|مريض|طالب|مستأجر|مستاجر|م�
 LABEL = re.compile(  # the start of a field that holds a person: "Patient: ...", "customer": "..."
     r"(?im)(?:(?<![\w-])(?:full[ _]?name|(?:first|last|sur|family|customer|client|patient|employee|student|guest|contact|user|account|card ?holder)[ _]?name|customer|client|patient|tenant|landlord"
     r"|employee|candidate|applicant|student|teacher|supervisor|driver|nurse|contact(?: person| for [^:\n]{1,30})?|emergency contact(?: for [^:\n]{1,30})?|next of kin|guest|passenger|reviewer|assignee|author|owner|sender|recipient|beneficiary|attendee"
-    r"|cv|r[eé]sum[eé]|(?:prepared|approved|reported|submitted|reviewed|written|assigned|requested|signed)[ _](?:by|to)|minutes taken by)"
-    rf"|(?:ال)?اسم(?:[ _](?:ال)?(?:{_AR_WHO}|كامل|ثلاثي|رباعي|[أا]ول))?|(?:ال){_AR_WHO}|الحضور|الحاضرون|تقييم [أا]داء|السير[ةه] الذاتي[ةه]|سير[ةه] ذاتي[ةه])"
+    r"|guests|attendees|participants|members|names|invited|passengers|cv|r[eé]sum[eé]|(?:prepared|approved|reported|submitted|reviewed|written|assigned|requested|signed)[ _](?:by|to)|minutes taken by)"
+    rf"|(?:ال)?اسم(?:[ _](?:ال)?(?:{_AR_WHO}|كامل|ثلاثي|رباعي|[أا]ول))?|(?:ال){_AR_WHO}|ولي (?:ال)?[أا]مر(?:ه|ها)?|(?:ال)?وصي|جهة الاتصال|قائمة [ء-ي]{3,12}|الضيوف|المدعو[وي]ن|الأسماء|أسماء [ء-ي]{3,12}|الحضور|الحاضرون|تقييم [أا]داء|السير[ةه] الذاتي[ةه]|سير[ةه] ذاتي[ةه])"
     r"[\"']?\s{0,2}(?:[:=|]|(?<=by)(?= )|[-–] )\s{0,2}[\"'\[]{0,2}\s?"
 )
 
@@ -523,7 +533,7 @@ def _spread(text: str, ws: list[Word], off: list[bool]) -> None:
                     there = b if a == i else a
                     other = ws[there]
                     gap = text[ws[a].end : ws[b].start]
-                    if other.known and not other.name and not off[there] and other.title_case and other.key not in NOT_NAMES and re.fullmatch(r"\s*(?:\([^()\n]{1,30}\)\s*)?(?:[،,/&]\s*و?|\sو|\sand\s)\s*", gap):
+                    if other.known and not other.name and not off[there] and other.title_case and other.key not in NOT_NAMES and re.fullmatch(r"\s*(?:\([^()\n]{1,30}\)\s*)?(?:[،,/&]\s*و?|\sو|\sand\s)\s*(?:(?:أ[مب]و? |ا[مب]و? ))?", gap):
                         other.name = other.arabic == w.arabic or not other.known.everyday or other.known.group in {"woman", "man"}
                     elif not other.known and not other.name and not off[there] and other.arabic == w.arabic and _first_name_shape(other) and re.fullmatch(r"\s*[،,]\s*", gap):
                         # one unlisted word alone between two commas, beside a name

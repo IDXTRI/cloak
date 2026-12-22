@@ -29,7 +29,7 @@ def people(text: str) -> list[tuple[str, str]]:
     for a, b, arabic, latin in spots:
         if a < end:
             continue
-        if found and text[end:a] == " ":
+        if found and re.fullmatch(r" (?:[A-Z]\. )?", text[end:a]):
             found[-1] = (f"{found[-1][0]} {arabic}", f"{found[-1][1]} {latin}")
         else:
             found.append((arabic, latin))

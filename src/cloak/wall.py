@@ -116,7 +116,8 @@ class Wall:
         if f.kind in ("email", "iban"):
             value = value.lower()
         if f.kind == "phone":
-            value, style = _phone_id(value)
+            digits, style = _phone_id(value)
+            value = digits or value  # a number written in words has no digits
         elif f.kind in ("iban", "card", "national_id"):
             value = re.sub(r"\W", "", value)
         entry = self._by_value.get((f.kind, value))
