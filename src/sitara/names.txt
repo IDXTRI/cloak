@@ -450,6 +450,8 @@
 كنعان | Kanaan
 محي | Mohi
 هيف | Haif
+~شفيق | Shafeeq
+عبدي | Abdi
 
 [family]
 القحطاني | Alqahtani Qahtani Alkahtani Kahtani
@@ -821,6 +823,10 @@
 تشينوا | Chinua Chidi
 غابرييلا | Gabriela Gabriella
 جيروم | Jerome
+| Jake
+| Zack
+| Josh
+| Mia
 سنيها | Sneha
 وقاص | Waqas
 راميل | Ramil
@@ -1220,7 +1226,7 @@
 | Ahsan
 | Akhtar
 | Altaf
-عارف | Arif
+~عارف | Arif
 | Arshad
 | Asad
 | Asghar

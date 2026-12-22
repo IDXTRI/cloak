@@ -8,6 +8,7 @@ What a chatbot may do to a stand-in, and what still works:
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import NamedTuple
 
 from .names import lexicon
@@ -44,6 +45,7 @@ def restore(entries: list, answer: str):  # type: ignore[no-untyped-def, type-ar
                 hits.append(h._replace(start=a, end=b))
         else:
             hits += _name_hits(e, answer)
+    hits += _initials(entries, answer, hits)
     hits.sort(key=lambda h: (h.start, -(h.end - h.start)))
     pieces: list[Piece] = []
     at = 0
@@ -62,6 +64,19 @@ def restore(entries: list, answer: str):  # type: ignore[no-untyped-def, type-ar
     return Result(pieces, left)
 
 
+def _initials(entries: list, t: str, hits: list[Hit]) -> list[Hit]:  # type: ignore[type-arg]
+    """ "L. Al-Yasmini": the letter belongs to the stand-in's first name, so it has to change as well."""
+    firsts = [e for e in entries if not e.number and not e.group.endswith("family")]
+    found = []
+    for h in hits:
+        m = re.search(r"(?<![\w.])([A-Z])\.[ \u00a0]?$", t[max(0, h.start - 4) : h.start])
+        owners = {_real(e, "en")[0][:1] for e in firsts if m and e.stand["en"].startswith(m.group(1))}
+        if m and len(owners) == 1 and (letter := owners.pop()).isascii():
+            at = max(0, h.start - 4) + m.start(1)
+            found.append(Hit(at, at + 1, letter.upper(), "person"))
+    return found
+
+
 # --- Codes ----------------------------------------------------------------------------------------------------------------
 def _code_hits(e, t: str):  # type: ignore[no-untyped-def]
     digits = SEP.join(str(e.number))
@@ -70,7 +85,7 @@ def _code_hits(e, t: str):  # type: ignore[no-untyped-def]
     if e.kind == "phone":
         front = rf"(?:(?P<world>(?:\+|00)?{SEP}966\)?{SEP}(?:\(?0\)?)?{SEP}(?:5{SEP})?)|(?P<home>0?{SEP}5{SEP}|0{SEP}))?"
     elif e.kind == "national_id":
-        front = rf"(?:[A-Z12]{SEP})?"
+        front = rf"(?:[A-Z\d]{SEP})?"
     elif e.kind == "iban":
         front = rf"(?:S{SEP}A{SEP})?"
     elif e.kind == "card":
@@ -141,8 +156,9 @@ def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
     bare = [w[2:] if family and w.startswith("ال") else w for w in _spellings("ar", stand)] + [stand[2:] if family else stand]
     words = "|".join(sorted({_loose(w) for w in bare}, key=len, reverse=True))
     glue = rf"(?P<glue>[وف]?{M}[بكل]?{M})"
-    article = rf"(?P<article>[اأ]{M}ل{M}|(?<=ل)ل{M}|(?<=ل{chr(0x650)})ل{M})?" if family else "(?P<article>)"
-    for m in re.finditer(rf"{LEFT}{glue}{article}(?P<name>{words})(?P<tail>{"[ةه]?" if family else ""}{M}ا?{M}){RIGHT}", t):
+    article = rf"(?P<article>[اأ]{M}ل{M} ?|(?<=ل)ل{M}|(?<=ل{chr(0x650)})ل{M})?" if family else "(?P<article>)"
+    ending = "(?:[ةه]|ين|ون)?" if family else ""
+    for m in re.finditer(rf"{LEFT}{glue}{article}(?P<name>{words})(?P<tail>{ending}{M}ا?{M}){RIGHT}", t):
         real, guess = _real(e, "ar")
         glue_text, art, tail = m.group("glue"), m.group("article") or "", m.group("tail")
         kept = "".join(re.findall(rf"[{MARKS}]+$", m.group("name")))  # the vowel at the end belongs to the grammar, not to the name
@@ -181,7 +197,8 @@ def _distance(a: str, b: str) -> int:
     return row[-1]
 
 
-LATIN_WORD = re.compile(r"(?<![^\W_])(?P<al>[AaEe][Ll](?:[\s\-‐‑–'’]{1,2}|(?=[A-Za-z]{5})))?(?P<name>[A-Za-z]{3,})(?![^\W_])")
+_LATIN = "A-Za-zÀ-ÖØ-öø-ɏḀ-ỿ"
+LATIN_WORD = re.compile(rf"(?<![0-9{_LATIN}])(?P<al>[AaEe][Ll](?:[\s\-‐‑–'’]{{1,2}}|(?=[A-Za-z]{{5}})))?(?P<name>[{_LATIN}]{{3,}})(?![0-9{_LATIN}])")
 
 
 def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
@@ -197,6 +214,7 @@ def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
                 name = al + name
             else:
                 start, al = m.start("name"), ""
+        name = "".join(c for c in unicodedata.normalize("NFD", name) if not unicodedata.combining(c))  # "Firās"
         low, plural = name.lower(), ""
         if low not in exact and low.endswith("s") and low[:-1] in exact:
             low, name, plural = low[:-1], name[:-1], name[-1]

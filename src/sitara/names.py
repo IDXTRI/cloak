@@ -45,6 +45,7 @@ TITLE = words("""الدكتور الدكتوره دكتور دكتوره الا�
     اسمي اسمه اسمها البروفيسور الكابتن د م أ أ.د mr mrs ms miss dr prof professor eng engr sir madam""")
 FEMALE_TITLE = words("الدكتوره دكتوره الاستاذه استاذه المهندسه السيده الاخت الشيخه اسمها الموظفه العميله المريضه الطالبه المستاجره ام بنت mrs ms miss")
 ROLE = words("""الموظف الموظفه العميل العميله المريض المريضه المستاجر المستاجره الطالب الطالبه المدير المديره المدعو المدعوه المؤجر
+    جدي جدتي السواق الشغاله الخادمه خطيبي خطيبتي حماتي عمي مرت roommate boss neighbour neighbor landlord nephew niece uncle aunt cousin
     اخو اخت زوج زوجه ابنه ولد خال خاله عم عمه صديق صديقه زميل زميله الحارس المعلم المعلمه المحاسب المحاسبه الممرض الممرضه السكرتيره المشرف
     المشرفه المراجع المراجعه العامل العامله السائقه المواطن المواطنه المقيم النقيب العقيد الرائد اللواء الكاتب الطبيب الطبيبه الباحث الباحثه
     المتقدم المتقدمه المرشح المرشحه الضيف الراكب المرسل الوالد الوالده زميلي زميلتي صديقي صديقتي اخوي اخي اختي ولدي ابني بنتي ابنتي زوجي زوجتي عمي عمتي خالي خالتي جاري جارتي امي ابوي انا اني
@@ -75,6 +76,7 @@ Mahatma Gandhi|Leonardo da Vinci|Naguib Mahfouz|Khalil Gibran|Kahlil Gibran|Ibn 
 
 NOT_NAMES = words("""وجود بوجود روي روى رايت سكوت بقول اذا نسبا رضاعا شيخنا دليل بني لي له لك لنا به بي سعاده رييس رييسه بريدي ايميلي بارك هاني aws i the a an it he she we you they this that my your our his her their is are was am be not no yes ok please thanks thank regards
     best kind warm sincerely yours dear hi hello hey sir madam team all everyone hiring customer support manager hr admin service sales
+    registrar dean professor editor recruiter landlord neighbour neighbor resident residents passenger sirs both everybody colleague colleagues
     monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november
     december riyadh jeddah dammam khobar mecca makkah medina madinah dubai qatar kuwait bahrain oman saudi arabia egypt london paris
     victoria charlotte sydney doha jubail taif abha tabuk phone mobile email mail address id iqama iban card order invoice date subject
@@ -156,12 +158,14 @@ def _split(text: str) -> list[Word]:
         if entry is None and arabic and key(raw) not in NOT_NAMES:
             for cut in (1, 2):
                 front, rest = raw[:cut], raw[cut:]
+                if key(rest) in NOT_NAMES:  # "and my mail" is not "with Reddy"
+                    break
                 if not re.fullmatch(r"[وف]?[بلك]?", front) or len(rest) < 3:
                     continue
                 if rest.startswith("ل") and front.endswith("ل") and (hit := known.get("ا" + key(rest))):
                     entry, glued = hit, cut  # "for the X": the article lost its first letter
                     break
-                if key(rest) not in NOT_NAMES and (hit := known.get(key(rest))):
+                if hit := known.get(key(rest)):
                     entry, glued = hit, cut
                     break
         if entry is None and arabic and raw.endswith((" الدين", " الإسلام", " الله")):
@@ -239,7 +243,7 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
         elif w.key in TITLE_BEFORE_NAME and i + 1 < len(ws) and ws[i + 1].near and (ws[i + 1].known or ws[i + 1].key in TITLE):
             off[i] = True
         elif w.known and (before in TITLE or before in ROLE):
-            w.name = w.title_case
+            w.name = w.title_case or before in TITLE
         elif w.known and not w.arabic and w.title_case and not w.known.group.endswith("family") and i and before and before not in {"in", "of", "the", "on", "at", "this", "last", "next"}:
             w.name = w.key not in NOT_NAMES and not text[max(0, w.start - 8) : w.start].rstrip().endswith((".", "!", "?", ":"))
         elif not w.known and _unknown_ok(w):

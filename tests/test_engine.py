@@ -28,6 +28,10 @@ def sent(text: str) -> str:
     ("wifi password is Falcon#77", "wifi password is KEYXXXX101"),
     ("mail reem@clinic.sa", "mail mailXXXX101@example.com"),
     ("postgres://admin:S3cr3t!pw@db:5432", "postgres://admin:KEYXXXX101@db:5432"),
+    ("حوّل لـYousef على", "حوّل لـFiras على"),
+    ("أرسل لـtalent@nimbus-labs.sa", "أرسل لـmailXXXX101@example.com"),
+    ("my landlord mr. khan", "my landlord mr. Ashcombe"),
+    ("الرمز OTP ما يوصل على 0522 222 111", "الرمز OTP ما يوصل على 05XXXX101"),
     (r"C:\Users\noura.s\cv.docx", r"C:\Users\userXXXX101\cv.docx"),
 ])
 def test_hides(text, expected):
@@ -51,7 +55,9 @@ BENT = [
     ("05 XXXX 101", "0551234567"), ("05XX-XX-101", "0551234567"), ("+966 5XXXX101", "+966551234567"), ("٠٥XXXX١٠١", "0551234567"), ("SA XXXX 103", IBAN),
     ("saxxxx103", IBAN), ("key-xxxx-107", "sk-test-9fK2mQ7xLw4ZrT8vBn3C"), ("[x](mailto:mailXXXX104@example.com)", "[x](mailto:sarah.q@noorclinic.sa)"),
     ("بشارع XXXX 105", "بحي النرجس، شارع الندى 12"), ("at xxxx106 street, Riyadh", "at 14 Palm Street, Flat 3, Riyadh"), ("the Ashcombes", "the Carters"),
-    ("Section 101", "Section 101"), ("Fires are out", "Fires are out"), ("لجنة الفرسان", "لجنة الفرسان"),
+    ("لـLujain", "لـSarah"), ("tell Firās", "tell Khalid"), ("engineer F. Al-Yasmini", "engineer K. Al-Qahtani"), ("**شارع** **XXXX105**", "**حي النرجس، شارع الندى 12**"),
+    ("Dear Mr. al-Yasmini", "Dear Mr. al-Qahtani"), ("الياسمينيين", "القحطانيين"), ("عزيزتي روينا آشكوم", "عزيزتي إيميلي كارتر"),
+    ("Error code XXX101", "Error code XXX101"), ("Rowan trees", "Rowan trees"), ("بفراسة عالية", "بفراسة عالية"), ("Section 101", "Section 101"), ("Fires are out", "Fires are out"), ("لجنة الفرسان", "لجنة الفرسان"),
 ]
 
 

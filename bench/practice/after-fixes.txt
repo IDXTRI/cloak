@@ -1,0 +1,16 @@
+
+practice: 60 texts
+type         items  hidden  partly  missed  false alarms
+person          47      46       0       1             0
+phone           11      11       0       0             0
+national_id      7       7       0       0             0
+iban             5       5       0       0             0
+card             3       3       0       0             0
+email            5       5       0       0             0
+address         11      11       0       0             0
+secret           8       8       0       0             0
+all             97      96       0       1             0
+not fully hidden, but the page asks about them: 1
+fully hidden: 99.0%
+texts with nothing private: 15, of which something was hidden in 0
+unchanged stand-ins restored to exactly the original text: 60 of 60
