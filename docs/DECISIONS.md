@@ -18,7 +18,7 @@ I read their public pages. I did not install or compare them, so "not mentioned"
 1. Stand-ins are natural names of the same gender, so Arabic verbs and endings still agree.
 2. Putting back is built for answers where the chatbot changed the stand-in: case, spacing, Arabic endings, the other script.
 3. It asks about words it is unsure of.
-4. It is about 1,800 lines of plain Python with no model and no dependencies, so you can read it before you trust it.
+4. It is about 2,000 lines of plain Python with no model and no dependencies, so you can read it before you trust it.
 5. It publishes its misses, from texts sealed before scoring.
 
 ## Choices

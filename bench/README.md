@@ -8,17 +8,18 @@ Every person, number and address here is invented. The IDs, IBANs and cards were
 | `heldout` | First sealed set: 130 texts, 90 chatbot answers. |
 | `heldout2` | Second sealed set: 110 texts, 80 chatbot answers. |
 | `heldout3` | Third sealed set: 110 texts, 80 chatbot answers. |
-| `heldout4` | Fourth sealed set: 120 texts, 80 chatbot answers, now with birth dates and car plates. The score in the README. |
+| `heldout4` | Fourth sealed set: 120 texts, 80 chatbot answers, now with birth dates and car plates. |
+| `heldout5` | Fifth sealed set: 120 texts, 80 chatbot answers. The score in the README. |
 
 An AI model wrote the sealed sets from a description of the task, without seeing the engine. The order is in the git history: texts committed, engine frozen, score taken, only then were the misses read.
 
 - `first-score.txt` is the fair score, taken before any miss was read.
-- `heldout4` has only a first score: the engine has not changed since.
-- `heldout4/previous-engine.txt` is the engine before this one (commit `8bf25f3`) on the same texts. It had not seen them either, so the two compare fairly.
+- `heldout5` has only a first score: the engine has not changed since.
+- `previous-engine.txt`, in `heldout4` and `heldout5`, is the engine before that one (commits `8bf25f3` and `e237191`) on the same texts. It had not seen them either, so the two compare fairly.
 - `after-fixes.txt` is the same set after I fixed what I saw. It is not a fair score.
 
 ```
-python bench/score.py heldout4          # add --show to list the misses
+python bench/score.py heldout5          # add --show to list the misses
 python bench/speed.py practice-x5
 ```
 

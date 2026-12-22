@@ -4,7 +4,7 @@
 
 ![What you write on the left, what the chatbot sees on the right](docs/media/page-en.jpg)
 
-**Despite the name, it does not catch everything.** On 120 new test texts it fully hid 92 of every 100 private details. Always read the right side before you send it.
+**Despite the name, it does not catch everything.** On 120 new test texts it fully hid 95 of every 100 private details. Always read the right side before you send it.
 
 ## Try it
 
@@ -44,32 +44,40 @@ Everything stays in memory and is forgotten when you close it.
 
 I tested it on invented texts written by an AI model that never saw the code. The texts were committed before they were scored, and the score was committed before I read a single miss.
 
-This is the code you see here, on 120 new texts with 265 private details:
+This is the code you see here, on 120 new texts with 271 private details:
 
 | Type | Details | Hidden | Partly | Missed | False alarms |
 |---|---|---|---|---|---|
-| Names | 100 | 92 | 3 | 5 | 6 |
-| Addresses | 29 | 24 | 5 | 0 | 1 |
+| Names | 102 | 98 | 1 | 3 | 3 |
+| Addresses | 28 | 23 | 5 | 0 | 0 |
 | Phones | 28 | 28 | 0 | 0 | 0 |
-| Passwords and keys | 24 | 20 | 1 | 3 | 0 |
+| Passwords and keys | 25 | 23 | 0 | 2 | 0 |
 | Emails | 20 | 20 | 0 | 0 | 0 |
-| Saudi IDs | 18 | 18 | 0 | 0 | 2 |
-| Birth dates | 14 | 14 | 0 | 0 | 0 |
-| IBANs | 12 | 12 | 0 | 0 | 0 |
-| Car plates | 12 | 9 | 0 | 3 | 0 |
+| Saudi IDs | 18 | 18 | 0 | 0 | 0 |
+| Birth dates | 15 | 14 | 0 | 1 | 0 |
+| Car plates | 14 | 14 | 0 | 0 | 1 |
+| IBANs | 13 | 13 | 0 | 0 | 0 |
 | Cards | 8 | 8 | 0 | 0 | 0 |
-| **All** | **265** | **245 (92.5%)** | **9** | **11** | **9** |
+| **All** | **271** | **259 (95.6%)** | **6** | **6** | **4** |
 
-- Of the 28 texts with nothing private in them, 3 were changed by mistake.
-- Of 53 invented answers with altered stand-ins, all 53 came back exactly right. Unaltered: 15 of 15.
-- Every version got its own new texts, so their scores do not compare directly: 90.4%, 94.2%, 96.2%, and now 92.5%. The last set is harder. The version that got 96.2% gets 80.4% on it, or 88.7% against 92.9% without birth dates and plates, which it did not look for.
+- Of the 28 texts with nothing private in them, 2 were changed by mistake.
+- Of 53 invented answers with altered stand-ins, 48 came back exactly right. Unaltered: 15 of 15.
+- Every version got its own new texts, and some sets are harder than others, so scores from different sets do not compare. On the same texts, the version before this one gets 94.1%.
 
-Another set of texts would give a different number. Run it yourself with `python bench/score.py heldout4`. All results are in [bench](bench/README.md).
+| Set | Score of the version at the time |
+|---|---|
+| 1 | 90.4% |
+| 2 | 94.2% |
+| 3 | 96.2% |
+| 4 (harder, with birth dates and plates) | 92.5% |
+| 5 (this one) | 95.6% |
+
+Another set of texts would give a different number. Run it yourself with `python bench/score.py heldout5`. All results are in [bench](bench/README.md).
 
 ## Limits
 
 - The texts were invented by an AI model. Real messages are messier, so expect more misses.
-- It misses names that are not in its list and have no hint around them, names that are also everyday words, like رمضان, parts of addresses, some long keys, and plates without the word "plate" nearby.
+- It misses names that are not in its list and have no hint around them, names that are also everyday words, like رمضان, parts of addresses, and passwords with no word such as "password" or "key" near them.
 - An address told as a story ("the blue door opposite the old bakery") stays visible.
 - It does not look for company names or IP addresses.
 - It hides student and employee numbers on purpose, because they point to one person. The table counts those as false alarms.

@@ -25,6 +25,9 @@ the answer -> restore.py (with the wall's table) -> your answer
 - **Code numbers start at 101 and never repeat in a conversation.** The number finds the entry even if the rest of the code is mangled.
 - **A guess is shown as a guess.** If the answer uses a spelling you never typed, the page underlines it.
 
+- **A key is known by its shape or its place.** Random characters after a prefix, after a word like "secret", or in the line after somebody asks for the password.
+- **A plate needs a car.** The same letters and digits could be an order number, so a word about a car must be on the same line, except for spaced Arabic letters.
+
 ## The page
 
 - It listens on 127.0.0.1 only. Requests from other websites are refused, using the Host header and a key that changes at every start.
