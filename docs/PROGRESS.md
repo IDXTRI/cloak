@@ -1,6 +1,6 @@
 # Progress
 
-Done (2026-12-22): the first version, everything in the README. Local only, nothing pushed.
+Done (2026-12-22): the first version, everything in the README. On GitHub as a private repo.
 
 The engine is the one that got 95.5% on the sixth sealed set. The round before it got 95.1% on the same texts, so more rules bring little now.
 
@@ -11,9 +11,6 @@ Known misses, still open:
 - False alarms: "بمبلغ" after a name, "يا بعدي", "طريق بديل" ("another road").
 - "Will and Grace" as plain words: Grace is hidden.
 - Restoring: an extra article (الشارع XXXX105 gives الحي), "Al Murjani" and "Alyasmini" always come back as "Al-...", and لجينة is not recognised.
-
-Before publishing:
-- The first push may be stopped, because the test texts hold invented keys in real shapes. GitHub then shows a link for each, with the choice "used in tests".
 
 Ideas for later:
 - A small local name model, next to the word list. The best next step.
