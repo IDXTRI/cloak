@@ -1,0 +1,123 @@
+"""Everything here is invented."""
+import json
+import pathlib
+
+import pytest
+from score import fixed_wall
+
+from sitara import Wall
+from sitara.detect import find
+
+ROOT = pathlib.Path(__file__).parent.parent
+ID, IBAN = "1000022010", "SA5280000000129944532028"
+
+
+def sent(text: str) -> str:
+    return Wall().hide(text).text
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("أرسلت الملف لسارة ولخالد", "أرسلت الملف للجين ولفراس"),
+    ("للقحطاني حق", "للياسميني حق"),
+    ("Hi Sarah, call سارة", "Hi Lujain, call لجين"),
+    ("جوالي ٠٥٥ ١٢٣ ٤٥٦٧ أو +966551234567", "جوالي 05XXXX101 أو +9665XXXX101"),
+    (f"رقم الهوية {ID}", "رقم الهوية 1XXXX101"),
+    (f"iban {IBAN.lower()}", "iban SAXXXX101"),
+    ("أسكن في حي النرجس، شارع الندى 12، الرياض", "أسكن في شارع XXXX101، الرياض"),
+    ("at 14 Palm Street, Flat 3, Jeddah", "at XXXX101 Street, Jeddah"),
+    ("wifi password is Falcon#77", "wifi password is KEYXXXX101"),
+    ("mail reem@clinic.sa", "mail mailXXXX101@example.com"),
+    ("postgres://admin:S3cr3t!pw@db:5432", "postgres://admin:KEYXXXX101@db:5432"),
+    (r"C:\Users\noura.s\cv.docx", r"C:\Users\userXXXX101\cv.docx"),
+])
+def test_hides(text, expected):
+    assert sent(text) == expected
+
+
+@pytest.mark.parametrize("text", [
+    "والوضع كريم وجميل، أمل أن يستمر", "وسارت الأمور لدينا بشكل حسن", "جامعة الملك سعود وجامعة الملك فيصل", "محمد صلى الله عليه وسلم",
+    "رقم طلبي 1000017672 لم يصل", "Order 4000-7781-2290 shipped", "API_KEY=<your-key-here> and process.env.API_KEY", "Alan Turing wrote this in 1950",
+    "version 4.12.1, call 920012345", "In May the rose garden was green", "King Fahd University of Petroleum", "commit 9f8c2ab41d", "The password policy changed in 2026.",
+])
+def test_leaves_alone(text):
+    assert sent(text) == text
+
+
+# (what the chatbot wrote, what the person should read), against the table in bench/score.py
+BENT = [
+    ("Dear LUJAIN AL-YASMINI,", "Dear SARAH AL-QAHTANI,"), ("lujain's file", "Sarah's file"), ("Lojayn Alyasmini", "Sarah Al-Qahtani"), ("Ms. Yasmini", "Ms. Qahtani"),
+    ("**Lujain** and _Firas_", "**Sarah** and _Khalid_"), ("وللجين وفراس", "ولسارة وخالد"), ("رأيتُ فراسًا ولجينَ", "رأيتُ خالدًا وسارةَ"), ("إلى فراسٍ", "إلى خالدٍ"),
+    ("للياسميني", "للقحطاني"), ("والياسميني", "والقحطاني"), ("آل ياسميني", "آل قحطاني"), ("لُجَين", "سارة"), ("Al Yasmini, Lujain", "Al-Qahtani, Sarah"),
+    ("05 XXXX 101", "0551234567"), ("05XX-XX-101", "0551234567"), ("+966 5XXXX101", "+966551234567"), ("٠٥XXXX١٠١", "0551234567"), ("SA XXXX 103", IBAN),
+    ("saxxxx103", IBAN), ("key-xxxx-107", "sk-test-9fK2mQ7xLw4ZrT8vBn3C"), ("[x](mailto:mailXXXX104@example.com)", "[x](mailto:sarah.q@noorclinic.sa)"),
+    ("بشارع XXXX 105", "بحي النرجس، شارع الندى 12"), ("at xxxx106 street, Riyadh", "at 14 Palm Street, Flat 3, Riyadh"), ("the Ashcombes", "the Carters"),
+    ("Section 101", "Section 101"), ("Fires are out", "Fires are out"), ("لجنة الفرسان", "لجنة الفرسان"),
+]
+
+
+@pytest.mark.parametrize(("answer", "expected"), BENT)
+def test_restores_bent_stand_ins(answer, expected):
+    assert fixed_wall().restore(answer).text == expected
+
+
+def test_same_person_same_stand_in_for_the_whole_conversation():
+    wall = Wall()
+    first = wall.hide("كلمت سارة القحطاني").text
+    second = wall.hide("Tell Sarah Al Qahtani").text
+    assert first == "كلمت لجين الياسميني" and second == "Tell Lujain Al-Yasmini"
+    assert wall.restore("Dear Lujain, لجين").text == "Dear Sarah, سارة"
+
+
+def test_a_name_never_typed_in_that_script_is_marked_as_a_guess():
+    wall = Wall()
+    wall.hide("كلمت سارة القحطاني")
+    back = wall.restore("Dear Lujain Al-Yasmini")
+    assert back.text == "Dear Sarah Al-Qahtani" and all(p.guess for p in back.pieces if p.kind)
+
+
+def test_once_hidden_hidden_everywhere():
+    wall = Wall()
+    wall.hide("the door code is 48213")
+    assert "48213" not in wall.hide("so 48213 does not open it").text
+
+
+def test_a_stand_in_is_never_a_name_already_in_the_text():
+    text = "Lujain met Sarah"
+    wall = Wall()
+    out = wall.hide(text)
+    assert "Lujain" not in out.text and wall.restore(out.text).text == text
+
+
+def test_corrections_by_hand():
+    wall = Wall()
+    wall.hide_also("Project Falcon")
+    assert "Falcon" not in wall.hide("about project falcon").text
+    wall.leave("Sarah")
+    assert wall.hide("Hi Sarah").text == "Hi Sarah"
+
+
+def test_more_people_than_invented_names():
+    names = ["Rajesh", "Priya", "Emma", "Oliver", "Lucas", "Ethan", "Liam", "Noah", "Carlos", "Pedro", "Marco", "Luca", "Hans", "Pierre", "Anna"]
+    text = ", ".join(names)
+    wall = Wall()
+    out = wall.hide(text).text
+    assert not any(n in out for n in names) and wall.restore(out).text == text
+
+
+def test_unrestored_codes_are_reported():
+    assert fixed_wall().restore("Send it to 05XXXX999").leftovers
+
+
+def test_nothing_hidden_is_still_in_what_leaves():
+    for line in (ROOT / "bench/practice/detect.jsonl").read_text("utf-8").splitlines():
+        text = json.loads(line)["text"]
+        wall = Wall()
+        out = wall.hide(text).text
+        assert not [f for f in find(text) if f.part is None and len(f.value) > 5 and f.value in out]
+        assert wall.restore(out).text == text
+
+
+@pytest.mark.parametrize("text", ["", " ", "\n", "x", "XXXX", "🙂 سارة 🙂", "\u200fسارة\u200f 05\u200c51234567", "a" * 5000])
+def test_odd_input_survives(text):
+    wall = Wall()
+    assert wall.restore(wall.hide(text).text).text == text

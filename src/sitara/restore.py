@@ -1,0 +1,209 @@
+"""Recognising stand-ins that came back slightly different, and putting the real values in their place.
+
+What a chatbot may do to a stand-in, and what still works:
+  codes   other case, spaces or dashes inside, bold marks, Arabic digits, a missing or changed front ("05", "SA", "mail")
+  names   capitals, small letters, a missing or added "Al", attached Arabic letters, vowel marks and endings,
+          the other script, and Latin spellings with the same consonants ("Lojayn" for "Lujain")
+"""
+from __future__ import annotations
+
+import re
+from typing import NamedTuple
+
+from .names import lexicon
+from .text import MARKS, fold, key
+
+M = f"[{MARKS}]*"
+SEP = r"[\s*_\-‐‑–.]{0,3}"
+X = r"[xX×хХ]"
+LEFT = r"(?<![^\W_])"
+RIGHT = r"(?![^\W_])"
+SAME = {"ا": "[اأإآ]", "أ": "[اأإآ]", "إ": "[اأإآ]", "ي": "[يىی]", "ى": "[يى]", "ك": "[كک]", "ؤ": "(?:ؤ|و|ئ)", "ة": "[ةه]"}
+ENGLISH = frozenset("""fires fears ferrous forces ferris mason amazon mizzen moisten basal basalt bushel bashir anise annex hither hidden
+    talon italian tamam tomcat ramps rooms marwen brown quiet quiz queen quinine averse every ivory avenue morrow marlow hollows halls holes
+    latency lennix sudden satin sitting totem rowing ruin rain razing raisin reason risen lesion lagoon legion""".split())
+
+
+class Hit(NamedTuple):
+    start: int
+    end: int
+    text: str
+    kind: str
+    guess: bool = False
+
+
+def restore(entries: list, answer: str):  # type: ignore[no-untyped-def, type-arg]
+    from .wall import Piece, Result
+
+    hits: list[Hit] = []
+    folded = fold(answer)
+    for e in entries:
+        if e.number:
+            for h in _code_hits(e, folded.text):
+                a, b = folded.span(h.start, h.end)
+                hits.append(h._replace(start=a, end=b))
+        else:
+            hits += _name_hits(e, answer)
+    hits.sort(key=lambda h: (h.start, -(h.end - h.start)))
+    pieces: list[Piece] = []
+    at = 0
+    for h in hits:
+        if h.start < at:
+            continue
+        if h.start > at:
+            pieces.append(Piece(answer[at : h.start], start=at, end=h.start))
+        pieces.append(Piece(h.text, h.kind, answer[h.start : h.end], h.start, h.end, h.guess))
+        at = h.end
+    if at < len(answer):
+        pieces.append(Piece(answer[at:], start=at, end=len(answer)))
+    rest = " ".join(p.text for p in pieces if not p.kind)
+    left = [m.group() for m in re.finditer(rf"{LEFT}\w{{0,6}}?{X}{{3,}}[\s-]?\d*", rest)]
+    left += [s for e in entries if not e.number for s in e.stand.values() if re.search(LEFT + re.escape(s) + RIGHT, rest, re.I)]
+    return Result(pieces, left)
+
+
+# --- Codes ----------------------------------------------------------------------------------------------------------------
+def _code_hits(e, t: str):  # type: ignore[no-untyped-def]
+    digits = SEP.join(str(e.number))
+    core = rf"{X}(?:{SEP}{X}){{1,7}}{SEP}{digits}(?!\d)"
+    front, back = "", ""
+    if e.kind == "phone":
+        front = rf"(?:(?P<world>(?:\+|00)?{SEP}966\)?{SEP}(?:\(?0\)?)?{SEP}(?:5{SEP})?)|(?P<home>0?{SEP}5{SEP}|0{SEP}))?"
+    elif e.kind == "national_id":
+        front = rf"(?:[A-Z12]{SEP})?"
+    elif e.kind == "iban":
+        front = rf"(?:S{SEP}A{SEP})?"
+    elif e.kind == "card":
+        front = rf"(?:4{SEP})?"
+    elif e.kind == "email":
+        front, back = rf"(?:(?:e-?)?mail{SEP})?", r"(?:\s?(?:@|\[at\]|\(at\)|\bat\b)\s?example\s?(?:\.|\[dot\]|\(dot\)|\bdot\b)\s?com)?"
+    elif e.kind == "secret":
+        front = rf"(?:KEY{SEP})?"
+    elif e.kind == "username":
+        front = rf"(?:user{SEP})?"
+    elif e.kind == "address":
+        front, back = r"(?:شارع\s+)?", r"(?:\s+(?:Street|St\b\.?))?"
+    for m in re.finditer(rf"(?<![^\W_اأإآبةتثجحخدذرزسشصضطظعغفقكلمنهويىئؤء])(?:{front})(?:{core}){back}", t, re.I):
+        start = m.start()
+        while start < m.end() and t[start] in " *_-.":
+            start += 1
+        yield Hit(start, m.end(), _written_like(e, m), e.kind)
+
+
+def _written_like(e, m: re.Match[str]) -> str:  # type: ignore[no-untyped-def]
+    if e.kind == "person":
+        return _real(e, "ar" if re.search("[ء-ي]", m.string[max(0, m.start() - 20) : m.end() + 20]) else "en")[0]
+    real: str = e.real[""]
+    if e.kind != "phone":
+        return real
+    from .wall import _phone_id
+
+    digits, style = _phone_id(fold(real).text)
+    if not digits.startswith("9665"):
+        return real
+    if m.group("world") and style == "local":
+        return "+" + digits
+    if m.group("home") and style == "world":
+        return "0" + digits[3:]
+    return real
+
+
+# --- Names ------------------------------------------------------------------------------------------------------------------
+def _name_hits(e, t: str):  # type: ignore[no-untyped-def]
+    yield from _arabic_hits(e, t)
+    yield from _latin_hits(e, t)
+
+
+def _real(e, script: str) -> tuple[str, bool]:  # type: ignore[no-untyped-def]
+    if script in e.real:
+        return e.real[script], False
+    if e.other.get(script):
+        return e.other[script], True
+    return next(iter(e.real.values())), False
+
+
+def _spellings(script: str, stand: str) -> list[str]:
+    known = lexicon().get(key(stand))
+    if known is None:
+        return [key(stand)]
+    return [w for w, k in lexicon().items() if k.person == known.person and ("\u0600" <= w[0] <= "\u06ff") == (script == "ar")] + [key(stand)]
+
+
+def _loose(word: str) -> str:
+    return M.join(SAME.get(c, c) for c in word) + M
+
+
+def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
+    stand = e.stand["ar"]
+    family = stand.startswith("ال")
+    bare = [w[2:] if family and w.startswith("ال") else w for w in _spellings("ar", stand)] + [stand[2:] if family else stand]
+    words = "|".join(sorted({_loose(w) for w in bare}, key=len, reverse=True))
+    glue = rf"(?P<glue>[وف]?{M}[بكل]?{M})"
+    article = rf"(?P<article>[اأ]{M}ل{M}|(?<=ل)ل{M}|(?<=ل{chr(0x650)})ل{M})?" if family else "(?P<article>)"
+    for m in re.finditer(rf"{LEFT}{glue}{article}(?P<name>{words})(?P<tail>[ةه]?{M}ا?{M}){RIGHT}", t):
+        real, guess = _real(e, "ar")
+        glue_text, art, tail = m.group("glue"), m.group("article") or "", m.group("tail")
+        kept = "".join(re.findall(rf"[{MARKS}]+$", m.group("name")))  # the vowel at the end belongs to the grammar, not to the name
+        tail = kept + tail
+        real_article = real.startswith("ال")
+        if family and real_article:
+            if not art:
+                real = real[2:]
+            elif not art.startswith(("ا", "أ")):
+                real = art + real[2:]
+        elif family and art and not art.startswith(("ا", "أ")):
+            real = real if glue_text.rstrip("ًٌٍَُِّْ").endswith("ل") else real
+        elif not family and real_article and re.sub(rf"[{MARKS}]", "", glue_text).endswith("ل"):
+            real = "ل" + real[2:]
+        if "ا" in tail and re.search("[ةاءىه]$", real):
+            tail = tail.replace("ا", "")
+        yield Hit(m.start() + len(glue_text), m.end(), real + tail, "person", guess)
+
+
+def _consonants(word: str) -> str:
+    word = word.lower().replace("ph", "f").replace("kh", "x").replace("gh", "g").replace("q", "k").replace("ck", "k").replace("z", "s")
+    word = word[:1] + re.sub(r"[aeiouyw'\-]", "", word[1:])
+    return re.sub(r"(.)\1+", r"\1", word)
+
+
+def _distance(a: str, b: str) -> int:
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        last, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (x != y))
+    return row[-1]
+
+
+LATIN_WORD = re.compile(r"(?<![^\W_])(?P<al>[AaEe][Ll](?:[\s\-‐‑–'’]|(?=[A-Za-z]{5})))?(?P<name>[A-Za-z]{3,})(?![^\W_])")
+
+
+def _latin_hits(e, t: str):  # type: ignore[no-untyped-def]
+    stand = e.stand["en"]
+    family = stand.startswith("Al-")
+    core = stand[3:] if family else stand
+    exact = {re.sub("^al", "", w) if family else w for w in _spellings("en", stand)} | {core.lower()}
+    for m in LATIN_WORD.finditer(t):
+        name, al = m.group("name"), m.group("al") or ""
+        start = m.start()
+        if not family and al:  # "Al" belongs to the word itself, as in "Alex"
+            if al.strip(" -‐‑–'’") == al:
+                name = al + name
+            else:
+                start, al = m.start("name"), ""
+        low, plural = name.lower(), ""
+        if low not in exact and low.endswith("s") and low[:-1] in exact:
+            low, name, plural = low[:-1], name[:-1], name[-1]
+        if low not in exact and not _sounds_like(name, core, bool(al)):
+            continue
+        real, guess = _real(e, "en")
+        if family and not al:
+            real = re.sub(r"^[AaEe]l[ -](?=\w)", "", real)
+        shout = name.isupper() and len(name) > 3
+        yield Hit(start, m.end(), (real.upper() if shout else real) + plural, "person", guess)
+
+
+def _sounds_like(name: str, core: str, after_al: bool) -> bool:
+    if len(name) < 4 or not (name[0].isupper() or after_al) or name.lower() in ENGLISH:
+        return False
+    return name[0].lower() == core[0].lower() and _consonants(name) == _consonants(core) and _distance(name.lower(), core.lower()) <= 2
