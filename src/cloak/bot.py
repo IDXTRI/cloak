@@ -10,7 +10,7 @@ import re
 from .standins import POOLS
 from .text import is_arabic
 
-CODE = re.compile(r"(?:\+9665|05|[A-Z\d]|SA|KEY|mail|user|شارع )?XXXX\d{3}(?:@example\.com| Street)?")
+CODE = re.compile(r"(?:\+9665|05|[A-Z\d]|SA|KEY|DATE|PLATE|mail|user|شارع )?XXXX\d{3}(?:@example\.com| Street)?")
 
 
 def people(text: str) -> list[tuple[str, str]]:

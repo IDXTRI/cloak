@@ -77,3 +77,8 @@ def test_forget(site):
     ask(site, "/api/send", {"text": TEXT, "talk": "gone"})
     ask(site, "/api/forget", {"talk": "gone"})
     assert "gone" not in server.TALKS.walls
+
+
+def test_chatbot_knows_birth_dates_and_plates():
+    sent = Wall().hide("born 14/03/1998, plate LM68 XKP").text
+    assert bot.codes(sent) == {"birth": "DATEXXXX101", "plate": "PLATEXXXX102"}

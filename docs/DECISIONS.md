@@ -18,7 +18,7 @@ I read their public pages. I did not install or compare them, so "not mentioned"
 1. Stand-ins are natural names of the same gender, so Arabic verbs and endings still agree.
 2. Putting back is built for answers where the chatbot changed the stand-in: case, spacing, Arabic endings, the other script.
 3. It asks about words it is unsure of.
-4. It is about 1,500 lines of plain Python with no model and no dependencies, so you can read it before you trust it.
+4. It is about 1,800 lines of plain Python with no model and no dependencies, so you can read it before you trust it.
 5. It publishes its misses, from texts sealed before scoring.
 
 ## Choices
@@ -28,6 +28,8 @@ I read their public pages. I did not install or compare them, so "not mentioned"
 - **X's in codes.** A made-up phone number could belong to someone.
 - **Plant names as family names** (Al-Yasmini, Ashcombe). They look like names but rarely collide with real text. Some still do: a "coral" (مرجانية) reef once came back as a family name.
 - **A valid ID number is hidden unless a word like "order" is near.** With an ID word nearby it is hidden even if the checksum fails, because people mistype.
+- **Student and employee numbers are hidden,** though the test sets count that as a mistake. They point to one person.
+- **A date is hidden only when it is a birth date.** Hiding every date would break most questions.
 - **The practice chatbot is a script.** The demo needs no key and no network, and always works the same way.
 - **No browser extension yet.** The engine has to earn trust first.
 - **Sitr is copied from, not imported.** Both stay free of dependencies.

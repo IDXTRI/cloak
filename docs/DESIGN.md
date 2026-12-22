@@ -8,7 +8,7 @@ the answer -> restore.py (with the wall's table) -> your answer
 | File | Job |
 |---|---|
 | `text.py` | Reads Arabic digits as 0-9 and ignores vowel marks, while remembering where each letter was. |
-| `detect.py` | Finds numbers, emails, addresses and secrets. |
+| `detect.py` | Finds numbers, emails, addresses, secrets, birth dates and car plates. |
 | `names.py`, `names.txt` | Find names from a word list (Arabic and Latin spellings side by side) and from hints nearby: a title, "my name is", a signature. |
 | `standins.py` | The invented names and the shapes of the codes. |
 | `wall.py` | Keeps the table of one conversation. |
@@ -21,6 +21,7 @@ the answer -> restore.py (with the wall's table) -> your answer
 - **Once hidden, hidden everywhere.** If one sentence shows that a word is a name, it is hidden in the whole conversation.
 - **A name is swapped part by part.** Sarah Al-Qahtani and her father Khalid Al-Qahtani keep a shared family name.
 - **One person, one stand-in, in both scripts.** سارة and Sarah are the same entry.
+- **An initial becomes another initial.** "R. K. Venkataraman" loses the R and the K too. They come back only beside a name.
 - **Code numbers start at 101 and never repeat in a conversation.** The number finds the entry even if the rest of the code is mangled.
 - **A guess is shown as a guess.** If the answer uses a spelling you never typed, the page underlines it.
 

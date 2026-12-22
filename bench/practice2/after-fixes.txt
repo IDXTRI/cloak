@@ -1,0 +1,18 @@
+
+practice2: 150 texts
+type         items  hidden  partly  missed  false alarms
+person          74      70       1       3             0
+phone           14      14       0       0             0
+national_id      3       3       0       0             2
+iban             2       2       0       0             0
+card             2       2       0       0             0
+email            1       1       0       0             0
+address         25      23       1       1             0
+secret          21      21       0       0             0
+birthdate       12      11       1       0             0
+plate           11      11       0       0             0
+all            165     158       3       4             2
+not fully hidden, but the page asks about them: 0
+fully hidden: 95.8%
+texts with nothing private: 24, of which something was hidden in 2
+unchanged stand-ins restored to exactly the original text: 150 of 150
