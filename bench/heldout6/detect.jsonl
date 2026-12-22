@@ -1,0 +1,120 @@
+{"id": "w001", "lang": "ar", "text": "هذي بطاقة الوالد <card>٤٠٠٠ ٠٠٢٤ ٨٥٧٠ ٨٢٥٧</card> تنتهي ٠٨/٢٩، أقدر أسدد فيها فاتورة الكهرباء؟"}
+{"id": "w002", "lang": "mixed", "text": "الـ build failed على version 4.2.0-rc1، وش معنى exit code 137؟"}
+{"id": "w003", "lang": "ar", "text": "نرجو سداد الفاتورة على الآيبان <iban>SA8910000000539664514819</iban> قبل نهاية الشهر، وللاستفسار مراسلة <email>accounts@rawabi-trading.example.sa</email>."}
+{"id": "w004", "lang": "ar", "text": "يا جماعة رقم السواق الجديد <phone>٠٥٥٥٥٥٥٠١٠</phone> اسمه <person>راجو كومار</person>، يجي الساعة سبع الصبح. وإذا ما رد دقوا على <person>سلمى</person> <phone>0533000777</phone>."}
+{"id": "w005", "lang": "mixed", "text": "update the sheet: <person>Rashed</person> | <email>rashed.k@example.com</email> | <iban>SA9180000000548090803008</iban> | تم التحويل"}
+{"id": "w006", "lang": "ar", "text": "لوحة الباص المدرسي <plate>7742 ح ن د</plate> والسائق <person>ظفر إقبال</person> رقمه <phone>0566666055</phone>."}
+{"id": "w007", "lang": "ar", "text": "ضع كلمة المرور هنا <كلمة_المرور> ثم اضغط حفظ، هذا النص في دليل المستخدم، راجعه لغوياً."}
+{"id": "w008", "lang": "mixed", "text": "new tenant: <person>أبرار الجهني</person>, unit <address>شقة 8، مبنى B، حي الحمراء</address>, lease starts January. He parks a car with plate <plate>8810 ص ق ر</plate>, contact <email>abrar.j@example.net</email>."}
+{"id": "w009", "lang": "en", "text": "Compare Python 3.11.9 and 3.13 performance for a small Flask app."}
+{"id": "w010", "lang": "ar", "text": "شكراً للأستاذ <person>حاتم</person> على الدورة، وأرجو إرسال الشهادة إلى <address>حي النخيل، طريق الإمام سعود، مجمع 5، مكتب 210</address>. ونسخة على <email>training.req@example.com</email>"}
+{"id": "w011", "lang": "ar", "text": "المكرم عميد القبول والتسجيل، أفيدكم أنني <person>دانة فهد السبيعي</person>، سجلي المدني <national_id>1000001915</national_id>، وأرغب في التحويل إلى كلية الحاسب."}
+{"id": "w012", "lang": "ar", "text": "اشتراكي في النادي باسم <person>غادة اليامي</person> وأبغى ألغيه، اكتب لي رسالة مؤدبة. رقمي المسجل <phone>0540001111</phone> باسم أختي <person>رغد</person>."}
+{"id": "w013", "lang": "mixed", "text": "احجز لي flight للرياض، المسافر <person>Mohammed Faisal Al-Harbi</person>، جواله <phone>٠٥٠١١١٢٢٣٣</phone> وإيميله <email>mf.harbi@example.net</email>. ومعه <person>Latifa</person>."}
+{"id": "w014", "lang": "en", "text": "Contract between the company and Eng. <person>Vikram Iyer</person>, ID <national_id>2000046488</national_id>, IBAN <iban>SA86 0500 0000 5799 9646 1732</iban>, salary paid monthly."}
+{"id": "w015", "lang": "mixed", "text": "سوي لي formal request للـ HR باسم <person>Noura Al-Shammari</person>، الرقم الوطني <national_id>١٠٠٠٠٧٠٧٠٤</national_id>، أبغى salary certificate."}
+{"id": "w016", "lang": "en", "text": "translate to arabic: Hi, this is <person>Jessica</person>, I'm at <address>Unit 6, Sunset Compound, Al Hamra District</address>, the gate code is <secret>4417#</secret>."}
+{"id": "w017", "lang": "ar", "text": "مطالبة مالية على المقاول <person>عادل محمود السيد</person> بمبلغ ١٨٬٠٠٠ ريال، إقامته <national_id>2000004677</national_id> ومقره <address>طريق الخرج، المنطقة الصناعية، ورشة 41</address>. للتحويل: <iban>SA69 2000 0000 9022 9322 6784</iban>"}
+{"id": "w018", "lang": "en", "text": "Here's my login, can you tell me why the script fails? user: <email>ops.bot@example.io</email> token: <secret>ptk_9fGh2LqX7vNc4RbT1mYz6WsJ</secret>"}
+{"id": "w019", "lang": "en", "text": "Write a complaint to the landlord: the lift at <address>Tower C, Apartment 1503, Prince Turki Road</address> in Khobar has been broken for a week. Sign it from <person>Zainab Qureshi</person>, <phone>0555000909</phone>."}
+{"id": "w020", "lang": "ar", "text": "توكيل: أوكل أنا <person>حصة سليمان الرشيد</person> أخي <person>إبراهيم</person> في استلام شهادتي من الجامعة، هويتي <national_id>1000002855</national_id> وهويته <national_id>1000072015</national_id>."}
+{"id": "w021", "lang": "ar", "text": "أنا مقيم ورقم إقامتي <national_id>٢٠٠٠٠٣٣٤٢٩</national_id> وأبغى أعرف كيف أجدد رخصة القيادة."}
+{"id": "w022", "lang": "en", "text": "DB_HOST=10.0.0.5\nDB_USER=report_ro\nDB_PASSWORD=<secret>vK8#tq2LmZp!w9</secret>\nwhy does my connection still time out?\n# owner: <person>Fiona</person> <<email>fiona.m@example.com</email>>"}
+{"id": "w023", "lang": "mixed", "text": "sha256 للملف طلع e3b0c44298fc1c149afbf4c8996fb924، هل هذا طبيعي؟"}
+{"id": "w024", "lang": "mixed", "text": "const PASSWORD_MIN_LENGTH = 12; هل هذا كافي ولا أزيده؟ and should I call 911 style emergency numbers in tests?"}
+{"id": "w025", "lang": "mixed", "text": "Car rental: <person>Dmitri Volkov</person> returned plate <plate>HNA 2285</plate> with a scratch، اكتب له رسالة بالعربي والإنجليزي. His number is <phone>+7 900 000 11 22</phone>."}
+{"id": "w026", "lang": "en", "text": "admin panel\nurl: https://intranet.example.com/login\nusername: admin\npassword: <secret>Orchid-Lantern-58!</secret>\nHow do I harden this setup?"}
+{"id": "w027", "lang": "ar", "text": "يا بعدي ارسلي لـ<person>لولوة</person> وقولي لها تجيب معها أوراق <person>سارا</person> الصغيرة، شهادة الميلاد مكتوب فيها <birthdate>2022-06-30</birthdate>. وعنوان الحضانة <address>حي الربيع، شارع الوفاء ٨</address>."}
+{"id": "w028", "lang": "en", "text": "Grace period, hope and faith: write three slogans for a charity run on 9 March."}
+{"id": "w029", "lang": "ar", "text": "حوّلت لك القطة على حسابك، بس تأكد الآيبان صح: <iban>SA1680000000760772946061</iban>؟ ولا رسل لي على <email>abdullah_k88@example.net</email>"}
+{"id": "w030", "lang": "mixed", "text": "Employee record: <person>هند الغامدي</person>, hired 2024, مواليد <birthdate>1420/11/03</birthdate>, plate for parking permit <plate>ل م ر 918</plate>. العنوان <address>حي الورود، Building 5, Flat 11</address>."}
+{"id": "w031", "lang": "ar", "text": "أبغى ملخص لمقرر عال 227 وكيف أذاكر للفاينل خلال أسبوع."}
+{"id": "w032", "lang": "mixed", "text": "بطاقتي <card>4000 0014 4873 9953</card> got declined online، مع إن فيها رصيد."}
+{"id": "w033", "lang": "mixed", "text": "ممكن تراجع الإيميل؟\nHi <person>Sara</person>, please find my details: ID <national_id>1000047157</national_id>, mobile <phone>0599999012</phone>."}
+{"id": "w034", "lang": "mixed", "text": "مقرر SWE 444 في Prince Sultan University صعب؟ أبغى study plan."}
+{"id": "w035", "lang": "mixed", "text": "my old passcode was <secret>271828</secret> وأبغى أعرف هل هو قوي ولا لا."}
+{"id": "w036", "lang": "en", "text": "Meeting minutes: <person>Olivia</person>, <person>Tariq Mehmood</person> and <person>Ngozi</person> agreed to move the launch to Q3. <person>Daniel</person> will email the vendor. Door code for the new room is <secret>90210#</secret>."}
+{"id": "w037", "lang": "ar", "text": "بلغوا <person>العنود</person> و<person>جواهر</person> إن الاجتماع تأجل، واللي عنده رقم <person>مها القحطاني</person> يرسله لي، أظنه <phone>0544444321</phone>."}
+{"id": "w038", "lang": "mixed", "text": "قال الـ doctor إن المريض <person>Sunil Perera</person> يحتاج follow-up، ملفه فيه iqama <national_id>2000018545</national_id> و DOB <birthdate>18 Jun 1979</birthdate>. يسكن في <address>حي البديعة، Street 9, House 4</address>."}
+{"id": "w039", "lang": "ar", "text": "شارع الملك عبدالعزيز مقفل للصيانة من دوار الجامعة، اقترح طريق بديل."}
+{"id": "w040", "lang": "en", "text": "Insurance claim: my Land Cruiser (<plate>9034 XLM</plate>) was hit outside <address>Gate 2, Al Murabba District, Salah Road 77</address> on 14 October."}
+{"id": "w041", "lang": "en", "text": "CV: <person>Mwajuma Hassan</person> | Nurse | <email>mwajuma.h@example.com</email> | <phone>+255 700 000 123</phone> | Date of birth: <birthdate>22-01-1996</birthdate> | <address>Al Faisaliah District, Street 14, Villa 8</address>, Dammam"}
+{"id": "w042", "lang": "ar", "text": "جاري يزعجنا كل ليلة، اسمه <person>ثامر</person> وساكن في <address>الدور الثالث، شقة ١٤، عمارة ٦٢ بحي السلامة</address>، كيف أشتكي بدون مشاكل؟"}
+{"id": "w043", "lang": "mixed", "text": "لو سمحت رد على Mr. <person>Ali</person> إن الـ refund بينزل على حسابه <iban>SA95 0500 0000 8510 6288 2224</iban> خلال ٥ أيام."}
+{"id": "w044", "lang": "ar", "text": "الرجاء تحويل المستحقات إلى الحساب <iban>SA96 0500 0000 7503 0348 2888</iban> باسم <person>ماجد بن سعد العتيبي</person>."}
+{"id": "w045", "lang": "en", "text": "The one-time code is <secret>662918</secret> and it expires in five minutes, but the page keeps saying invalid."}
+{"id": "w046", "lang": "ar", "text": "ابغى تساعدني أصيغ رسالة لصاحب العمارة، اسمه أبو <person>فيصل</person>، المكيف خربان من أسبوعين وأنا ساكن في <address>حي الملقا، شارع وادي حنيفة، عمارة 7، شقة 12</address> بالرياض. ورقمي <phone>0500001234</phone> والحارس <person>شريف</person> ما يرد."}
+{"id": "w047", "lang": "ar", "text": "الأخوة في الدعم الفني، ما قدرت أدخل على النظام بحسابي <email>f.ghamdi@example.com</email> وكلمة السر <secret>Ward@2291!x</secret> تطلع لي خطأ. وحتى الرمز المؤقت <secret>771204</secret> ما نفع. تحياتي، <person>فارس</person>"}
+{"id": "w048", "lang": "ar", "text": "شركة المراعي وشركة جرير من أكبر الشركات المدرجة، قارن بينهم كاستثمار تعليمي فقط."}
+{"id": "w049", "lang": "mixed", "text": "ارسل الـ report لـ<person>Ahmad</person> على <email>ahmad.saleh@example.com</email> و cc للمهندسة <person>روان</person>."}
+{"id": "w050", "lang": "ar", "text": "رقم طلبي 1000384756 ولين الحين ما وصل، وش أسوي؟"}
+{"id": "w051", "lang": "ar", "text": "حجز باسم <person>مريم العمري</person> لشخصين، الوصول الخميس، للتأكيد <email>m.alamri@example.org</email>"}
+{"id": "w052", "lang": "mixed", "text": "Ticket: العميل <person>فواز المالكي</person> reports a double charge on card <card>4000 0082 6814 7860</card>. Please draft a reply."}
+{"id": "w053", "lang": "mixed", "text": "الـ config حقي فيه مشكلة:\nsmtp_user = \"<email>noreply.hr@example.sa</email>\"\nsmtp_pass = \"<secret>Qm7!pz4Lk#2vXa</secret>\"\nwifi_pass = \"<secret>najd-Kite-4482</secret>\""}
+{"id": "w054", "lang": "mixed", "text": "ودي أرفع شكوى: الـ courier <person>Arman</person> رمى الطرد عند باب <address>Villa 22, شارع التحلية</address> ومشى."}
+{"id": "w055", "lang": "mixed", "text": "هذا الـ JSON يطلع error:\n{\"name\": \"<person>Maryam Yusuf</person>\", \"nationalId\": \"<national_id>2000045365</national_id>\", \"dob\": \"<birthdate>1999-12-04</birthdate>\",}"}
+{"id": "w056", "lang": "ar", "text": "ولدت في <birthdate>١٧ رمضان ١٤٢٣</birthdate> وأبغى أحسب عمري بالميلادي بالضبط."}
+{"id": "w057", "lang": "mixed", "text": "الأستاذ <person>Kareem Abdel Fattah</person> طلب نرسل العقد على <address>P.O. Box 3307, الرمز البريدي 31952</address> قبل الأحد. وسلم نسخة لـ<person>يوسف</person>."}
+{"id": "w058", "lang": "ar", "text": "أرسلوا الطرد إلى <address>ص.ب 45821، الرمز 11512</address> باسم <person>منيرة الخالدي</person>، واتصلوا قبلها على <phone>0112000300</phone>. أو على البيت <address>حي المروج، شارع العليا، فيلا 3</address>."}
+{"id": "w059", "lang": "mixed", "text": "Please add <person>لينا</person> to the group، رقمها <phone>05 5500 0066</phone> و عنوانها <address>JAZA1472</address>. وباسوورد القروب <secret>Lina-join-3391</secret>"}
+{"id": "w060", "lang": "en", "text": "Please reset the PIN for Mrs. <person>Alvarez</person>; her current one is <secret>5093</secret> and she thinks someone saw it."}
+{"id": "w061", "lang": "en", "text": "Invoice #2291\nBill to: <person>Emma Lindqvist</person>\n<address>Flat 4B, 27 Al Takhassusi Street, PO Box 9921, 11423</address>\nAmount due: SAR 3,450.00\nPay by transfer to <iban>SA94 0500 0000 2252 3049 7507</iban> or call <phone>+966 11 000 4400</phone>."}
+{"id": "w062", "lang": "ar", "text": "الرقم السري للبطاقة <secret>8305</secret> وأبغى أغيره، كيف الطريقة؟ ورقم البطاقة <card>4000 0057 0546 1326</card>."}
+{"id": "w063", "lang": "mixed", "text": "الـ OTP اللي جاني <secret>309-551</secret>، the app says expired كل مرة. حسابي باسم <person>Majed</person>."}
+{"id": "w064", "lang": "en", "text": "Explain what commit 9f3c2a7b1e4d8c6f0a5b2d9e7c1f4a8b3d6e0c52 might have changed if the build broke right after it."}
+{"id": "w065", "lang": "ar", "text": "أنا الطالب <person>يزن خالد الزهراني</person> أرجو الموافقة على تأجيل الاختبار النهائي لظرف صحي، وللتواصل <email>y.zahrani@stu.example.edu.sa</email> أو جوال <phone>+966 50 111 2233</phone>."}
+{"id": "w066", "lang": "en", "text": "Fwd from <person>Liam</person>: card on file is <card>4000006308620912</card>, please update the subscription before the 1st. Backup card <card>4000 0029 8907 3992</card>, password for the account <secret>Pebble.Harbor.73</secret>."}
+{"id": "w067", "lang": "ar", "text": "رحلة SV1042 من الرياض إلى أبها تأخرت ساعتين، هل لي تعويض؟"}
+{"id": "w068", "lang": "ar", "text": "وصلني رمز التحقق <secret>٤٩٢٧١٣</secret> ومو راضي يقبله التطبيق، وش أسوي؟"}
+{"id": "w069", "lang": "en", "text": "Security desk log: vehicle <plate>ABD 7310</plate> entered at 22:14, driver identified as <person>Peter Mwangi</person>, national ID <national_id>2000083408</national_id>. Second vehicle: <plate>JRS 118</plate>."}
+{"id": "w070", "lang": "mixed", "text": "رحلة XY 217 تغير موعدها، how do I change my hotel check-in؟"}
+{"id": "w071", "lang": "ar", "text": "حصل خصم مرتين من بطاقتي <card>4000 0014 6435 1907</card> في نفس اليوم، أبغى أعترض عليه."}
+{"id": "w072", "lang": "mixed", "text": "أبغى explain بسيط لنظرية Alan Turing عن الـ halting problem."}
+{"id": "w073", "lang": "mixed", "text": "الـ delivery لازم يوصل على <address>حي الياسمين، Street 41, Villa 16</address> والمستلم أم <person>خالد</person>، call before arrival <phone>0561234000</phone>."}
+{"id": "w074", "lang": "ar", "text": "مساء الخير دكتورة <person>شهد</person>، ولدي <person>ريان</person> عنده حساسية من البنسلين وتاريخ ميلاده <birthdate>٢٠١٨/٠٤/٠٩</birthdate>، هل المضاد هذا مناسب له؟"}
+{"id": "w075", "lang": "ar", "text": "سيارتي الكامري لوحتها <plate>ر ق ل 5821</plate> وانصدمت في المواقف، اكتب لي بلاغ للتأمين."}
+{"id": "w076", "lang": "ar", "text": "سعادة مدير الموارد البشرية، أنا <person>ريم عبدالله الشهري</person>، رقم هويتي <national_id>1000019248</national_id>، أرجو إصدار خطاب تعريف بالراتب موجه للبنك وإرساله على <email>reem.shehri22@example.com</email>. وللمتابعة جوالي <phone>0505050123</phone>."}
+{"id": "w077", "lang": "en", "text": "Reference letter for <person>Aisha Siddiqui</person>, who interned with us from June to August. She can be reached at <email>aisha.siddiqui@example.org</email>."}
+{"id": "w078", "lang": "en", "text": "Will I make my connection if flight EK 816 lands at 14:35 and QR 1165 leaves at 16:00?"}
+{"id": "w079", "lang": "ar", "text": "قالت لي أم <person>عبدالرحمن</person> إن موعدها مع الدكتور <person>وليد الشمري</person> تغير، ممكن تكتب لها رسالة اعتذار؟"}
+{"id": "w080", "lang": "ar", "text": "أعلنت مدينة الملك فهد الطبية عن وظائف جديدة، والتقديم ينتهي يوم ١٥/٣/١٤٤٨هـ."}
+{"id": "w081", "lang": "en", "text": "Order 4000123456 shipped on 12 May 2026; the tracking page still says processing. Draft a follow-up."}
+{"id": "w082", "lang": "mixed", "text": "الـ bot token حقنا <secret>bt_7741203956:QzX4mLp9RtV2nKc8</secret> تسرب في القروب، how do I revoke it?"}
+{"id": "w083", "lang": "en", "text": "hey can you fix my cover letter, my name is <person>chinedu okafor</person> and my email is <email>c.okafor.dev@example.com</email> I was born <birthdate>9/2/2000</birthdate> and live at <address>18 Al Nakheel Street, Flat 2</address>."}
+{"id": "w084", "lang": "en", "text": "Did Florence Nightingale really invent the pie chart? Keep it short."}
+{"id": "w085", "lang": "ar", "text": "بيانات المستفيد: <person>عائشة أحمد باوزير</person>، مواليد <birthdate>5/9/1398هـ</birthdate>، جوال <phone>0533333001</phone>، آيبان <iban>SA81 0500 0000 3557 4292 7346</iban>. العنوان: <address>حي الفيصلية، شارع ١١، مبنى ٢٠</address>."}
+{"id": "w086", "lang": "mixed", "text": "كلمت الـ customer <person>John Mathew</person> وقال رقمه تغير، الجديد <phone>+966 53 000 4455</phone> حدثه في النظام."}
+{"id": "w087", "lang": "en", "text": "Ship the replacement to <person>Kofi Mensah</person>, <address>RRRD2929</address>, and text <phone>054 000 0909</phone> when it leaves."}
+{"id": "w088", "lang": "ar", "text": "تقرير طبي: المريضة <person>هيا محمد القرني</person>، تاريخ الميلاد <birthdate>١٤١٥/٠٧/٢٢</birthdate>هـ، رقم الهوية <national_id>١٠٠٠٠١٩٤٧٩</national_id>، راجعت العيادة بتاريخ 3/11/2026 بشكوى صداع مستمر منذ أسبوع. التوصية: تحليل دم شامل. الطبيب المعالج: د. <person>أسامة حلواني</person>."}
+{"id": "w089", "lang": "en", "text": "Our driver <person>Bilal</person> will be in a white Hyundai, plate <plate>KSA 4821 TNJ</plate>. Call him on <phone>+966-56-000-1122</phone> if he's late. The booking is under <person>Chiamaka</person> and the voucher PIN is <secret>8842</secret>."}
+{"id": "w090", "lang": "ar", "text": "كلمة المرور المؤقتة لحسابك في البوابة <secret>Tmp!x4Rq92Lz</secret>، غيرها عند أول دخول."}
+{"id": "w091", "lang": "en", "text": "Booking for Ms. <person>Siobhan O'Connor</person>, born <birthdate>3 August 1991</birthdate>, passport pickup at reception, mobile <phone>0508888044</phone>."}
+{"id": "w092", "lang": "ar", "text": "نسيت الرقم السري للواي فاي؟ هو <secret>Gahwa&7719mm</secret> لا تعطيه أحد."}
+{"id": "w093", "lang": "en", "text": "can u check if this iban looks right <iban>SA1010000000328838505913</iban> its for <person>ahmed</person>s wedding gift"}
+{"id": "w094", "lang": "en", "text": "Summarise this HR note: <person>Jomar Dela Cruz</person>, iqama <national_id>2000039152</national_id>, requested unpaid leave from 1 to 20 February. His manager <person>Hannah Brooks</person> approved it by email from <email>h.brooks@example.com</email>."}
+{"id": "w095", "lang": "ar", "text": "السيرة الذاتية\nالاسم: <person>لمى إبراهيم الحازمي</person>\nتاريخ الميلاد: <birthdate>12 مارس 2001</birthdate>\nالجوال: <phone>0551112222</phone>\nالبريد: <email>lama.hazmi@example.com</email>\nالعنوان: <address>حي العزيزية، شارع الأربعين، مبنى 18</address>، الدمام\nالمؤهل: بكالوريوس نظم معلومات"}
+{"id": "w096", "lang": "ar", "text": "حدثت التطبيق للإصدار 12.4.1 وصار يعلق عند فتح الإعدادات."}
+{"id": "w097", "lang": "mixed", "text": "الباسوورد حق الـ server هو <secret>root-Falcon_0917</secret> ومع ذلك الـ ssh يرفض، ليش؟ كلم <person>Sameer</person> على <phone>0512345000</phone>."}
+{"id": "w098", "lang": "ar", "text": "ودي أشتكي على المطعم، طلبت من تطبيق التوصيل ووصلني الأكل بارد، والمندوب دق على جارنا <person>مشعل</person> بالغلط. عنواني <address>RHMA3184</address> وجوالي <phone>050-000-7788</phone>."}
+{"id": "w099", "lang": "ar", "text": "سعر الجوال ٣٤٩٩ ريال قبل الضريبة، احسب لي السعر بعد ١٥٪ والقسط على ١٢ شهر."}
+{"id": "w100", "lang": "en", "text": "Please polish this: Dear Mr. <person>Thompson</person>, I'm writing about the leak at <address>Building 12, King Fahd Branch Road, Al Olaya District</address>. You can reach me on <phone>+966 55 555 0123</phone>. Regards, <person>Priya Nair</person>"}
+{"id": "w101", "lang": "ar", "text": "اشرح لي بشكل مبسط إنجازات صلاح الدين الأيوبي وليش يذكرونه في كتب التاريخ."}
+{"id": "w102", "lang": "mixed", "text": "Parking violation: السيارة <plate>ط ي س 2604</plate> belongs to <person>Hussain</person> from the finance team. Report to security, IBAN for the fine refund <iban>SA35 2000 0000 4832 1022 1185</iban>."}
+{"id": "w103", "lang": "ar", "text": "هلا، رتب لي هالقائمة أبجدياً: <person>نوف</person>، <person>تركي</person>، <person>بشاير المطيري</person>، <person>عبدالعزيز</person>، <person>أسيل</person>. وأضف لهم <person>غلا</person> و<person>مشاري</person>."}
+{"id": "w104", "lang": "ar", "text": "مفتاح الربط مع بوابة الرسائل <secret>mb_key_7QpL2xVn9TdR4cWz8HsK</secret> وما يرسل شي، وش المشكلة؟"}
+{"id": "w105", "lang": "en", "text": "Set API_KEY=your-api-key-here in the .env.example file and tell contributors to replace it."}
+{"id": "w106", "lang": "ar", "text": "خطاب إنذار: إلى الموظف <person>بندر عوض الحربي</person>، الرقم الوظيفي 4471، نظراً لتكرار التأخر خلال شهر أكتوبر."}
+{"id": "w107", "lang": "mixed", "text": "Invoice INV-2026-00418 بمبلغ 12,500 SAR لسه pending، اكتب reminder لشركة الاتصالات."}
+{"id": "w108", "lang": "ar", "text": "تم رصد المركبة ذات اللوحة <plate>أ ب ك ٣٣١٩</plate> متوقفة أمام مدخل الطوارئ، وتعود للموظف <person>نايف العنزي</person>. وسيارة ثانية بجانبها لوحتها <plate>و ه ي 77</plate>."}
+{"id": "w109", "lang": "en", "text": "Transfer the deposit to IBAN <iban>SA42 2000 0000 6030 1471 2412</iban> (account holder <person>Grace Wanjiru</person>) and send the receipt to <email>grace.w@example.co.ke</email>."}
+{"id": "w110", "lang": "en", "text": "my sponsor <person>Nasser</person> still hasn't renewed my iqama <national_id>2000006524</national_id>, what are my options?"}
+{"id": "w111", "lang": "en", "text": "I lost my card <card>4000-0075-9153-5585</card> at the mall yesterday. Draft a message to my bank asking them to block it. The PIN was <secret>1470</secret>, in case that matters."}
+{"id": "w112", "lang": "ar", "text": "المحادثة:\n<person>سعود</person>: وينك؟\n<person>حمد</person>: في الطريق، ارسل لي اللوكيشن\n<person>سعود</person>: <address>حي الروضة، شارع ٢٥، فيلا ٩</address>"}
+{"id": "w113", "lang": "ar", "text": "الجو اليوم أمل وتفاؤل، اكتب لي تغريدة عن الصباح وفيها كلمة سلطان النوم."}
+{"id": "w114", "lang": "en", "text": "I will may be joining the CS 3310 course in the spring term. Is the May intake any different?"}
+{"id": "w115", "lang": "en", "text": "Patient <person>Abdullah Rahman</person> (DOB <birthdate>07/11/1984</birthdate>) reports chest tightness after exercise. Contact next of kin, <person>Farzana</person>, at <phone>0577777012</phone>."}
+{"id": "w116", "lang": "en", "text": "The Ford dealership on King Abdullah Road quoted SAR 129,900 for the 2026 model. Is that fair?"}
+{"id": "w117", "lang": "ar", "text": "اتصلت على 937 و19911 وما أحد رد، فيه رقم ثاني للشكاوى؟"}
+{"id": "w118", "lang": "ar", "text": "عقد إيجار: الطرف الأول السيد <person>سلطان ناصر الدوسري</person>، هوية رقم <national_id>1000047538</national_id>. الطرف الثاني <person>محمد أنور حسين</person>، إقامة رقم <national_id>2000058483</national_id>. العين المؤجرة في <address>حي الشاطئ، شارع الأمير سلطان، مبنى 3325، الدور الثاني، الرمز البريدي 23414</address> بمدينة جدة."}
+{"id": "w119", "lang": "mixed", "text": "for the visa form: ID <national_id>1000074722</national_id>، الاسم <person>Fatimah Zahra Bukhari</person>، جوال <phone>0522222078</phone>. السكن <address>حي المنار، شارع ٧، شقة ٤</address>."}
+{"id": "w120", "lang": "mixed", "text": "My English is weak، ساعدني أكتب: I am <person>عبير التميمي</person>, born on <birthdate>15/02/2003</birthdate>, and I want to apply for the summer training."}
