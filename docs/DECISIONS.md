@@ -25,6 +25,7 @@ I read their public pages. I did not install or compare them, so "not mentioned"
 ## Choices
 
 - **Too much hidden beats too little.** A wrongly hidden word comes back in the answer. A missed one is gone for good.
+- **The name stays CLOAK**, although a Chrome extension with the same name does a similar job. The README says they are not related, and the package is called `cloak-wall`.
 - **A word list, not an AI model.** Small, fast and readable. The price is missed names. A local model is the obvious next step.
 - **X's in codes.** A made-up phone number could belong to someone.
 - **Plant names as family names** (Al-Yasmini, Ashcombe). They look like names but rarely collide with real text. Some still do: a "coral" (مرجانية) reef once came back as a family name.

@@ -13,7 +13,6 @@ Known misses, still open:
 - Restoring: an extra article (الشارع XXXX105 gives الحي), "Al Murjani" and "Alyasmini" always come back as "Al-...", and لجينة is not recognised.
 
 Before publishing:
-- **The name.** A Chrome extension called [Cloak](https://chromewebstore.google.com/detail/cloak-auto-anonymize-for/cnemamhbfgaapjiafemkciccgkgibfgf) and a package called [CloakLLM](https://pypi.org/project/cloakllm/) do a similar job. Keep the name or change it before the first push.
 - The first push may be stopped, because the test texts hold invented keys in real shapes. GitHub then shows a link for each, with the choice "used in tests".
 
 Ideas for later:

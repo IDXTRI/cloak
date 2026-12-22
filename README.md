@@ -103,6 +103,8 @@ Run it yourself with `python bench/score.py heldout6`. All results are in [bench
 
 [How it works](docs/DESIGN.md), [why it is built this way, and other tools](docs/DECISIONS.md), [what is next](docs/PROGRESS.md).
 
+Not related to the Chrome extension with the same name.
+
 ## Licence
 
 MIT, Hassan ([@IDXTRI](https://github.com/IDXTRI)). The Cairo font is under the [SIL Open Font License](src/cloak/web/cairo-OFL.txt).
