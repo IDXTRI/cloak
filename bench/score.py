@@ -1,6 +1,6 @@
-"""Score the engine. Usage: python bench/score.py [practice|heldout] [--show]
+"""Score the engine. Usage: python bench/score.py [practice|heldout|heldout2] [--show] [--json]
 
---show prints the misses. Never use it on heldout before the engine is frozen.
+--show prints the misses. Never use it on a sealed set before the engine is frozen.
 """
 import collections
 import json
@@ -90,7 +90,7 @@ def detection(name: str, show: bool) -> dict:
 
 
 def fixed_wall() -> Wall:
-    """The table the answers were written against (bench/heldout/README.md)."""
+    """The table the answers were written against (bench/README.md)."""
     from sitara.wall import Entry
 
     wall = Wall()
