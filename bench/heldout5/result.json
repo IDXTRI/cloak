@@ -1,0 +1,75 @@
+{
+ "detection": {
+  "person": {
+   "items": 102,
+   "hidden": 98,
+   "missed": 3,
+   "asked": 2,
+   "alarms": 3,
+   "partly": 1
+  },
+  "phone": {
+   "items": 28,
+   "hidden": 28
+  },
+  "national_id": {
+   "items": 18,
+   "hidden": 18
+  },
+  "iban": {
+   "items": 13,
+   "hidden": 13
+  },
+  "card": {
+   "items": 8,
+   "hidden": 8
+  },
+  "email": {
+   "items": 20,
+   "hidden": 20
+  },
+  "address": {
+   "items": 28,
+   "hidden": 23,
+   "partly": 5,
+   "asked": 1
+  },
+  "secret": {
+   "items": 25,
+   "hidden": 23,
+   "missed": 2,
+   "asked": 0
+  },
+  "birthdate": {
+   "items": 15,
+   "hidden": 14,
+   "missed": 1,
+   "asked": 0
+  },
+  "plate": {
+   "items": 14,
+   "hidden": 14,
+   "alarms": 1
+  }
+ },
+ "answers": {
+  "exact": {
+   "answers": 15,
+   "right": 15,
+   "right except capitals": 15,
+   "wrong, but warned": 0
+  },
+  "changed": {
+   "answers": 53,
+   "right": 48,
+   "right except capitals": 49,
+   "wrong, but warned": 0
+  },
+  "none": {
+   "answers": 12,
+   "right": 11,
+   "right except capitals": 11,
+   "wrong, but warned": 0
+  }
+ }
+}
