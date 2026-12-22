@@ -1,0 +1,80 @@
+{"id": "d001", "lang": "ar", "answer": "سجلت رقم الهوية ١XXXX١٠٢ في النموذج.", "expected": "سجلت رقم الهوية 1000022010 في النموذج.", "kind": "changed"}
+{"id": "d002", "lang": "en", "answer": "The vehicle (Plate XXXX109) was parked in the visitor bay.", "expected": "The vehicle (ح د ر 4821) was parked in the visitor bay.", "kind": "changed"}
+{"id": "d003", "lang": "ar", "answer": "الأستاذة لُجَيْن هي المسؤولة عن الملف.", "expected": "الأستاذة سارة هي المسؤولة عن الملف.", "kind": "changed"}
+{"id": "d004", "lang": "en", "answer": "National ID: 1 XXXX 102.", "expected": "National ID: 1000022010.", "kind": "changed"}
+{"id": "d005", "lang": "en", "answer": "**Mazen Al Yasmini** has two open tasks: the budget and the venue.", "expected": "**Omar Al-Qahtani** has two open tasks: the budget and the venue.", "kind": "changed"}
+{"id": "d006", "lang": "ar", "answer": "نقيم حالياً بشارع XXXX105 ونرجو إيصال الطلب إليه.", "expected": "نقيم حالياً بحي النرجس، شارع الندى 12 ونرجو إيصال الطلب إليه.", "kind": "changed"}
+{"id": "d007", "lang": "ar", "answer": "العنوان الذي ذكرته هو شارع XXXX105، وسأضيفه في أسفل الخطاب.", "expected": "العنوان الذي ذكرته هو حي النرجس، شارع الندى 12، وسأضيفه في أسفل الخطاب.", "kind": "exact"}
+{"id": "d008", "lang": "en", "answer": "For callers abroad, use +966 5XXXX101.", "expected": "For callers abroad, use +966551234567.", "kind": "changed"}
+{"id": "d009", "lang": "en", "answer": "The flat at xxxx106 street is available from June.", "expected": "The flat at 14 Palm Street, Flat 3 is available from June.", "kind": "changed"}
+{"id": "d010", "lang": "mixed", "answer": "الموظفة رُوِينَا سترسل الـ report قبل الخميس.", "expected": "الموظفة إيميلي سترسل الـ report قبل الخميس.", "kind": "changed"}
+{"id": "d011", "lang": "en", "answer": "URGENT NOTICE FOR LUJAIN: your file is incomplete.", "expected": "URGENT NOTICE FOR SARAH: your file is incomplete.", "kind": "changed"}
+{"id": "d012", "lang": "en", "answer": "Room 101 is booked for the workshop, and course ENG 102 moves to room 103.", "expected": "Room 101 is booked for the workshop, and course ENG 102 moves to room 103.", "kind": "none"}
+{"id": "d013", "lang": "en", "answer": "Set `API_KEY=keyxxxx107` in your local .env file.", "expected": "Set `API_KEY=sk-test-9fK2mQ7xLw4ZrT8vBn3C` in your local .env file.", "kind": "changed"}
+{"id": "d014", "lang": "ar", "answer": "ترجمة: اتصلت روينا آشكومب صباح اليوم وطلبت تأجيل التسليم.", "expected": "ترجمة: اتصلت إيميلي كارتر صباح اليوم وطلبت تأجيل التسليم.", "kind": "changed"}
+{"id": "d015", "lang": "mixed", "answer": "قل له: thanks Mazen!! ومازن بيرد عليك.", "expected": "قل له: thanks Omar!! وعمر بيرد عليك.", "kind": "changed"}
+{"id": "d016", "lang": "ar", "answer": "ولد بتاريخ DATE XXXX108 حسب ما ورد في الملف.", "expected": "ولد بتاريخ 14/03/1998 حسب ما ورد في الملف.", "kind": "changed"}
+{"id": "d017", "lang": "ar", "answer": "السيد الياسمينى لم يوقع العقد بعد.", "expected": "السيد القحطاني لم يوقع العقد بعد.", "kind": "changed"}
+{"id": "d018", "lang": "ar", "answer": "عنوان المستلم: شارع XXXX١٠٥.", "expected": "عنوان المستلم: حي النرجس، شارع الندى 12.", "kind": "changed"}
+{"id": "d019", "lang": "mixed", "answer": "الإصدار 1.0.2 فيه bug في صفحة الدفع، والـ fix بينزل في 1.0.3.", "expected": "الإصدار 1.0.2 فيه bug في صفحة الدفع، والـ fix بينزل في 1.0.3.", "kind": "none"}
+{"id": "d020", "lang": "ar", "answer": "السيد فراس الياسميني، نفيدكم بأن طلبكم قيد المراجعة وسنرد عليكم خلال يومين.", "expected": "السيد خالد القحطاني، نفيدكم بأن طلبكم قيد المراجعة وسنرد عليكم خلال يومين.", "kind": "exact"}
+{"id": "d021", "lang": "ar", "answer": "قالوا قديماً إن الفراسة تعرف بالتجربة، فلا تحكم على الناس من أول لقاء.", "expected": "قالوا قديماً إن الفراسة تعرف بالتجربة، فلا تحكم على الناس من أول لقاء.", "kind": "none"}
+{"id": "d022", "lang": "en", "answer": "Send the scan to **MailXXXX104@example.com** today.", "expected": "Send the scan to **sarah.q@noorclinic.sa** today.", "kind": "changed"}
+{"id": "d023", "lang": "ar", "answer": "أرسلت نسخة لفراس ولمازن للاطلاع.", "expected": "أرسلت نسخة لخالد ولعمر للاطلاع.", "kind": "changed"}
+{"id": "d024", "lang": "mixed", "answer": "ملاحظة للـ HR: ملف المرجانيّ ناقص الـ ID copy.", "expected": "ملاحظة للـ HR: ملف الدوسريّ ناقص الـ ID copy.", "kind": "changed"}
+{"id": "d025", "lang": "ar", "answer": "يسعدنا أن نقدم للياسميني خالص الشكر على تعاونه.", "expected": "يسعدنا أن نقدم للقحطاني خالص الشكر على تعاونه.", "kind": "changed"}
+{"id": "d026", "lang": "ar", "answer": "تواصلت مع الإدارة بخصوص الموضوع، وأخبرتهم بالمرجاني كجهة اتصال.", "expected": "تواصلت مع الإدارة بخصوص الموضوع، وأخبرتهم بالدوسري كجهة اتصال.", "kind": "changed"}
+{"id": "d027", "lang": "ar", "answer": "رقم التواصل: ٠٥XXXX١٠١، ويمكن الاتصال في أي وقت.", "expected": "رقم التواصل: 0551234567، ويمكن الاتصال في أي وقت.", "kind": "changed"}
+{"id": "d028", "lang": "ar", "answer": "للتواصل من خارج المملكة: +966 5XXXX101 عبر الواتساب.", "expected": "للتواصل من خارج المملكة: +966551234567 عبر الواتساب.", "kind": "changed"}
+{"id": "d029", "lang": "en", "answer": "Dear Ms. Lujayn, your refund has been processed.", "expected": "Dear Ms. Sarah, your refund has been processed.", "kind": "changed"}
+{"id": "d030", "lang": "en", "answer": "Date of birth: DateXXXX108.", "expected": "Date of birth: 14/03/1998.", "kind": "changed"}
+{"id": "d031", "lang": "en", "answer": "Attendees: Feras, Mazin and two guests.", "expected": "Attendees: Khalid, Omar and two guests.", "kind": "changed"}
+{"id": "d032", "lang": "en", "answer": "{\"iban\": \"SAXXXX103\", \"email\": \"mailXXXX104@example.com\"}", "expected": "{\"iban\": \"SA5280000000129944532028\", \"email\": \"sarah.q@noorclinic.sa\"}", "kind": "exact"}
+{"id": "d033", "lang": "mixed", "answer": "{\"customer\": \"lujain\", \"city\": \"جدة\", \"vip\": true}", "expected": "{\"customer\": \"sarah\", \"city\": \"جدة\", \"vip\": true}", "kind": "changed"}
+{"id": "d034", "lang": "en", "answer": "I'd suggest sending this: \"Hi Mazen, could you share the signed copy by Friday?\"", "expected": "I'd suggest sending this: \"Hi Omar, could you share the signed copy by Friday?\"", "kind": "exact"}
+{"id": "d035", "lang": "en", "answer": "hey firas, just checking if you got the invoice.", "expected": "hey khalid, just checking if you got the invoice.", "kind": "changed"}
+{"id": "d036", "lang": "en", "answer": "From: R. Ashcombe\nSubject: Leave request\n\nI will be away from 3 to 7 May.", "expected": "From: E. Carter\nSubject: Leave request\n\nI will be away from 3 to 7 May.", "kind": "changed"}
+{"id": "d037", "lang": "ar", "answer": "رأيت فراساً في الاجتماع وأبلغني بالموافقة.", "expected": "رأيت خالداً في الاجتماع وأبلغني بالموافقة.", "kind": "changed"}
+{"id": "d038", "lang": "en", "answer": "In English the name is written LUJAIN AL-YASMINI on the boarding pass.", "expected": "In English the name is written SARAH AL-QAHTANI on the boarding pass.", "kind": "changed"}
+{"id": "d039", "lang": "ar", "answer": "عزيزتي لجىن، موعدك مؤكد يوم الأحد.", "expected": "عزيزتي سارة، موعدك مؤكد يوم الأحد.", "kind": "changed"}
+{"id": "d040", "lang": "en", "answer": "| Name | Phone |\n|---|---|\n| Firas Al-Murjani | 05XXXX101 |", "expected": "| Name | Phone |\n|---|---|\n| Khalid Al-Dossari | 0551234567 |", "kind": "exact"}
+{"id": "d041", "lang": "ar", "answer": "رقم الهوية المسجل هو 1XXXX102، ويرجى التأكد من مطابقته قبل الإرسال.", "expected": "رقم الهوية المسجل هو 1000022010، ويرجى التأكد من مطابقته قبل الإرسال.", "kind": "exact"}
+{"id": "d042", "lang": "mixed", "answer": "المفتاح اللي عندك KEY-XXXX107 لازم تغيره اليوم.", "expected": "المفتاح اللي عندك sk-test-9fK2mQ7xLw4ZrT8vBn3C لازم تغيره اليوم.", "kind": "changed"}
+{"id": "d043", "lang": "en", "answer": "A rowan tree grows well in cool climates; its berries ripen in late summer.", "expected": "A rowan tree grows well in cool climates; its berries ripen in late summer.", "kind": "none"}
+{"id": "d044", "lang": "en", "answer": "Please ship the replacement to XXXX106 Street and notify the courier.", "expected": "Please ship the replacement to 14 Palm Street, Flat 3 and notify the courier.", "kind": "exact"}
+{"id": "d045", "lang": "ar", "answer": "يرجى التحويل إلى الآيبان SAXX XX10 3 خلال ثلاثة أيام.", "expected": "يرجى التحويل إلى الآيبان SA5280000000129944532028 خلال ثلاثة أيام.", "kind": "changed"}
+{"id": "d046", "lang": "ar", "answer": "نشكر الأستاذ فِرَاس على حضوره، ونرجو منه تأكيد الاستلام.", "expected": "نشكر الأستاذ خالد على حضوره، ونرجو منه تأكيد الاستلام.", "kind": "changed"}
+{"id": "d047", "lang": "ar", "answer": "- يا مَازِن، أنت المسؤول عن الحجز؟\n- فمازن لم يرد حتى الآن.", "expected": "- يا عمر، أنت المسؤول عن الحجز؟\n- فعمر لم يرد حتى الآن.", "kind": "changed"}
+{"id": "d048", "lang": "en", "answer": "Deliver to **XXXX106 St.**, ring twice.", "expected": "Deliver to **14 Palm Street, Flat 3**, ring twice.", "kind": "changed"}
+{"id": "d049", "lang": "en", "answer": "Do not paste KEYXXXX107 into public chats. Rotate it and store the new one in an environment variable.", "expected": "Do not paste sk-test-9fK2mQ7xLw4ZrT8vBn3C into public chats. Rotate it and store the new one in an environment variable.", "kind": "exact"}
+{"id": "d050", "lang": "en", "answer": "WhatsApp: +966-5XXXX101 (mobile).", "expected": "WhatsApp: +966551234567 (mobile).", "kind": "changed"}
+{"id": "d051", "lang": "en", "answer": "Here is a polished version:\n\nDear Lujain, thank you for your patience. Your appointment is confirmed for Tuesday at 10 a.m.", "expected": "Here is a polished version:\n\nDear Sarah, thank you for your patience. Your appointment is confirmed for Tuesday at 10 a.m.", "kind": "exact"}
+{"id": "d052", "lang": "en", "answer": "The transfer goes to saxxxx103 as requested.", "expected": "The transfer goes to SA5280000000129944532028 as requested.", "kind": "changed"}
+{"id": "d053", "lang": "en", "answer": "The function returns HTTP 104 errors only when the connection is reset by the peer.", "expected": "The function returns HTTP 104 errors only when the connection is reset by the peer.", "kind": "none"}
+{"id": "d054", "lang": "en", "answer": "Ms. Ashcombe has confirmed; Rowena will bring the contract.", "expected": "Ms. Carter has confirmed; Emily will bring the contract.", "kind": "changed"}
+{"id": "d055", "lang": "en", "answer": "Store the ash in a metal bin and comb through it only once it is cold.", "expected": "Store the ash in a metal bin and comb through it only once it is cold.", "kind": "none"}
+{"id": "d056", "lang": "ar", "answer": "يوجد مطعم في شارع التحلية برقم 106 يقدم وجبات شعبية بأسعار مناسبة.", "expected": "يوجد مطعم في شارع التحلية برقم 106 يقدم وجبات شعبية بأسعار مناسبة.", "kind": "none"}
+{"id": "d057", "lang": "ar", "answer": "هذا الخطاب موجه إلى فـــراس بخصوص تجديد العقد.", "expected": "هذا الخطاب موجه إلى خالد بخصوص تجديد العقد.", "kind": "changed"}
+{"id": "d058", "lang": "en", "answer": "Mr. Al-Murjany asked for the report in PDF.", "expected": "Mr. Al-Dossari asked for the report in PDF.", "kind": "changed"}
+{"id": "d059", "lang": "en", "answer": "You can reach the client on 05XX XX101 during office hours.", "expected": "You can reach the client on 0551234567 during office hours.", "kind": "changed"}
+{"id": "d060", "lang": "mixed", "answer": "Hi team, وفراس will join the call, so please send him the agenda.", "expected": "Hi team, وخالد will join the call, so please send him the agenda.", "kind": "changed"}
+{"id": "d061", "lang": "en", "answer": "Call 05-XXXX-101 to confirm.", "expected": "Call 0551234567 to confirm.", "kind": "changed"}
+{"id": "d062", "lang": "mixed", "answer": "الـ booking باسم Rowena غير موجود، لكن فيه حجز باسم Ashcombe يوم الأحد.", "expected": "الـ booking باسم Emily غير موجود، لكن فيه حجز باسم Carter يوم الأحد.", "kind": "exact"}
+{"id": "d063", "lang": "mixed", "answer": "سعر الباقة 105 ريال شهرياً، and the yearly plan saves you about two months.", "expected": "سعر الباقة 105 ريال شهرياً، and the yearly plan saves you about two months.", "kind": "none"}
+{"id": "d064", "lang": "ar", "answer": "زرعنا في الحديقة نبتة الياسمين، وهي تحتاج إلى ري منتظم وشمس معتدلة.", "expected": "زرعنا في الحديقة نبتة الياسمين، وهي تحتاج إلى ري منتظم وشمس معتدلة.", "kind": "none"}
+{"id": "d065", "lang": "mixed", "answer": "سيارتك platexxxx109 عليها مخالفة، you can appeal it online.", "expected": "سيارتك ح د ر 4821 عليها مخالفة، you can appeal it online.", "kind": "changed"}
+{"id": "d066", "lang": "en", "answer": "I moved Ashcombe's review to Monday.", "expected": "I moved Carter's review to Monday.", "kind": "changed"}
+{"id": "d067", "lang": "en", "answer": "This is Lujain's second reminder, so a gentle tone works best.", "expected": "This is Sarah's second reminder, so a gentle tone works best.", "kind": "changed"}
+{"id": "d068", "lang": "ar", "answer": "ستعقد اللجنة اجتماعها يوم الاثنين لمراجعة 101 طلب مقدم.", "expected": "ستعقد اللجنة اجتماعها يوم الاثنين لمراجعة 101 طلب مقدم.", "kind": "none"}
+{"id": "d069", "lang": "mixed", "answer": "The word مازال means \"still\" في العربية الفصحى، وتستخدم للاستمرار.", "expected": "The word مازال means \"still\" في العربية الفصحى، وتستخدم للاستمرار.", "kind": "none"}
+{"id": "d070", "lang": "mixed", "answer": "تم تجهيز الرد: Hello Rowena, تم استلام ملفك وسنراجعه هذا الأسبوع.", "expected": "تم تجهيز الرد: Hello Emily, تم استلام ملفك وسنراجعه هذا الأسبوع.", "kind": "exact"}
+{"id": "d071", "lang": "mixed", "answer": "الإيميل هو MAILXXXX104@EXAMPLE.COM، please double-check it.", "expected": "الإيميل هو sarah.q@noorclinic.sa، please double-check it.", "kind": "changed"}
+{"id": "d072", "lang": "ar", "answer": "تاريخ الميلاد المدون في الطلب DATEXXXX108، والمركبة ذات اللوحة PLATEXXXX109.", "expected": "تاريخ الميلاد المدون في الطلب 14/03/1998، والمركبة ذات اللوحة ح د ر 4821.", "kind": "exact"}
+{"id": "d073", "lang": "ar", "answer": "تشتهر سواحل البحر الأحمر بشعاب المرجان، ويمنع القانون اقتلاعها.", "expected": "تشتهر سواحل البحر الأحمر بشعاب المرجان، ويمنع القانون اقتلاعها.", "kind": "none"}
+{"id": "d074", "lang": "en", "answer": "Subject: Follow-up\n\nDear Mr. Ashcombe, I am writing to follow up on our meeting. I can be reached at 05XXXX101.", "expected": "Subject: Follow-up\n\nDear Mr. Carter, I am writing to follow up on our meeting. I can be reached at 0551234567.", "kind": "exact"}
+{"id": "d075", "lang": "ar", "answer": "تم إبلاغ المدير ولجين بالموعد الجديد.", "expected": "تم إبلاغ المدير وسارة بالموعد الجديد.", "kind": "changed"}
+{"id": "d076", "lang": "en", "answer": "The Al-Yasminis' booking covers three rooms.", "expected": "The Al-Qahtanis' booking covers three rooms.", "kind": "changed"}
+{"id": "d077", "lang": "en", "answer": "Contact: Firas Alyasmini, project lead.", "expected": "Contact: Khalid Al-Qahtani, project lead.", "kind": "changed"}
+{"id": "d078", "lang": "en", "answer": "| Owner | Status |\n|---|---|\n| _rowena_ | done |", "expected": "| Owner | Status |\n|---|---|\n| _emily_ | done |", "kind": "changed"}
+{"id": "d079", "lang": "ar", "answer": "ملخص المحادثة: طلبت لجين تغيير الموعد، ووافق مازن على يوم الأربعاء.", "expected": "ملخص المحادثة: طلبت سارة تغيير الموعد، ووافق عمر على يوم الأربعاء.", "kind": "exact"}
+{"id": "d080", "lang": "mixed", "answer": "ترجمة الرسالة: Lujain will call you on 05XXXX101 بعد صلاة العصر.", "expected": "ترجمة الرسالة: Sarah will call you on 0551234567 بعد صلاة العصر.", "kind": "exact"}
