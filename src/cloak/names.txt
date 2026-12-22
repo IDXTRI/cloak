@@ -167,10 +167,10 @@
 يسرى | Yusra
 ~جواهر | Jawaher Jawahir
 ~ملك | Malakah
-آمنة امنة آمنه | Amna Amnah Aminah Amina
+~آمنة امنة آمنه | Amna Amnah Aminah Amina
 ~صبا | Saba
 للوه للوة | 
-عالية | ~Alia Aliyah Aaliyah
+~عالية | ~Alia Aliyah Aaliyah
 سلمى | Salmaa
 جمانة | Jumana Joumana
 فاتن | Faten
@@ -347,6 +347,8 @@
 ~مرزوقة |
 ~نهاد | Nihad
 ~زهيرة |
+~ريناد | Renad
+~ديالا | Diala
 
 [man]
 محمد | Mohammed Muhammad Mohamed Mohammad Mohamad Muhammed
@@ -809,6 +811,15 @@
 ~مناور |
 ~مبخوت |
 عوضه |
+أبانوب | Abanoub
+جرجس | Gerges
+~هتان | Hattan
+~عبدالجليل | Abduljalil
+~رائف | Raef
+~إياس | Iyas
+~ساهر | Saher
+~كنان | Kinan
+~تيم | Taim
 
 [family]
 القحطاني | Alqahtani Qahtani Alkahtani Kahtani
@@ -1126,6 +1137,34 @@
 الطلحي | Altalhi
 ~المسعودي | Almasoudi
 ~الحكيم | Alhakim Alhakeem
+فلمبان | Felemban Filimban
+~كردي |
+~تركستاني |
+جستنيه جستنية | Jastaniah
+بنجر | Banjar
+~صيرفي | Sairafi
+باناجه | Banaja
+~ناظر | Nazer
+عداس | Addas
+~قطان | Kattan
+~مؤمنة مؤمنه | Mominah
+فقيه | Fakeeh
+~نحاس | Nahhas
+بامطرف | Bamatraf
+باجنيد | Bajunaid
+بافقيه | Bafaqih
+~حريري |
+~عطار |
+~أنديجاني | Andijani
+~سقا | Sakka
+ميمني | Maimani
+~دهلوي | Dehlawi
+~مدني |
+~طيب | Tayeb
+~عشي | Ashi
+~عرب |
+~الجفري | Aljifri
+~الحبشي | Alhabshi
 
 [western-first]
 جون | John ~Jon
@@ -2464,6 +2503,16 @@
 ~نيك |
 ~توم |
 ~جاك |
+| Rosalind
+| Beatrix
+| Philippa
+| Cordelia
+| Eoin
+| Cillian
+| Henrik
+| Annika
+| Hyun
+| Thuy
 
 [western-family]
 سميث | Smith

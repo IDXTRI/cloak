@@ -44,7 +44,9 @@ def words(text: str) -> frozenset[str]:
 TITLE = words("""الدكتور الدكتوره دكتور دكتوره الاستاذ الاستاذه استاذ استاذه المهندس المهندسه السيد السيده الاخ الاخت الشيخ الشيخه
     اسمي اسمه اسمها البروفيسور الكابتن د م أ أ.د mr mrs ms miss dr prof professor eng engr sir madam auntie aunty uncle coach captain capt sgt pastor sheikh sheikha""")
 FEMALE_TITLE = words("الدكتوره دكتوره الاستاذه استاذه المهندسه السيده الاخت الشيخه اسمها الموظفه العميله المريضه الطالبه المستاجره ام بنت mrs ms miss")
-ROLE = words("""العم العمه الموظف الموظفه العميل العميله المريض المريضه المستاجر المستاجره الطالب الطالبه المدير المديره المدعو المدعوه المؤجر
+ROLE = words("""السباك الكهربائي النجار الحلاق الطباخ المدرب المدربه الخياط الخياطه البواب الميكانيكي الدهان الحداد المزارع الخباز الجزار الصيدلي المربيه الطباخه الكوافيره المصور المصوره المترجم المترجمه
+    السمسار الوسيط البائع البائعه المالك المالكه الكاشير الجار الجاره جاري جارتي جارنا جارتنا سباك كهربائي نجار mom mum dad mother father brother sister wife husband son daughter fiance fiancee landlady plumber
+    electrician driver nanny tutor dentist accountant lawyer العم العمه الموظف الموظفه العميل العميله المريض المريضه المستاجر المستاجره الطالب الطالبه المدير المديره المدعو المدعوه المؤجر
     جدي جدتي السواق الشغاله الخادمه خطيبي خطيبتي حماتي عمي مرت roommate boss neighbour neighbor landlord nephew niece uncle aunt cousin
     اخو اخت زوج زوجه ابنه ولد خال خاله عم عمه صديق صديقه زميل زميله الحارس المعلم المعلمه المحاسب المحاسبه الممرض الممرضه السكرتيره المشرف
     المشرفه المراجع المراجعه العامل العامله السائقه المواطن المواطنه المقيم النقيب العقيد الرائد اللواء الكاتب الطبيب الطبيبه الباحث الباحثه
@@ -60,7 +62,7 @@ LOWER_WORDS = words("""said rehab lama nada martin salem rose grace faith dean d
     dusty randy rusty chuck skip buck hans pascal julia ruby swift kotlin perl anand prakash asha maya usha varun""")  # only a name with a capital letter
 JOIN = words("بن بنت ابن آل ابو ابي بو ولد ديلا دي دا دو فان فون bin bint ibn abu al el de dela del la van von der da dos san st")
 # "علي" is a name, and also "on me". After these words it is the second.
-ON_ME = words("""رد ردت ردوا يرد ترد سلم اتصل دخل طلع زعل يجب لازم واجب صعب سهل حرام غصب يطلع تطلع مر حسبت انخصم خصم خصموا يخصم ينطبق تنطبق انطبق ينقص نزل نزلت ضاع يبان واضح سجلوا تاخر
+ON_ME = words("""يدق دق دقت دقوا تدق دقي يكلم رن يرن احول حول حولت يحول رد ردت ردوا يرد ترد سلم اتصل دخل طلع زعل يجب لازم واجب صعب سهل حرام غصب يطلع تطلع مر حسبت انخصم خصم خصموا يخصم ينطبق تنطبق انطبق ينقص نزل نزلت ضاع يبان واضح سجلوا تاخر
     تاخرت اقترح اقترحت طلب عرض اشر قل قال وفر يوفر عندي لي ضحك كذب عتب يعز تعز وصلني حق دين باقي ما لا ليس اللي الذي التي فرض يطلب صار ارد يصرف""")
 ON_ME_BEFORE = words("""الله دين ديون ان اني انه قسط اقساط مخالفه مخالفات غرامه مبلغ فلوس رسوم فاتوره فواتير التزامات التزام شرط الشرط
     شروط واجب واجبات حق اليوم بكره كثير شوي باقي ضغط قرض اختبار اختبارات ايجار بسرعه الموضوع الامر الوضع تكاليف مصاريف وعلى وانا كل ما لو اذا""")
@@ -81,7 +83,12 @@ FAMOUS = tuple(key(n) for n in """صلاح الدين الأيوبي|صلاح ا
 عمر بن الخطاب|علي بن أبي طالب|عثمان بن عفان|أبو بكر الصديق|طارق بن زياد|عمر المختار|أحمد شوقي|محمود درويش|غازي القصيبي|جبران خليل جبران
 Alan Turing|Florence Nightingale|Albert Einstein|Isaac Newton|Marie Curie|Ada Lovelace|Charles Darwin|Nikola Tesla|Steve Jobs|Bill Gates
 Elon Musk|William Shakespeare|Jane Austen|Charles Dickens|George Washington|Abraham Lincoln|Nelson Mandela|Martin Luther King
-Tim Cook|Crystal Palace|Florence Nightingale|Rosa Parks|Sam Altman|Mark Zuckerberg|Satya Nadella|Sundar Pichai|Jeff Bezos|Donald Trump|Barack Obama|Joe Biden|Cristiano Ronaldo|Lionel Messi|Taylor Swift|Dennis Ritchie
+Tim Cook|Neil Armstrong|Buzz Aldrin|Marie Curie|Isaac Newton|Charles Darwin|Nikola Tesla|Thomas Edison|Ada Lovelace|Alan Turing|Galileo Galilei|Leonardo da Vinci|William Shakespeare|Jane Austen
+Charles Dickens|Mark Twain|Agatha Christie|Ernest Hemingway|George Orwell|Martin Luther King|Abraham Lincoln|George Washington|Winston Churchill|Napoleon Bonaparte|Nelson Mandela|Yuri Gagarin|Amelia Earhart
+Henry Ford|Bill Gates|Steve Jobs|Elon Musk|Warren Buffett|Pablo Picasso|Ludwig van Beethoven|Sigmund Freud|Karl Marx|Adam Smith|Louis Pasteur|Alexander Fleming|Alexander Graham Bell|Muhammad Ali|Mohamed Salah|Omar Khayyam
+نيل ارمسترونغ|نيل أرمسترونج|إسحاق نيوتن|ماري كوري|وليم شكسبير|نيلسون مانديلا|بيل غيتس|ستيف جوبز|إيلون ماسك|محمد صلاح|محمود درويش|أحمد شوقي|غازي القصيبي|عمر المختار|عمر الخيام|عباس محمود العقاد
+سيد درويش|عبد الحليم حافظ|عبدالحليم حافظ|أحمد زويل|زها حديد|جبران خليل جبران|أبو بكر الصديق|عمر بن الخطاب|عثمان بن عفان|علي بن أبي طالب|طارق بن زياد|عمر بن عبدالعزيز|الفول السوداني|فول سوداني
+Crystal Palace|Florence Nightingale|Rosa Parks|Sam Altman|Mark Zuckerberg|Satya Nadella|Sundar Pichai|Jeff Bezos|Donald Trump|Barack Obama|Joe Biden|Cristiano Ronaldo|Lionel Messi|Taylor Swift|Dennis Ritchie
 Linus Torvalds|Guido van Rossum|Grace Hopper|Stephen Hawking|Michael Jackson|محمد بن سلمان|كريستيانو رونالدو|ليونيل ميسي|تركي آل الشيخ|نزار قباني|أم كلثوم|محمد عبده|ألبرت أينشتاين
 Mahatma Gandhi|Leonardo da Vinci|Naguib Mahfouz|Khalil Gibran|Kahlil Gibran|Ibn Battuta|Ibn Khaldun|Omar Khayyam|Agatha Christie""".replace("\n", "|").split("|"))
 
@@ -205,6 +212,8 @@ def _unknown_ok(w: Word) -> bool:
 
 
 BY_PHONE = re.compile(r"\s?[:(–-]?\s?(?:\+|00|0)[1-9][\d -]{6,}")  # a name with a number right after it
+THEIR_NUMBER = re.compile(r"[ ،,:(-]{0,3}(?:رقمه|رقمها|جواله|جوالها|هاتفه|هاتفها|واتسابه)(?![ء-ي])")
+WHERE_ARE_YOU = re.compile(r"[ ،,]{1,2}(?:وينك|وينج|فينك|كيفك|كيف حالك|شلونك|شخبارك|وش اخبارك|ردي|رد علي|ردي علي|تعال|تعالي|اتصلي|كلميني|كلمني|جاوبي|لو سمحتي|لو سمحت|ارسلي|ارسل لي|ترى|صباح الخير|مساء الخير|حبيبتي|حبيبي)(?![ء-ي])")
 INITIAL = re.compile(r"(?<![\w.])[A-Z]\. ?(?=[A-Z][a-z]{2})([A-Z][a-z]+)")
 
 
@@ -332,6 +341,12 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
             w.name = True  # a capital in the middle of a sentence, addressed like a person
         elif not w.known and _first_name_shape(w) and w.title_case and after in {"بن", "بنت", "bin", "bint"} and i + 2 < len(ws) and ws[i + 2].near:
             w.name = True
+        elif not w.known and w.arabic and before in ROLE and before not in {"مع", "عند", "حق", "يا", "ابو", "ام", "ابا", "ابي"} and not re.fullmatch("م.{2}و.|.{3,}ي|موجود|جديد|ممتاز|كويس|زين|شاطر|غالي|رخيص|هنا|هذا|اللي", w.key) and THEIR_NUMBER.match(text, w.end) and _unknown_ok(w):
+            w.name = True  # "the plumber X, his number is"
+        elif w.known and w.arabic and (WHERE_ARE_YOU.match(text, w.end) and re.search(r"(?:^|[\n:.!؟\"“])\s*$", text[: w.start][-6:]) or before == "لي" and i > 1 and ws[i - 2].key in SAID_AR and text[w.end : w.end + 2].strip().startswith(":")):
+            w.name = True  # "X, where are you?", "X told me:"
+        elif w.arabic and not w.known and len(w.key) > 5 and w.key.startswith("عبدال"):
+            w.name = True  # Servant of the ...: always a name
         elif w.known and w.title_case and BY_PHONE.match(text, w.end):
             w.name = True
         elif w.known and w.arabic and before == "ان" and after in {"ما", "راح", "لن", "لم", "قد", "سوف", "تبي", "يبي", "تقدر", "يقدر"}:
@@ -424,7 +439,7 @@ def _famous(text: str) -> list[tuple[int, int]]:
 
 
 INTRODUCED = re.compile(
-    r"(?im)(?:\bmy name(?:'s| is)|\bname\s*:(?!\s*[\w-]+-)|\bnamed|\bsigned by|\bthis is(?= [A-Z])|\bi am(?= [A-Z])|\bi'm(?= [A-Z])|اسمي|الاسم(?: الكامل)?\s*:|^(?:\[?\d{1,2}:\d{2}(?: ?[ap]m)?\]? ?)(?=[^\W\d]+(?: [^\W\d]+)?:))\s*"
+    r"(?im)(?:\bmy name(?:'s| is)|\bname\s*:(?!\s*[\w-]+-)|\bnamed|\bsigned by|\bthis is(?= [A-Z])|\bi am(?= [A-Z])|\bi'm(?= [A-Z])|اسمي|الاسم(?: الكامل)?\s*:|^\[?(?:\d{1,4}[/.-]\d{1,2}[/.-]\d{1,4}[,،T ]{1,2})?\d{1,2}:\d{2}(?::\d{2})?(?: ?[ap]m| ?[صم])?\]?(?: ?[-–])? ?(?!(?:error|info|warn\w*|debug|trace|fatal|notice|critical|system|server|client|note|total|status|user|admin|bot|nginx|docker|kernel|redis|postgres|mysql|node|npm|systemd|sshd|cron|app|api|db|web|worker|job|build|test|step)\b)(?=[^\W\d]+(?: [^\W\d]+){0,2}:))\s*"
 )
 SIGNED = re.compile(r"(?i)(?:regards|sincerely|thanks|thank you|cheers|best|yours|faithfully|تحياتي|التحيه|التحية|شكرا|تقديري|الاحترام|المخلص|المخلصه)(?:[,،.!]?\s*\n+\s*|, (?=[A-Z][a-z]+ [A-Z]))")
 
@@ -432,7 +447,7 @@ SIGNED = re.compile(r"(?i)(?:regards|sincerely|thanks|thank you|cheers|best|your
 _AR_WHO = r"(?:موظف|عميل|مريض|طالب|مستأجر|مستاجر|مستفيد|مستلم|مرسل|سائق|مندوب|محامي|مراجع|متقدم|مرشح|ضيف|راكب|مؤجر|مدير|معلم|كفيل|عامل|والد|ممرض|طبيب|مشترك|مالك|بائع|مشتري|شاهد|متدرب|مشرف)[ةه]?"
 LABEL = re.compile(  # the start of a field that holds a person: "Patient: ...", "customer": "..."
     r"(?im)(?:(?<![\w-])(?:full[ _]?name|(?:first|last|sur|family|customer|client|patient|employee|student|guest|contact|user|account|card ?holder)[ _]?name|customer|client|patient|tenant|landlord"
-    r"|employee|candidate|applicant|student|teacher|supervisor|driver|nurse|contact(?: person)?|emergency contact|next of kin|guest|passenger|reviewer|assignee|author|owner|sender|recipient|beneficiary|attendee"
+    r"|employee|candidate|applicant|student|teacher|supervisor|driver|nurse|contact(?: person| for [^:\n]{1,30})?|emergency contact(?: for [^:\n]{1,30})?|next of kin|guest|passenger|reviewer|assignee|author|owner|sender|recipient|beneficiary|attendee"
     r"|cv|r[eé]sum[eé]|(?:prepared|approved|reported|submitted|reviewed|written|assigned|requested|signed)[ _](?:by|to)|minutes taken by)"
     rf"|(?:ال)?اسم(?:[ _](?:ال)?(?:{_AR_WHO}|كامل|ثلاثي|رباعي|[أا]ول))?|(?:ال){_AR_WHO}|الحضور|الحاضرون|تقييم [أا]داء|السير[ةه] الذاتي[ةه]|سير[ةه] ذاتي[ةه])"
     r"[\"']?\s{0,2}(?:[:=|]|(?<=by)(?= )|[-–] )\s{0,2}[\"'\[]{0,2}\s?"
@@ -456,9 +471,12 @@ def _introductions(text: str, ws: list[Word]) -> None:
                     break
                 if pattern is LABEL and taken > 1 and not w.known and w.arabic and not NISBA.match(w.text) and w.key not in JOIN:
                     break
+                if len(w.text) == 1 and not w.arabic:  # "I am Thomas K. Whitfield": the K is an initial
+                    break
                 if w.key in NOT_NAMES or (w.key in ROLE and w.key not in JOIN) or (capital_only and not (w.arabic or w.text.istitle() or w.known)):
                     break
-                if w.arabic and taken and not w.known and not NISBA.match(w.text) and w.key not in JOIN and ":" not in m.group():
+                ends = taken > 1 and "اسمي" in m.group() and re.match(r"\s*(?:[.،,؛\n]|$)", text[w.end : w.end + 3]) and "ال" + w.key not in ROLE | TITLE
+                if w.arabic and taken and not w.known and not NISBA.match(w.text) and w.key not in JOIN and ":" not in m.group() and not ends:
                     break
                 w.name = True
                 w.joined = taken > 0
@@ -514,6 +532,10 @@ def _spread(text: str, ws: list[Word], off: list[bool]) -> None:
                         between = left.endswith((",", "،", ":")) and right.startswith((",", "،", ".", "\n"))
                         other.name = between and (left.endswith(":") or (0 <= far < len(ws) and ws[far].name))
         sure = {w.key for w in ws if w.name and w.key not in JOIN}
+        families = {w.key for w in ws if w.name and w.joined and not w.known}
+        for a, b in zip(ws, ws[1:], strict=False):  # "Rosalind Achterberg", when Freya Achterberg is in the same text
+            if b.key in families and b.near and a.arabic == b.arabic and not a.name and not a.known and _first_name_shape(a):
+                a.name = b.name = b.joined = True
         for i, w in enumerate(ws):
             if w.key in sure and not w.name and not off[i] and w.title_case and w.key not in NOT_NAMES:
                 w.name = True

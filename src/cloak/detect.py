@@ -42,6 +42,8 @@ def entropy(text: str) -> float:
 TOKENS = re.compile(
     r"(?<![A-Za-z0-9_])(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{30,}|glpat-[\w-]{16,}|(?:AKIA|ASIA)[0-9A-Z]{12,}|AIza[\w-]{25,}"
     r"|xox[abeprs]-[\w-]{10,}|(?:sk|pk|rk)[-_][\w-]{16,}|hf_[A-Za-z0-9]{20,}|hooks\.slack\.com/services/[\w/]{20,}|discord(?:app)?\.com/api/webhooks/[\w/-]{20,}|npm_[A-Za-z0-9]{20,}|SG\.[\w-]{16,}\.[\w-]{16,}"
+    r"|whsec_[\w+/=-]{16,}|\d{8,10}:[\w-]{30,}|GOCSPX-[\w-]{16,}|ya29\.[\w-]{20,}|shp(?:at|ss|ca|pa)_[A-Fa-f0-9]{24,}|dop_v1_\w{30,}|pypi-[\w-]{30,}|xapp-[\w-]{20,}|hv[sb]\.[\w-]{20,}"
+    r"|AC[0-9a-f]{32}|EAA[A-Za-z0-9]{40,}|sq0[a-z]{3}-[\w-]{20,}|key-[0-9a-f]{32}|dckr_pat_[\w-]{20,}|AGE-SECRET-KEY-\w{40,}"
     r"|eyJ[\w-]{8,}\.[\w-]{8,}(?:\.[\w-]+)?)(?![\w-])"
 )
 PRIVATE_KEY = re.compile(r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----[\s\S]*?(?:-----END (?:[A-Z]+ )*PRIVATE KEY-----|\Z)")
@@ -49,12 +51,24 @@ ASSIGNED = re.compile(
     r"(?i)(?:secret|passw(?:or)?d|passwd|pwd|passphrase|token|api[_-]?key|access[_-]?key|auth)[\w-]{0,30}[\"']?\s{0,3}(?:=|:)\s{0,3}"
     r"(?:bearer\s+)?(?:\"([^\"\n]{4,200})\"|'([^'\n]{4,200})'|([^\s\"',;،)}\]]{4,200}))"
 )
-IN_URL = re.compile(r"(?i)\b[a-z][a-z0-9+]{2,20}://[^\s:/@]{0,60}:([^\s@/]{3,100})@")
+# Any "prefix_random" key, also from a service that is not on the list above.
+PREFIXED = re.compile(r"(?<![\w./+-])(?!sha\d|md5)[A-Za-z][A-Za-z0-9]{1,11}(?:[_-][A-Za-z0-9]{1,10}){0,3}[_-](?P<key>[A-Za-z0-9]{16,})(?![\w/+]|-\w)")
+KEY_WORD = re.compile(  # "with secret ...", "the token is ...", "مفتاح الـ API ..."
+    r"(?i)(?:\b(?:secret|token|(?:api|access|private|signing|encryption|licen[cs]e|recovery|webhook|bot|service)[ _-]?keys?|(?<!or )(?<!foreign )(?<!primary )key|credentials?|bearer)\b"
+    r"|(?:ال)?مفتاح|(?:ال)?توكن|(?:ال)?سيكرت)[^\n]{0,40}?(?<![\w./:@+=-])(?P<key>[A-Za-z0-9][\w+/.~-]{11,}={0,2})(?!=)"
+)
+ENV = re.compile(r"(?m)(?:^|\s)(?:export |set |\$env:)?(?P<name>[A-Z][A-Z0-9_]{3,40})\s?=\s?[\"']?(?P<key>[\w+/=.~-]{16,})")
 # "رمز" is a code of any kind; after it, these words mean one that is no secret: post, product, course, discount, error, country...
 NOT_SECRET = r"(?!(?:ال)?(?:بريد|منتج|مقرر|ماد[ةه]|خصم|خط[أا]|حال[ةه]|دول[ةه]|مدين[ةه]|مشروع|شعب[ةه]|طلب|حجز|قسم|فرع|سهم|تداول|كوبون|تخفيض|موديل|قطع[ةه]|صنف|رحل[ةه]|جهاز|منطق[ةه]|برنامج|برمج|مصدر|جديد|قديم))"
+ASKED = re.compile(r"(?i)\b(?:password|passcode|pass|pwd|pin|otp|(?:wifi|wi-fi|gate|door|alarm|login|safe) code|the code)\b|(?:ال)?با?سو+رد|(?:ال)?باسو?ورد|(?<![ء-ي])(?:ال)?باس(?![ء-ي])|كلم[ةه] (?:ال)?(?:مرور|سر)|(?:ال)?رقم (?:ال)?سري|(?<![ء-ي])(?:ال)?(?:رمز|كود)(?![ء-ي])(?! " + NOT_SECRET[3:-1] + ")")
+REPLY = re.compile(  # how the next message in a chat starts: a time, who writes, "it is"
+    r"(?i)^(?:[\[\d/.,: ؛-]{1,26}(?:[ap]m|[صم])?[\]\s-]{1,4})?(?:[^\W\d][^:\n]{0,28}:\s*)?(?:(?:it'?s|its|it is|here|sure|yes|yep|ok(?:ay)?|هو|هي|تفضل[يو]?|سجل|خذ|اكتب|ايه|اي|نعم|طيب)[\s,،:]+){0,3}"
+    r"(?P<code>[A-Za-z0-9!@#$%^&*_+=~?.-]{4,40})(?=\s*(?:$|\n|[،,.؟?!]?\s))"
+)
+IN_URL = re.compile(r"(?i)\b[a-z][a-z0-9+]{2,20}://[^\s:/@]{0,60}:([^\s@/]{3,100})@")
 GATE_CODE = re.compile(r"(?:رقم|رمز|كود) [ء-ي]+ (?:ال)?(?:سري|خاص)[ةه]?(?: هو)?[ :]{1,2}(?P<code>\d{3,8})(?![\w.-])")  # "the gate's secret number"
 SPOKEN = re.compile(
-    r"(?i)(?:\b(?:pass(?:word|code|phrase)|pwd|pin|otp|cvv|cvc|(?:verification|security|access|login|one[- ]time|auth\w*|door|gate|entry) code"
+    r"(?i)(?:\b(?:pass(?:word|code|phrase)|pass(?= (?:is|for|to|on|of|now|:|-))|pwd|pin|otp|cvv|cvc|(?:verification|security|access|login|one[- ]time|auth\w*|door|gate|entry) code"
     r"|secret (?:key|code|word))\b"
     r"|\b(?:safe|vault|locker|padlock|alarm|unlock|lock) (?:code|combo|combination|number)|\bcomb(?:o|ination)\b"
     r"|كلم[ةه] (?:ال)?(?:مرور|سر)|كلم[ةه] مرور|(?:ال)?رقم(?:ي|ه|ها|ك)? (?:ال)?سري|(?:ال)?رقم (?:ال)?(?:خزن[ةه]|قفل)"
@@ -78,6 +92,66 @@ CODE = re.compile(r"(?i)(?<!error )(?<!status )(?<!zip )(?<!promo )(?<!course )(
 HASH_WORD = re.compile(r"(?i)(?:sha\d*|md5|hash|integrity|commit|checksum|digest|etag|uuid)\W{0,4}\w{0,8}\W{0,3}$")
 
 
+RECOVERY = re.compile(r"(?i)\b(?:backup|recovery|one[- ]time|emergency|scratch) (?:codes?|keys?)\b|(?:رموز|[أا]كواد|رمز|كود) (?:ال)?(?:[اإ]?حتياطي[ةه]?|نسخ|طوار[ئي]|[اإ]?سترداد|[اإ]?ستعاد[ةه])")
+RECOVERY_CODE = re.compile(r"(?<![\w-])(?:[A-Za-z0-9]{4,6}(?:-[A-Za-z0-9]{4,6}){1,7}|\d{4} \d{4}|\d{6,10}|(?=[a-z]*\d)(?=\d*[A-Za-z])[A-Za-z0-9]{8,14})(?![\w-])")
+SEED = re.compile(r"(?i)\b(?:seed|recovery|mnemonic|wallet|backup) (?:phrase|words)\b[^\n:]{0,30}[:\s]\s{0,3}(?P<words>(?:\d{1,2}[.)] ?)?[a-z]{3,8}(?:[ ,\n]{1,3}(?:\d{1,2}[.)] ?)?[a-z]{3,8}){11,23})(?![a-z])")
+LICENCE = re.compile(r"(?<![\w-])(?:\d{6}(?:-\d{6}){7}|(?=[A-Z-]*\d)[A-Z0-9]{5}(?:-[A-Z0-9]{5}){4})(?![\w-])")  # a disk recovery key, a product key
+ARABIC_PASSWORD = re.compile(r"(?:كلم[ةه] (?:ال)?(?:مرور|سر)|با?سو+رد|باسو?ورد|(?<![ء-ي])(?:ال)?باس(?![ء-ي])|(?:ال)?رقم (?:ال)?سري)[^\n:=]{0,25}[:=] ?(?P<key>[ء-ي]{2,}[\d@#!_.*-]+[\w@#!_.*-]*)")
+
+
+def _random(v: str) -> bool:
+    """Does it look drawn by a machine? Digits among letters, no long word, not a date, version, path or file."""
+    if sum(c.isdigit() for c in v) < 2 or sum(c.isalpha() for c in v) < 3 or PLACEHOLDER.match(v) or entropy(v) < 3.1:
+        return False
+    return not re.search(r"[a-z]{7}|^\d{4}-\d\d|^v?\d+\.\d|\.[a-z]{2,4}$|^[A-Z]{2,5}-?\d{2,}$", v) and v.count("/") <= max(1, len(v) // 12)
+
+
+def _keys(t: str) -> Iterator[tuple[int, int]]:
+    def hashed(at: int) -> bool:
+        return HASH_WORD.search(t[max(0, at - 24) : at]) is not None
+
+    for m in PREFIXED.finditer(t):
+        v = m.group("key")
+        if re.search(r"\d", v) and re.search("[a-z]", v) and re.search("[A-Z]", v) and entropy(v) > 3.2 and not hashed(m.start()):
+            yield m.span()
+    for m in KEY_WORD.finditer(t):
+        v = m.group("key").rstrip(".=" if "/" not in m.group("key") else ".")
+        if _random(v) and not hashed(m.start("key")):
+            end = m.end("key") - (len(m.group("key")) - len(m.group("key").rstrip(".")))
+            yield m.start("key"), end
+    yield from (m.span() for m in LICENCE.finditer(t))
+    yield from (m.span("words") for m in SEED.finditer(t))
+    yield from (m.span("key") for m in ARABIC_PASSWORD.finditer(t))
+    for w in RECOVERY.finditer(t):
+        end = t.find("\n\n", w.end())
+        near = t[w.end() : min(w.end() + 400, end if end > 0 else len(t))]
+        yield from ((w.end() + m.start(), w.end() + m.end()) for m in RECOVERY_CODE.finditer(near) if re.search(r"\d", m.group()) and not re.match(r"(?:19|20)\d\d-", m.group()))
+    for m in ENV.finditer(t):
+        if _random(m.group("key")) and not re.search("SHA|HASH|COMMIT|DIGEST|CHECKSUM|VERSION|TAG|PATH|DATE", m.group("name")):
+            yield m.span("key")
+
+
+def _replies(t: str) -> Iterator[tuple[int, int]]:
+    """Somebody asks for the password. The next lines are the answer, without the word."""
+    lines, at = [], 0
+    for line in t.split("\n"):
+        lines.append((at, line))
+        at += len(line) + 1
+    for i, (_, line) in enumerate(lines):
+        if not ASKED.search(line):
+            continue
+        for start, after in lines[i + 1 : i + 3]:
+            m = REPLY.match(after)
+            if not m:
+                continue
+            v, rest = m.group("code").rstrip(".?!") if re.fullmatch(r"[\w-]+[.?!]", m.group("code")) else m.group("code"), after[m.end() :].strip(" .،,!؟?")
+            number = re.fullmatch(r"\d{4,8}", v) and not re.fullmatch(r"(?:19|20)\d\d", v) and len(rest) < 25
+            word = len(v) >= 6 and re.search(r"\d", v) and re.search("[A-Za-z]", v) and not re.search(r"@\w+\.|^\d+(?:am|pm|st|nd|rd|th|k|kg|km|gb)$", v, re.I)
+            if number or (word and not PLACEHOLDER.match(v)):
+                yield start + m.start("code"), start + m.start("code") + len(v)
+                break
+
+
 def _secrets(t: str) -> Iterator[tuple[int, int]]:
     for p in (TOKENS, PRIVATE_KEY):
         yield from (m.span() for m in p.finditer(t))
@@ -85,7 +159,8 @@ def _secrets(t: str) -> Iterator[tuple[int, int]]:
     for m in ASSIGNED.finditer(t):
         group = next(g for g in (1, 2, 3) if m.group(g))
         value = m.group(group)
-        if not PLACEHOLDER.match(value) and not is_arabic(value):
+        counted = value.isdigit() and re.match(r"(?i)[\w-]*tokens", m.group())  # max_tokens=4096
+        if not PLACEHOLDER.match(value) and not is_arabic(value) and not counted:
             end = m.end(group)
             while group == 3 and t[end - 1] in ".:?!" and end - m.start(group) > 4:
                 end -= 1
@@ -103,6 +178,8 @@ def _secrets(t: str) -> Iterator[tuple[int, int]]:
     turns = list(DIAL.finditer(t))
     if len(turns) > 1 and DIAL_WORD.search(t):
         yield from (m.span(1) for m in turns)
+    yield from _keys(t)
+    yield from _replies(t)
     for m in WIFI.finditer(t):  # the word "password" is often left out
         line = t[m.end() : m.end() + 50].split("\n")[0]
         for v in re.finditer(r"[A-Za-z0-9!@#$%^&*_-]{8,40}", line):
@@ -112,7 +189,7 @@ def _secrets(t: str) -> Iterator[tuple[int, int]]:
     for m in LONG_RANDOM.finditer(t):
         v = m.group()
         mixed = re.search(r"\d", v) and re.search(r"[a-z]", v) and re.search(r"[A-Z]", v)
-        if mixed and entropy(v) > 3.7 and ("/" not in v or len(v) >= 40) and not HASH_WORD.search(t[max(0, m.start() - 24) : m.start()]):
+        if mixed and entropy(v) > 3.7 and ("/" not in v or len(v) >= 40 or (len(v) >= 32 and _random(v))) and not HASH_WORD.search(t[max(0, m.start() - 24) : m.start()]):
             yield m.span()
 
 
@@ -219,6 +296,8 @@ def _numbers(t: str) -> Iterator[tuple[str, int, int]]:
             if 9 <= len(_digits(m.group())) <= 11 and not TOLL_FREE.match(_digits(m.group())) and _nearest_word(t, *m.span()) != "order":
                 yield "phone", *_with_extension(t, m)
     for m in SOME_NUMBER.finditer(t):
+        if re.fullmatch(r"\d{4}-\d\d?-\d\d?|\d\d?-\d\d?-\d{4}", m.group()):
+            continue
         near = _nearest_word(t, *m.span())
         if near == "id" or (near == "phone" and not re.match(r"9200|800", _digits(m.group()))):
             yield "national_id" if near == "id" else "phone", *m.span()
@@ -250,6 +329,26 @@ PLATE_WORD = re.compile(rf"(?i:\bplates?\b(?: (?:no\.?|number|is))*|\b(?:registr
 CAR = re.compile(r"(?i:\b(?:car|vehicle|truck|van|taxi|suv|pickup|motorbike)\b|سيار[ةهت]|مركب[ةهت]|وانيت|شاحن[ةه]|باص|موتر|دباب)[^\n\d]{0,14}?(?<![\w])(?!BMW|GMC|KIA|RAM|SUV|MG )(?P<plate>[A-Z]{3}[ -]?\d{4}|\d{4}[ -][A-Z]{3}|[A-Z]{2}\d{2}[ -]?[A-Z]{3})(?![\w])")
 
 
+# One of these on the same line turns a plate-shaped word into a plate, however far apart they are.
+CAR_NEAR = re.compile(
+    r"(?i)\b(?:car|vehicle|plates?|registration|reg|parking|parked|permit|van|truck|taxi|suv|pickup|motorbike|toyota|camry|corolla|hyundai|elantra|accent|sonata|kia|honda|accord|civic|nissan|patrol|sunny|ford"
+    r"|taurus|lexus|mazda|chevrolet|tahoe|gmc|yukon|jeep|bmw|mercedes|audi|tesla|hilux|land ?cruiser)\b"
+    r"|لوح[ةهت]|سيار|مركب[ةهت]|موقف|مواقف|موتر|وانيت|شاحن[ةه]|تاكسي|تويوتا|كامري|كورولا|هايلكس|هيونداي|[إا]لنترا|سوناتا|[أا]كسنت|كيا|هوندا|[أا]كورد|نيسان|باترول|فورد|تورس|لكزس|مازدا|شفروليه|تاهو|جمس|يوكن|جيب|مرسيدس"
+)
+_A = "[ء-ي]"
+GULF_PLATE = re.compile(r"(?i)(?:\bplates?\b|لوح[ةهت](?! (?:ال)?(?:[إا]علان|مفاتيح|تحكم)))[^\n\d]{0,20}(?<!\d)(?P<plate>(?:[A-Z]{3}-)?\d{1,2} ?[/-] ?\d{3,6})(?![\d/-])")
+PLATE_SHAPE = re.compile(
+    r"(?<![\w./#-])(?:[A-Z]{3}[ -][A-Z][ -]\d{3,5}|\d [A-Z]{3} \d{3}|[A-Z]{3} \d{3,4} [A-Z]{3}|[A-Z]{3}[ -]?\d{3,4}|\d{3,4}[ -]?[A-Z]{3}|[A-Z]{2}\d{2}[ -]?[A-Z]{3}|[A-Z]{1,3}[ -]\d{1,4}[ -][A-Z]{1,3}|\d{1,3}[ -][A-Z]{1,3}[ -]\d{2,4}|[A-Z]{1,2}-[A-Z]{1,2} ?\d{1,4}"
+    r"|[A-Z](?:[ -][A-Z]){1,2}[ -]\d{1,4}|\d{1,4}(?:[ -][A-Z]){2,3})(?![\w/#-]|\.\d)"
+    rf"|(?<![ء-ي\d/.:-])(?:(?!و ){_A}(?:[ ./|-]{{1,3}}{_A}){{1,2}}[ ./|-]{{1,3}}\d{{1,4}}|\d{{1,4}}[ ./|-]{{1,3}}{_A}(?:[ ./|-]{{1,3}}{_A}){{1,2}})(?![ء-ي\w]|[.:/]\d)"
+)
+NOT_PLATE = re.compile(
+    r"\b(?:SAR|USD|KWD|AED|EUR|GBP|EGP|QAR|OMR|BHD|JOD|INR|PKR|PHP|SR|KD|BMW|GMC|KIA|AMG|GL[ABCES]|CL[AKS]|SUV|RAM|GTI|GTR|RAV|CRV|ISO|RPM|KM|KMH|MPH|HP|CC|GPS|VAT|TAX|PDF|INV|REF|ORD|PO|NO|ATM|CVT|ABS|LED|VIN|AM|PM|SV|EK|XY|QR"
+    r"|FROM|THE|AND|FOR|TO|OF|MAX|MIN|EST|JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b"
+)
+OTHER_THING = re.compile(r"(?i)(?:flight|order|invoice|ref(?:erence)?|booking|ticket|course|model|part|error|room|gate|رحل[ةه]|طلب|فاتور[ةه]|حجز|موديل|مقرر|تذكر[ةه])[ \w:#.ء-ي]{0,9}$")
+
+
 def _births(t: str) -> Iterator[tuple[int, int]]:
     for m in BIRTH.finditer(t):
         year = BIRTH_YEAR.match(t, m.end())
@@ -262,15 +361,28 @@ def _births(t: str) -> Iterator[tuple[int, int]]:
 
 
 def _plates(t: str) -> Iterator[tuple[int, int]]:
-    yield from (m.span() for m in AR_PLATE.finditer(t))
-    for p in (PLATE_WORD, CAR):
-        yield from (m.span("plate") for m in p.finditer(t))
+    found = [m.span() for m in AR_PLATE.finditer(t)]
+    for p in (PLATE_WORD, CAR, GULF_PLATE):
+        found += [m.span("plate") for m in p.finditer(t)]
+    for m in PLATE_SHAPE.finditer(t):
+        a, b = max(t.rfind("\n", 0, m.start()) + 1, m.start() - 90), min(t.find("\n", m.end()) % (len(t) + 1), m.end() + 50)
+        if (CAR_NEAR.search(t, a, m.start()) or CAR_NEAR.search(t, m.end(), b)) and not NOT_PLATE.search(m.group()) and not OTHER_THING.search(t, a, m.start()):
+            found.append(m.span())
+    end = start = -1
+    for a, b in sorted(found):  # two rules may each see a part of the same plate
+        if a >= end:
+            if end > 0:
+                yield start, end
+            start = a
+        end = max(end, b)
+    if end > 0:
+        yield start, end
 
 
 # --- Places -------------------------------------------------------------------------------------------------------------
 _AR = r"[ء-ي]+"
 _HONOR = r"(?:الملك|الملكة|الأمير|الامير|الأميرة|الإمام|الامام|الشيخ|أبو|ابو|أبي|ابي|عبد|بن|ابن|أم|ام|بني|وادي|جبل|عين|بئر|دار|باب|ذات|خالد|عمر|عثمان|علي|طارق|سعد|زيد|صلاح)"
-_STREET_NAME = rf"(?:رقم )?(?:\d+|(?!ال)[ء-ي]+ ال(?!يوم(?![ء-ي])|[آا]ن(?![ء-ي])|لي(?![ء-ي])|ذي|تي(?![ء-ي])|قريب|مزدحم|رئيسي)[ء-ي]+|(?:{_HONOR} )*{_AR}(?: بن {_AR}(?: {_AR})?)?)"
+_STREET_NAME = rf"(?:رقم )?(?:\d+|(?!ال)[ء-ي]+ ال(?!يوم(?![ء-ي])|[آا]ن(?![ء-ي])|لي(?![ء-ي])|ذي|تي(?![ء-ي])|قريب|مزدحم|رئيسي)[ء-ي]+|(?:{_HONOR} )+{_AR} ال(?:[ء-ي]+[يةه]|صديق|خطاب|عاص|وليد)(?![ء-ي])|ال[ء-ي]+ ال[ء-ي]+(?= ?\d)|(?:{_HONOR} )*{_AR}(?: بن {_AR}(?: {_AR})?| العام(?![ء-ي]))?)"
 NOT_ROAD = r"(?!(?:[إا]لى|من|في|على|عن|هو|هي|ما|لا|كان|لم|[إا]سقاط)(?![ء-ي])|الع?ودة|العودة|البحث|الخط[أا]|البريد|التطبيق|الموقع|البنك|المطار|السفر|واحد|طويل|ال?عام)"
 NUM = r"(?:رقم ?)?(?:\d+[A-Za-zأ-ي]?|[A-Z]-?\d{0,4})(?![\w])"
 _NTH = r"(?:ال)?(?:[أا]رضي|[أا]ول[ىي]?|ثاني[ةه]?|ثالث[ةه]?|رابع[ةه]?|خامس[ةه]?|سادس[ةه]?|سابع[ةه]?|ثامن[ةه]?|تاسع[ةه]?|عاشر[ةه]?|[أا]خير)"
@@ -284,9 +396,9 @@ STRONG_AR = [
 ]
 STREET_AR = re.compile(rf"(?<![ء-ي])[وف]?[بل]?((?:شارع|طريق|ممر) {NOT_ROAD}{_STREET_NAME})")
 WEAK_AR = re.compile(
-    rf"(?<![ء-ي])[وف]?[بل]?((?:(?:ال)?دور|(?:ال)?طابق|مكتب|غرفة|غرفه|برج|قطعة|قطعه|وحدة|مدخل|منزل|بيت|رقم|خلف|بجوار|مقابل|قرب|مستودع|محل|صالة|جاد[ةه]|حارة|زقاق|سكة) (?:{NUM}|{_NTH}(?![ء-ي]))"
+    rf"(?<![ء-ي])[وف]?[بل]?((?:(?:ال)?دور|(?:ال)?طابق|مكتب|غرفة|غرفه|برج|قطعة|قطعه|وحدة|مدخل|منزل|بيت|رقم|خلف|بجوار|مقابل|قرب|مستودع|محل|معرض|ورش[ةه]|استراح[ةه]|شالي[ةه]|مزرع[ةه]|صالة|جاد[ةه]|حارة|زقاق|سكة) (?:{NUM}|{_NTH}(?![ء-ي]))"
     rf"|(?:ال)?(?:مبنى|بوابة|بلوك) [أ-يA-Z](?![\w])|(?:عمارة|عماره|برج|مجمع|مبنى|سكن|ميدان|حارة|زقاق|درب) ال[ء-ي]+(?: ال(?:سكني|تجاري|طبي)[ةه]?)?"
-    rf"|(?:المدين[ةه] )?(?:ال)?صناعي[ةه] (?:{_NTH}|ال?جديد[ةه]|ال?قديم[ةه])(?![ء-ي])|مدين[ةه] (?!{_BIG_CITY})[ء-ي]+|(?:ال)?رمز(?: (?:ال)?بريدي)?[ :]{{1,2}}\d{{5}}(?!\d)"
+    rf"|(?:(?:المدين[ةه]|المنطق[ةه]) )?(?:ال)?صناعي[ةه] (?:{_NTH}|ال?جديد[ةه]|ال?قديم[ةه])(?![ء-ي])|مدين[ةه] (?!{_BIG_CITY})[ء-ي]+|(?:ال)?رمز(?: (?:ال)?بريدي)?[ :]{{1,2}}\d{{5}}(?!\d)"
     r"|(?<=في )ال[ء-ي]+(?= (?:قطع[ةه]|بلوك) \d)"
     r"|(?:وراء?|خلف|جنب|بجانب|بجوار|جوار|قدام|[أا]مام|مقابل|قرب|قريب من) (?:ال)?(?:مسجد|جامع|مدرس[ةه]|محط[ةه]|بقال[ةه]|صيدلي[ةه]|مستشفى|سوق|مطعم|دوار|[إا]شار[ةه]|بنك|مول|حديق[ةه]|محل|مجمع)(?: (?!في |و|على )[ء-ي]{3,})?"
     rf"|(?:{_NTH}|[آا]خر) (?:بيت|شارع|عمار[ةه]|فيلا|لف[ةه]|دوار|باب)(?: على (?:ال)?(?:يمين|يسار|شمال)[كه]?)?)"
@@ -343,6 +455,10 @@ def _places(t: str) -> Iterator[tuple[int, int]]:
         end = max(end, piece[1])
 
 
+def _latin(c: str) -> bool:
+    return c.isascii() and c.isalnum()
+
+
 def find(source: str, seen: frozenset[str] = frozenset()) -> list[Found]:
     """Everything worth hiding, in order, never overlapping. Earlier detectors win."""
     folded = fold(source)
@@ -355,6 +471,11 @@ def find(source: str, seen: frozenset[str] = frozenset()) -> list[Found]:
             a += 1
         while b > a and t[b - 1].isspace():
             b -= 1
+        if kind in {"secret", "birthdate", "plate"} and a < b:  # a code glued to half a word could not be put back
+            while a > 0 and _latin(t[a - 1]) and _latin(t[a]) and not taken[a - 1]:
+                a -= 1
+            while b < len(t) and _latin(t[b]) and _latin(t[b - 1]) and not taken[b]:
+                b += 1
         if a < b and not any(taken[a:b]):
             taken[a:b] = b"\1" * (b - a)
             found.append(Found(kind, *folded.span(a, b), t[a:b], part))
