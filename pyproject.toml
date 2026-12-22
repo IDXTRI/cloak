@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cloak"
+name = "cloak-wall"
 version = "0.1.0"
 description = "A privacy wall between you and AI chatbots, in Arabic and English, on your own PC"
 readme = "README.md"

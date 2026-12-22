@@ -9,6 +9,7 @@ I read their public pages. I did not install or compare them, so "not mentioned"
 | [Presidio](https://presidio.dataprivacystack.org/supported_entities/) | The best-known toolkit for finding personal data | No Arabic or Saudi types in its list | Not mentioned |
 | [apii](https://pypi.org/project/apii/) | The closest to CLOAK: local, six Gulf countries, name models, puts values back | Yes | Not mentioned |
 | [Tabayyan](https://pypi.org/project/tabayyan/) | Saudi IDs and other types, masks such as `[PHONE]`, optional way back | Yes | Not mentioned |
+| [Cloak](https://chromewebstore.google.com/detail/cloak-auto-anonymize-for/cnemamhbfgaapjiafemkciccgkgibfgf), [CloakLLM](https://pypi.org/project/cloakllm/) | Not related, similar names: a browser extension and a Python package for the same problem | Not checked | Not checked |
 | [PasteGuard](https://github.com/sgasser/pasteguard) | A local gateway in front of AI services, puts values back | Not mentioned | Not mentioned |
 | [PrivAiTe](https://pypi.org/project/privaite/), [prompt-anonymizer](https://pypi.org/project/prompt-anonymizer/) | Built on Presidio, put values back | Not mentioned | Not mentioned |
 | [OpenAI Privacy Filter](https://openai.com/index/introducing-openai-privacy-filter/) | An open model that finds personal data | No Arabic figures found | Finds only |

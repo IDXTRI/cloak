@@ -11,6 +11,8 @@
 You need Python 3.11 or newer. It needs no other packages to run.
 
 ```
+git clone https://github.com/IDXTRI/cloak
+cd cloak
 pip install -e .
 cloak
 ```
@@ -44,40 +46,44 @@ Everything stays in memory and is forgotten when you close it.
 
 I tested it on invented texts written by an AI model that never saw the code. The texts were committed before they were scored, and the score was committed before I read a single miss.
 
-This is the code you see here, on 120 new texts with 271 private details:
+This is the code you see here, on 120 new texts with 264 private details:
 
 | Type | Details | Hidden | Partly | Missed | False alarms |
 |---|---|---|---|---|---|
-| Names | 102 | 98 | 1 | 3 | 3 |
-| Addresses | 28 | 23 | 5 | 0 | 0 |
+| Names | 100 | 93 | 1 | 6 | 2 |
+| Addresses | 28 | 26 | 1 | 1 | 1 |
 | Phones | 28 | 28 | 0 | 0 | 0 |
-| Passwords and keys | 25 | 23 | 0 | 2 | 0 |
+| Passwords and keys | 24 | 21 | 1 | 2 | 0 |
 | Emails | 20 | 20 | 0 | 0 | 0 |
 | Saudi IDs | 18 | 18 | 0 | 0 | 0 |
-| Birth dates | 15 | 14 | 0 | 1 | 0 |
-| Car plates | 14 | 14 | 0 | 0 | 1 |
-| IBANs | 13 | 13 | 0 | 0 | 0 |
+| Birth dates | 14 | 14 | 0 | 0 | 0 |
+| Car plates | 12 | 12 | 0 | 0 | 0 |
+| IBANs | 12 | 12 | 0 | 0 | 0 |
 | Cards | 8 | 8 | 0 | 0 | 0 |
-| **All** | **271** | **259 (95.6%)** | **6** | **6** | **4** |
+| **All** | **264** | **252 (95.5%)** | **3** | **9** | **3** |
 
-- Of the 28 texts with nothing private in them, 2 were changed by mistake.
-- Of 53 invented answers with altered stand-ins, 48 came back exactly right. Unaltered: 15 of 15.
-- Every version got its own new texts, and some sets are harder than others, so scores from different sets do not compare. On the same texts, the version before this one gets 94.1%.
+- Of the 28 texts with nothing private in them, 1 was changed by mistake.
+- Of 53 invented answers with altered stand-ins, 47 came back exactly right. Unaltered: 15 of 15.
 
-| Set | Score of the version at the time |
-|---|---|
-| 1 | 90.4% |
-| 2 | 94.2% |
-| 3 | 96.2% |
-| 4 (harder, with birth dates and plates) | 92.5% |
-| 5 (this one) | 95.6% |
+Every version got its own new texts. Some sets are harder than others, so only the two numbers in one row compare:
 
-Another set of texts would give a different number. Run it yourself with `python bench/score.py heldout5`. All results are in [bench](bench/README.md).
+| Set | Version at the time | Version before it, same texts |
+|---|---|---|
+| 1 | 90.4% | |
+| 2 | 94.2% | |
+| 3 | 96.2% | |
+| 4 (harder, with birth dates and plates) | 92.5% | 80.4% |
+| 5 | 95.6% | 94.1% |
+| 6 (this one) | 95.5% | 95.1% |
+
+The last step is small. Word lists and rules seem to end near 95%, and the misses that are left are mostly names. Going further probably needs a small language model.
+
+Run it yourself with `python bench/score.py heldout6`. All results are in [bench](bench/README.md).
 
 ## Limits
 
 - The texts were invented by an AI model. Real messages are messier, so expect more misses.
-- It misses names that are not in its list and have no hint around them, names that are also everyday words, like رمضان, parts of addresses, and passwords with no word such as "password" or "key" near them.
+- It misses names that are not in its list and have no hint around them, names that are also everyday words, like رمضان, parts of addresses, and some passwords.
 - An address told as a story ("the blue door opposite the old bakery") stays visible.
 - It does not look for company names or IP addresses.
 - It hides student and employee numbers on purpose, because they point to one person. The table counts those as false alarms.

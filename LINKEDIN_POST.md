@@ -4,6 +4,6 @@ I built CLOAK (Conceals Leaks Of Any Kind) for that. It runs on your own PC and 
 
 The hard part was Arabic. Chatbots do not leave a name alone: they attach letters to it, add endings, or write it in English. CLOAK still recognises it, and it picks stand-ins of the same gender so the grammar stays right.
 
-How good is it? On 120 test texts it had never seen, it fully hid 95% of the private details. That also means it missed some: a few names, two passwords, parts of addresses. The texts were written by an AI model, not taken from real people. So the page shows you exactly what will leave your PC, and you should read it before you send it.
+How good is it? On 120 test texts it had never seen, it fully hid 95% of the private details. That also means it missed some: a few names, three passwords, parts of addresses. The texts were written by an AI model, not taken from real people. So the page shows you exactly what will leave your PC, and you should read it before you send it.
 
 It is plain Python with no dependencies, and the misses are published with the code.

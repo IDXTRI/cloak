@@ -17,5 +17,5 @@ unchanged stand-ins restored to exactly the original text: 130 of 130
 
 heldout: chatbot answers restored exactly as expected
   exact    20 of 20   (if capitals do not matter: 20)
-  changed  58 of 60   (if capitals do not matter: 58)
+  changed  59 of 60   (if capitals do not matter: 59)
   none     10 of 10   (if capitals do not matter: 10)
