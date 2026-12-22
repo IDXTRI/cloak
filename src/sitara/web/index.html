@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="sitara-key" content="{{key}}">
+<title>Sitara</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3e9da'/%3E%3Cpath d='M5 8h22' stroke='%234a382c' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M8 9v15c3 1.6 5 1.6 8 0V9M16 9v15c3 1.6 5 1.6 8 0V9' fill='%23c9742f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <span class="logo">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><path class="rod" d="M3 6h28"/><path class="cl a" d="M6 7v20c3.5 2 7 2 11 0V7z"/><path class="cl b" d="M17 7v20c3.5 2 7 2 11 0V7z"/></svg>
+    <span>Sitara</span><small lang="ar">ستارة</small>
+  </span>
+  <span class="gap"></span>
+  <button class="btn quiet" id="fresh" type="button"></button>
+  <button class="btn quiet" id="night" type="button" aria-pressed="false"></button>
+  <button class="btn quiet" id="lang" type="button"></button>
+</header>
+
+<main>
+  <section class="hello">
+    <h1 id="headline" aria-live="polite"></h1>
+    <p id="under"></p>
+  </section>
+
+  <div class="tries"><span id="try-label"></span><span id="tries"></span></div>
+
+  <section class="stage">
+    <article class="card mine">
+      <header><h2 id="mine-title"></h2><button class="btn small" id="also" type="button" disabled></button></header>
+      <div class="paper">
+        <div id="glow" class="text" aria-hidden="true"></div>
+        <textarea id="text" class="text" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false" maxlength="60000" aria-labelledby="mine-title"></textarea>
+      </div>
+      <footer id="doubt"></footer>
+    </article>
+
+    <div class="drape" id="drape" aria-hidden="true"><i></i></div>
+
+    <article class="card theirs">
+      <header><h2 id="theirs-title"></h2><button class="btn small" id="copy" type="button"></button></header>
+      <div class="paper"><div id="sent" class="text" dir="auto"></div><div class="veil" aria-hidden="true"></div></div>
+      <footer id="legend"></footer>
+    </article>
+  </section>
+
+  <section class="ask">
+    <div class="row">
+      <span id="ask-label"></span>
+      <span class="choices" id="tasks"></span>
+      <button class="btn main" id="ask" type="button"></button>
+      <button class="btn quiet" id="paste" type="button" aria-expanded="false" aria-controls="paste-box"></button>
+    </div>
+    <p class="note" id="bot-note"></p>
+    <div id="paste-box" hidden>
+      <textarea id="pasted" class="text" dir="auto" rows="4" spellcheck="false" autocomplete="off" data-gramm="false" maxlength="60000"></textarea>
+      <button class="btn main" id="restore" type="button"></button>
+    </div>
+  </section>
+
+  <article class="card answer" id="answer" hidden>
+    <header><h2 id="answer-title"></h2>
+      <span class="switch" role="group"><button type="button" id="see-real" aria-pressed="true"></button><button type="button" id="see-wrote" aria-pressed="false"></button></span>
+      <button class="btn small" id="copy-answer" type="button"></button></header>
+    <div class="paper"><div id="back" class="text" dir="auto"></div></div>
+    <footer id="back-note"></footer>
+  </article>
+
+  <p class="honest" id="honest"></p>
+</main>
+<div id="pop" class="pop" role="dialog" hidden><p></p><button class="btn small" type="button"></button></div>
+<div id="said" class="said" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>

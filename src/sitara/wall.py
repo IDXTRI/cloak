@@ -69,13 +69,12 @@ class Wall:
         known = {fold(e.real[""]).text: e.kind for e in self.entries if e.number and e.kind != "person" and len(e.real[""]) > 3}
         known |= {f.value: f.kind for f in found if f.part is None and len(f.value) > 3}
         found = self._cover(source, found, {**known, **self.always})
-        arabic = is_arabic(source)
         pieces: list[Piece] = []
         at = 0
         for f in found:
             if f.start > at:
                 pieces.append(Piece(source[at : f.start], start=at, end=f.start))
-            stand = self._stand_in(f, source[f.start : f.end], arabic)
+            stand = self._stand_in(f, source[f.start : f.end], self._line_is_arabic(source, f.start))
             pieces.append(Piece(stand, f.kind, source[f.start : f.end], f.start, f.end))
             at = f.end
         if at < len(source):
@@ -100,6 +99,10 @@ class Wall:
 
     def _stand_in(self, f: Found, raw: str, arabic_around: bool) -> str:
         return self._name(f.part, raw) if f.part else self._code(f, raw, arabic_around)
+
+    @staticmethod
+    def _line_is_arabic(source: str, at: int) -> bool:
+        return is_arabic(source[max(source.rfind("\n", 0, at) + 1, at - 60) : at + 60].split("\n")[0])
 
     def _next_number(self) -> int:
         self._number += 1
