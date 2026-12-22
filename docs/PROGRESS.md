@@ -1,6 +1,6 @@
 # Progress
 
-Done (2026-12-22): the first version, everything in the README. On GitHub as a private repo.
+Done (2026-12-22): the first version, everything in the README.
 
 The engine is the one that got 95.5% on the sixth sealed set. The round before it got 95.1% on the same texts, so more rules bring little now.
 
