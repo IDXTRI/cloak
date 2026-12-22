@@ -1,6 +1,6 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const KEY = document.querySelector("meta[name=sitara-key]").content;
+const KEY = document.querySelector("meta[name=cloak-key]").content;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const WORDS = {
   en: {
@@ -18,7 +18,7 @@ const WORDS = {
     back: (n, bent) => `${n} ${n === 1 ? "detail" : "details"} put back.` + (bent ? ` The chatbot had changed ${bent} of the stand-ins. Still recognised.` : ""), noneBack: "The answer used none of your details.",
     guess: "Underlined: you never typed this spelling, so check it.", left: "Check these, they could not be put back:", swap: (a, b) => `The chatbot sees “${b}” instead of “${a}”.`, leave: "Leave it visible",
     honest: "No filter catches everything. On 110 new test texts, 94 of every 100 private details were fully hidden. Names are the hardest. Always read the second box before you send it.",
-    failed: "Sitara is not running any more. Start it again.", long: "That text is too long.",
+    failed: "CLOAK is not running any more. Start it again.", long: "That text is too long.",
   },
   ar: {
     dir: "rtl", other: "English", fresh: "ابدأ من جديد", night: ["ليل", "نهار"], mine: "ما تكتبه أنت", theirs: "ما يراه الذكاء الاصطناعي", copy: "نسخ", also: "أخفِ المحدد",
@@ -34,7 +34,7 @@ const WORDS = {
     back: (n, bent) => `عدد البيانات التي عادت: ${num(n)}.` + (bent ? ` غيّر الروبوت بعض البدائل (${num(bent)}) وتعرّفنا عليها.` : ""), noneBack: "لم يستخدم الجواب شيئًا من بياناتك.",
     guess: "ما تحته خط لم تكتبه أنت بهذه الحروف، فتأكد منه.", left: "تأكد من هذه، لم نستطع إعادتها:", swap: (a, b) => `يرى الذكاء الاصطناعي «${b}» بدل «${a}».`, leave: "اتركه ظاهرًا",
     honest: "لا يوجد مرشّح يلتقط كل شيء. في ١١٠ نصوص جديدة أُخفيت بالكامل ٩٤ من كل ١٠٠ معلومة خاصة، والأسماء هي الأصعب. اقرأ ما سيخرج قبل أن ترسله.",
-    failed: "توقف برنامج ستارة. شغّله من جديد.", long: "النص أطول من اللازم.",
+    failed: "توقف برنامج CLOAK. شغّله من جديد.", long: "النص أطول من اللازم.",
   },
 };
 const EXAMPLES = [
@@ -42,13 +42,13 @@ const EXAMPLES = [
   "Hello,\n\nMy name is Omar Al-Dossari and my transfer has not arrived.\nIBAN: SA52 8000 0000 1299 4453 2028\nPhone: +966 55 123 4567\nEmail: omar.d@noorclinic.sa\n\nThe app password I used was Falcon#77, is that why it was blocked?\nPlease copy my wife Sarah on the reply.\n\nBest regards,\nOmar",
   "المندوب فهد يقول الـ order جاهز، ممكن تكتب له رد؟\nPlease send it to سارة at Villa 14, Al Yasmin District, Riyadh 13325.\nرقمها 0551234567 ولو ما ردت كلموا Khalid.",
 ];
-let lang = localStorage.getItem("sitara-lang") === "ar" ? "ar" : "en";
+let lang = localStorage.getItem("cloak-lang") === "ar" ? "ar" : "en";
 let t = WORDS[lang], talk = crypto.randomUUID(), task = "reply", look = null, last = null, shown = new Set(), turn = 0, timer = 0, seeing = "real";
 function num(n) { return new Intl.NumberFormat("ar-SA-u-nu-arab").format(n); }
 
 async function call(path, body) {
   try {
-    const r = await fetch("/api/" + path, { method: "POST", headers: { "X-Sitara": KEY, "Content-Type": "application/json" }, body: JSON.stringify({ talk, ...body }) });
+    const r = await fetch("/api/" + path, { method: "POST", headers: { "X-Cloak": KEY, "Content-Type": "application/json" }, body: JSON.stringify({ talk, ...body }) });
     if (r.ok) return await r.json();
     say(r.status === 400 ? t.long : t.failed);
   } catch { say(t.failed); }
@@ -220,12 +220,12 @@ async function startOver(text) {
   await refresh();
 }
 $("fresh").addEventListener("click", () => { startOver(""); $("text").focus(); });
-addEventListener("pagehide", () => fetch("/api/forget", { method: "POST", keepalive: true, headers: { "X-Sitara": KEY }, body: JSON.stringify({ talk }) }).catch(() => {}));
+addEventListener("pagehide", () => fetch("/api/forget", { method: "POST", keepalive: true, headers: { "X-Cloak": KEY }, body: JSON.stringify({ talk }) }).catch(() => {}));
 
 function language(to) {
   lang = to; t = WORDS[lang];
   document.documentElement.lang = lang; document.documentElement.dir = t.dir;
-  localStorage.setItem("sitara-lang", lang);
+  localStorage.setItem("cloak-lang", lang);
   const put = { fresh: t.fresh, lang: t.other, "mine-title": t.mine, "theirs-title": t.theirs, copy: t.copy, "copy-answer": t.copy, also: t.also, "try-label": t.try, "ask-label": t.ask, ask: t.go, paste: t.paste,
     restore: t.restore, "answer-title": t.answer, "see-real": t.real, "see-wrote": t.wrote, legend: t.legend, honest: t.honest, "bot-note": $("paste-box").hidden ? t.bot : t.pasteNote };
   for (const [id, text] of Object.entries(put)) $(id).textContent = text;
@@ -238,11 +238,11 @@ function language(to) {
   draw();
 }
 function theme() {
-  const night = localStorage.getItem("sitara-night") === "yes";
+  const night = localStorage.getItem("cloak-night") === "yes";
   document.documentElement.dataset.theme = night ? "night" : "day";
   $("night").textContent = t.night[night ? 1 : 0]; $("night").setAttribute("aria-pressed", night);
 }
-$("night").addEventListener("click", () => { localStorage.setItem("sitara-night", localStorage.getItem("sitara-night") === "yes" ? "no" : "yes"); fade(theme); });
+$("night").addEventListener("click", () => { localStorage.setItem("cloak-night", localStorage.getItem("cloak-night") === "yes" ? "no" : "yes"); fade(theme); });
 function fade(change) { if (document.startViewTransition && !calm.matches) document.startViewTransition(change).ready.catch(() => {}); else change(); }
 $("lang").addEventListener("click", () => { const to = lang === "en" ? "ar" : "en"; fade(() => language(to)); });
 document.addEventListener("copy", (e) => {  // the joiners are for the eye only

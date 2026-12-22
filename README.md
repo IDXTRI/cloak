@@ -1,10 +1,10 @@
-# Sitara (ستارة)
+# CLOAK
 
-A curtain between you and AI chatbots. It swaps the private details in your message for stand-ins before you send it, and puts the real ones back in the answer. It works in Arabic, English and both mixed, and it runs on your own PC.
+**Conceals Leaks Of Any Kind.** CLOAK covers your private details before an AI chatbot sees them. It swaps them for stand-ins before you send your message, and puts the real ones back in the answer. It works in Arabic, English and both mixed, and it runs on your own PC.
 
 ![What you write on the left, what the chatbot sees on the right](docs/media/page-en.jpg)
 
-**It does not catch everything.** On 110 new test texts it fully hid 94 of every 100 private details. Always read the right side before you send it.
+**Despite the name, it does not catch everything.** On 110 new test texts it fully hid 94 of every 100 private details. Always read the right side before you send it.
 
 ## Try it
 
@@ -12,7 +12,7 @@ You need Python 3.11 or newer. It needs no other packages to run.
 
 ```
 pip install -e .
-sitara
+cloak
 ```
 
 A page opens at `http://127.0.0.1:5306`. Pick an example and press Send. The practice chatbot is a small script on your PC, not an AI, so no account, key or internet is needed.
@@ -22,7 +22,7 @@ To use a real chatbot, press **Copy**, paste into any chatbot, then paste its an
 From Python:
 
 ```python
-from sitara import Wall
+from cloak import Wall
 
 wall = Wall()
 sent = wall.hide("أنا سارة القحطاني، جوالي 0551234567").text   # أنا لجين الياسميني، جوالي 05XXXX101
@@ -77,7 +77,7 @@ Run it yourself with `python bench/score.py heldout2`. The original results are 
 
 ## بالعربية
 
-ستارة تفصل بينك وبين روبوتات المحادثة. تستبدل الأسماء والأرقام والعناوين وكلمات السر ببدائل قبل أن ترسل رسالتك، ثم تعيد بياناتك الحقيقية إلى الجواب. تعمل كلها على جهازك، بالعربية والإنجليزية والنص المختلط، والصفحة نفسها متوفرة بالعربية.
+يخفي CLOAK بياناتك الخاصة عن روبوتات المحادثة. يستبدل الأسماء والأرقام والعناوين وكلمات السر ببدائل قبل أن ترسل رسالتك، ثم يعيد بياناتك الحقيقية إلى الجواب. يعمل كله على جهازك، بالعربية والإنجليزية والنص المختلط، والصفحة نفسها متوفرة بالعربية.
 
 لا يوجد مرشّح يلتقط كل شيء، فاقرأ ما سيخرج قبل أن ترسله.
 
@@ -89,4 +89,4 @@ Run it yourself with `python bench/score.py heldout2`. The original results are 
 
 ## Licence
 
-MIT, Hassan ([@IDXTRI](https://github.com/IDXTRI)). The Cairo font is under the [SIL Open Font License](src/sitara/web/cairo-OFL.txt).
+MIT, Hassan ([@IDXTRI](https://github.com/IDXTRI)). The Cairo font is under the [SIL Open Font License](src/cloak/web/cairo-OFL.txt).

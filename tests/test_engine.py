@@ -5,8 +5,8 @@ import pathlib
 import pytest
 from score import fixed_wall
 
-from sitara import Wall
-from sitara.detect import find
+from cloak import Wall
+from cloak.detect import find
 
 ROOT = pathlib.Path(__file__).parent.parent
 ID, IBAN = "1000022010", "SA5280000000129944532028"

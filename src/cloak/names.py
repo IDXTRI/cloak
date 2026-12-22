@@ -23,7 +23,7 @@ class Known:
 def lexicon() -> dict[str, Known]:
     found: dict[str, Known] = {}
     group = ""
-    lines = resources.files("sitara").joinpath("names.txt").read_text("utf-8").splitlines()
+    lines = resources.files("cloak").joinpath("names.txt").read_text("utf-8").splitlines()
     for number, line in enumerate(lines):
         if line.startswith("["):
             group = line.strip("[]")

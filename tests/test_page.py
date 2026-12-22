@@ -8,7 +8,7 @@ from http.server import ThreadingHTTPServer
 
 import pytest
 
-from sitara import Wall, bot, server
+from cloak import Wall, bot, server
 
 TEXT = "أنا سارة القحطاني، جوالي 0551234567 وهويتي 1000022010 وحسابي SA5280000000129944532028. كلموا خالد."
 
@@ -23,7 +23,7 @@ def site():
 
 def ask(site, path, body=None, headers=None):
     data = None if body is None else json.dumps(body).encode()
-    request = urllib.request.Request(site + path, data=data, headers={"X-Sitara": server.KEY, **(headers or {})})
+    request = urllib.request.Request(site + path, data=data, headers={"X-Cloak": server.KEY, **(headers or {})})
     try:
         with urllib.request.urlopen(request, timeout=5) as r:
             return r.status, r.read().decode(), r.headers
@@ -40,7 +40,7 @@ def test_page_may_not_load_or_send_anything_elsewhere(site):
     assert page.count('spellcheck="false"') == page.count("<textarea")  # some browsers send text away to check its spelling
 
 
-@pytest.mark.parametrize("headers", [{"X-Sitara": "wrong"}, {"Host": "evil.example"}])
+@pytest.mark.parametrize("headers", [{"X-Cloak": "wrong"}, {"Host": "evil.example"}])
 def test_other_websites_are_refused(site, headers):
     assert ask(site, "/api/look", {"text": "x", "talk": "a"}, headers)[0] == 403
 

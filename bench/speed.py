@@ -7,7 +7,7 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "src"))
-from sitara import Wall  # noqa: E402
+from cloak import Wall  # noqa: E402
 
 normal = "\n".join(re.sub(r"</?[a-z_]+>", "", json.loads(x)["text"]) for x in (ROOT / "practice/detect.jsonl").read_text("utf-8").splitlines())
 CASES = {

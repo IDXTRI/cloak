@@ -10,10 +10,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "src"))
-from sitara import Wall  # noqa: E402
-from sitara.detect import find  # noqa: E402
-from sitara.names import find_doubtful, lexicon  # noqa: E402
-from sitara.text import key  # noqa: E402
+from cloak import Wall  # noqa: E402
+from cloak.detect import find  # noqa: E402
+from cloak.names import find_doubtful, lexicon  # noqa: E402
+from cloak.text import key  # noqa: E402
 
 TAG = re.compile(r"</?([a-z_]+)>")
 TITLES = {key(w) for w in "Mr Mrs Ms Miss Dr Prof Eng د م أ السيد السيدة الدكتور الدكتورة الأستاذ الأستاذة المهندس الشيخ أبو أم بن بنت آل bin bint al el de la dela del".split()}
@@ -91,7 +91,7 @@ def detection(name: str, show: bool) -> dict:
 
 def fixed_wall() -> Wall:
     """The table the answers were written against (bench/README.md)."""
-    from sitara.wall import Entry
+    from cloak.wall import Entry
 
     wall = Wall()
     for group, ar, en, s_ar, s_en in [

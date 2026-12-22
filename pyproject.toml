@@ -3,7 +3,7 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sitara"
+name = "cloak"
 version = "0.1.0"
 description = "A privacy wall between you and AI chatbots, in Arabic and English, on your own PC"
 readme = "README.md"
@@ -16,12 +16,12 @@ dependencies = []
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
-sitara = "sitara.__main__:main"
+cloak = "cloak.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 [tool.setuptools.package-data]
-sitara = ["names.txt", "web/*"]
+cloak = ["names.txt", "web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

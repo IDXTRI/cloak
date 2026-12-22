@@ -7,13 +7,13 @@ I read their public pages. I did not install or compare them, so "not mentioned"
 | Tool | What it does | Arabic | Altered stand-ins |
 |---|---|---|---|
 | [Presidio](https://presidio.dataprivacystack.org/supported_entities/) | The best-known toolkit for finding personal data | No Arabic or Saudi types in its list | Not mentioned |
-| [apii](https://pypi.org/project/apii/) | The closest to Sitara: local, six Gulf countries, name models, puts values back | Yes | Not mentioned |
+| [apii](https://pypi.org/project/apii/) | The closest to CLOAK: local, six Gulf countries, name models, puts values back | Yes | Not mentioned |
 | [Tabayyan](https://pypi.org/project/tabayyan/) | Saudi IDs and other types, masks such as `[PHONE]`, optional way back | Yes | Not mentioned |
 | [PasteGuard](https://github.com/sgasser/pasteguard) | A local gateway in front of AI services, puts values back | Not mentioned | Not mentioned |
 | [PrivAiTe](https://pypi.org/project/privaite/), [prompt-anonymizer](https://pypi.org/project/prompt-anonymizer/) | Built on Presidio, put values back | Not mentioned | Not mentioned |
 | [OpenAI Privacy Filter](https://openai.com/index/introducing-openai-privacy-filter/) | An open model that finds personal data | No Arabic figures found | Finds only |
 
-**The idea is not new, and apii covers more countries.** What Sitara does differently:
+**The idea is not new, and apii covers more countries.** What CLOAK does differently:
 
 1. Stand-ins are natural names of the same gender, so Arabic verbs and endings still agree.
 2. Putting back is built for answers where the chatbot changed the stand-in: case, spacing, Arabic endings, the other script.

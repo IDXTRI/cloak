@@ -88,7 +88,7 @@ def _back(wall: Wall, wrote: str) -> dict[str, Any]:
 
 
 class Page(BaseHTTPRequestHandler):
-    server_version = "Sitara"
+    server_version = "CLOAK"
     sys_version = ""
     protocol_version = "HTTP/1.1"
 
@@ -109,14 +109,14 @@ class Page(BaseHTTPRequestHandler):
         if not self._local() or path not in FILES:
             return self._give(404, b"{}")
         name, kind = FILES[path]
-        body = resources.files("sitara").joinpath("web", name).read_bytes()
+        body = resources.files("cloak").joinpath("web", name).read_bytes()
         if path == "/":
             body = body.replace(b"{{key}}", KEY.encode())
         self._give(200, body, kind)
 
     def do_POST(self) -> None:
         length = self.headers.get("Content-Length", "")
-        if not self._local() or not secrets.compare_digest(self.headers.get("X-Sitara", ""), KEY) or not re.fullmatch(r"\d{1,7}", length) or int(length) > 400_000:
+        if not self._local() or not secrets.compare_digest(self.headers.get("X-Cloak", ""), KEY) or not re.fullmatch(r"\d{1,7}", length) or int(length) > 400_000:
             self.close_connection = True
             return self._give(403, b"{}")
         try:
@@ -132,13 +132,13 @@ class Page(BaseHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="sitara", description="A curtain between you and the chatbot. Opens a page on this computer only.")
+    parser = argparse.ArgumentParser(prog="cloak", description="Covers your private details before a chatbot sees them. Opens a page on this computer only.")
     parser.add_argument("--port", type=int, default=5306)
     parser.add_argument("--no-browser", action="store_true", help="do not open the page")
     options = parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1", options.port), Page)
     address = f"http://127.0.0.1:{options.port}"
-    print(f"Sitara is open at {address}  (Ctrl+C closes it and forgets everything)", flush=True)
+    print(f"CLOAK is open at {address}  (Ctrl+C closes it and forgets everything)", flush=True)
     if not options.no_browser:
         webbrowser.open(address)
     try:

@@ -1,4 +1,4 @@
-/* Sitara: linen, cocoa ink, one clay accent. Hidden words are little pieces of cloth.
+/* CLOAK: linen, cocoa ink, one clay accent. Hidden words are little pieces of cloth.
    Only transform and opacity move. Logical properties everywhere, so Arabic needs no second layout. */
 @font-face { font-family: Cairo; src: url(/cairo-arabic.woff2) format("woff2"); font-weight: 200 1000; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF; }
 @font-face { font-family: Cairo; src: url(/cairo-latin.woff2) format("woff2"); font-weight: 200 1000; unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F; }
@@ -80,7 +80,7 @@ button.cloth:hover { text-decoration: underline; text-underline-offset: 5px; }
 @keyframes draw { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @keyframes lift { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: none; } }
 
-/* the curtain between the two sides */
+/* the cloth between the two sides */
 .drape { position: relative; margin-block: -10px; }
 .drape::before { content: ""; position: absolute; inset-inline: -7px; top: 0; height: 7px; border-radius: 9px; background: var(--ink); z-index: 1; }
 .drape i { position: absolute; inset: 4px 7px 0; border-radius: 0 0 9px 9px; transform-origin: 50% 0;

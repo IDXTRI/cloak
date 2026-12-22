@@ -9,7 +9,7 @@ Known misses, still open:
 - "Murjani" without "Al-" comes back as "Dossari", also without it.
 
 Before publishing:
-- Check that nobody uses the name for something similar.
+- The name `cloak` is taken on PyPI by an unrelated package, so a release there needs another package name. Check also that no similar tool uses it.
 - Change the invented clinic address `noorclinic.sa` in the examples if that domain exists.
 
 Ideas for later:
