@@ -9,7 +9,9 @@ card            10      10       0       0             0
 email           25      25       0       0             0
 address         30      30       0       0             1
 secret          25      25       0       0             0
-all            293     293       0       0             1
+ip               0       0       0       0             1
+host             0       0       0       0             1
+all            293     293       0       0             3
 not fully hidden, but the page asks about them: 0
 fully hidden: 100.0%
 texts with nothing private: 30, of which something was hidden in 0

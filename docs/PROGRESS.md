@@ -1,16 +1,19 @@
 # Progress
 
-Done (2026-12-22): the first version, everything in the README.
+Done (2026-12-22): the first version.
 
-The engine is the one that got 95.5% on the sixth sealed set. The round before it got 95.1% on the same texts, so more rules bring little now.
+Done (2026-12-24): network addresses, computer names and more user names are hidden. About 540 more names, 1,450 more spellings. More kinds of passwords, addresses and birth dates. More altered stand-ins are recognised. Text made to be slow (40,000 letters without a space) takes under 2 seconds.
+
+The engine is the one that got 93.9% on the seventh sealed set. The version before it got 81.0% on the same texts, or 93.2% against 94.9% without the new kinds.
 
 Known misses, still open:
-- Names: ظفر إقبال after والسائق, فارس after "تحياتي،" on the same line, حمد in a chat, حلواني, Chiamaka, Farzana, and "ahmeds" in small letters.
-- Secrets: `wifi_pass = "najd-Kite-4482"`, a gate code after "her current one is", and the front half of a bot token.
-- Addresses: طريق الخرج with an industrial area, and a short address (RRRD2929) without the word "address".
-- False alarms: "بمبلغ" after a name, "يا بعدي", "طريق بديل" ("another road").
-- "Will and Grace" as plain words: Grace is hidden.
-- Restoring: an extra article (الشارع XXXX105 gives الحي), "Al Murjani" and "Alyasmini" always come back as "Al-...", and لجينة is not recognised.
+- Names: middle parts that are not in the list (محمد إرشاد خان, أنس عرفات, فاطمة الزهراء بناني), Dutch and Vietnamese names after a hint (Pieter de Vries, Nguyen Van Duc), جسار after "my son", سامر after "he told me", أبرار after "email", "deshawn" in small letters.
+- User names without a digit or a dot: "user mbaker", "GitHub account joudcodes", and ghadi_77 after "the user name I have is".
+- Secrets: "protected with ...", "preshared key ...".
+- Birth dates: "DOB 12 Rajab 1415", and a corrected date ("the right one is 1409/11/1").
+- Computer names: `cache01.lan.brightfern.net`, and half of "iPhone-Renad".
+- False alarms: "from 4.18.0.2 to 5.0.1.7", "router IPv6", حسّن ("improve"), بدر ("full moon"), "a Ramadan campaign", "علي النت" ("the internet on me").
+- Restoring: فيراس for فراس, اليسميني for الياسميني.
 
 Ideas for later:
 - A small local name model, next to the word list. The best next step.

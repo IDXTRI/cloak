@@ -4,7 +4,7 @@
 
 ![What you write on the left, what the chatbot sees on the right](docs/media/page-en.jpg)
 
-**Despite the name, it does not catch everything.** On 120 new test texts it fully hid 95 of every 100 private details. Always read the right side before you send it.
+**Despite the name, it does not catch everything.** On 140 new test texts it fully hid 94 of every 100 private details. Always read the right side before you send it.
 
 ## Try it
 
@@ -33,7 +33,7 @@ wall.restore("Dear LUJAIN, we will call 05 xxxx 101.").text     # Dear SARAH, we
 
 ## What it hides
 
-Names, phone numbers, Saudi IDs, bank accounts, cards, emails, addresses, passwords and keys, birth dates, car plates, user names. You can select anything else and hide it, or click a stand-in to leave the real word visible.
+Names, phone numbers, Saudi IDs, bank accounts, cards, emails, addresses, passwords and keys, birth dates, car plates, user names, network addresses (IP) and computer names. You can select anything else and hide it, or click a stand-in to leave the real word visible.
 
 - **Names become other names** of the same gender, so the chatbot's Arabic grammar still comes out right.
 - **Numbers become codes with X's in them,** such as `05XXXX101`, so a stand-in is never somebody's real number.
@@ -46,24 +46,27 @@ Everything stays in memory and is forgotten when you close it.
 
 I tested it on invented texts written by an AI model that never saw the code. The texts were committed before they were scored, and the score was committed before I read a single miss.
 
-This is the code you see here, on 120 new texts with 264 private details:
+This is the code you see here, on 140 new texts with 347 private details:
 
 | Type | Details | Hidden | Partly | Missed | False alarms |
 |---|---|---|---|---|---|
-| Names | 100 | 93 | 1 | 6 | 2 |
-| Addresses | 28 | 26 | 1 | 1 | 1 |
-| Phones | 28 | 28 | 0 | 0 | 0 |
-| Passwords and keys | 24 | 21 | 1 | 2 | 0 |
-| Emails | 20 | 20 | 0 | 0 | 0 |
-| Saudi IDs | 18 | 18 | 0 | 0 | 0 |
-| Birth dates | 14 | 14 | 0 | 0 | 0 |
+| Names | 118 | 108 | 4 | 6 | 5 |
+| Addresses | 33 | 32 | 1 | 0 | 0 |
+| Phones | 29 | 29 | 0 | 0 | 0 |
+| Passwords and keys | 28 | 26 | 0 | 2 | 0 |
+| Emails | 21 | 21 | 0 | 0 | 0 |
+| Saudi IDs | 19 | 19 | 0 | 0 | 0 |
+| Network addresses (new) | 19 | 19 | 0 | 0 | 2 |
+| Computer names (new) | 17 | 15 | 1 | 1 | 1 |
+| User names | 15 | 11 | 0 | 4 | 0 |
+| Birth dates | 15 | 13 | 0 | 2 | 0 |
+| IBANs | 13 | 13 | 0 | 0 | 0 |
 | Car plates | 12 | 12 | 0 | 0 | 0 |
-| IBANs | 12 | 12 | 0 | 0 | 0 |
 | Cards | 8 | 8 | 0 | 0 | 0 |
-| **All** | **264** | **252 (95.5%)** | **3** | **9** | **3** |
+| **All** | **347** | **326 (93.9%)** | **6** | **15** | **8** |
 
-- Of the 28 texts with nothing private in them, 1 was changed by mistake.
-- Of 53 invented answers with altered stand-ins, 47 came back exactly right. Unaltered: 15 of 15.
+- Of the 32 texts with nothing private in them, 3 were changed by mistake.
+- Of 60 invented answers with altered stand-ins, 58 came back exactly right. Unaltered: 15 of 15.
 
 Every version got its own new texts. Some sets are harder than others, so only the two numbers in one row compare:
 
@@ -74,18 +77,20 @@ Every version got its own new texts. Some sets are harder than others, so only t
 | 3 | 96.2% | |
 | 4 (harder, with birth dates and plates) | 92.5% | 80.4% |
 | 5 | 95.6% | 94.1% |
-| 6 (this one) | 95.5% | 95.1% |
+| 6 | 95.5% | 95.1% |
+| 7 (this one, with network addresses, computer names and user names) | 93.9% | 81.0% |
 
-The last step is small. Word lists and rules seem to end near 95%, and the misses that are left are mostly names. Going further probably needs a small language model.
+Most of the last step comes from the new kinds, which the older version did not look for. Without them it is 94.9% against 93.2%, and the altered answers came out the same, 58 of 60 with both. Word lists and rules seem to end near 95%, and the misses that are left are mostly names. Going further probably needs a small language model.
 
-Run it yourself with `python bench/score.py heldout6`. All results are in [bench](bench/README.md).
+Run it yourself with `python bench/score.py heldout7`. All results are in [bench](bench/README.md).
 
 ## Limits
 
 - The texts were invented by an AI model. Real messages are messier, so expect more misses.
-- It misses names that are not in its list and have no hint around them, names that are also everyday words, like رمضان, parts of addresses, and some passwords.
+- It misses names that are not in its list and have no hint around them, names that are also everyday words, like رمضان, plain user names such as `mbaker`, and some passwords.
 - An address told as a story ("the blue door opposite the old bakery") stays visible.
-- It does not look for company names or IP addresses.
+- It does not look for company names.
+- A version number with four parts, such as 4.18.0.2, can be mistaken for a network address. It comes back in the answer.
 - It hides student and employee numbers on purpose, because they point to one person. The table counts those as false alarms.
 - Hiding a name does not hide a story. "The only dentist in my village" can still point to one person.
 - The chatbot cannot work with what it cannot see. Asked for the last four digits of a hidden number, it will get them wrong.

@@ -1,7 +1,7 @@
 
 heldout4: 120 texts
 type         items  hidden  partly  missed  false alarms
-person         100     100       0       0             1
+person         100     100       0       0             2
 phone           28      28       0       0             0
 national_id     18      18       0       0             1
 iban            12      12       0       0             0
@@ -11,10 +11,10 @@ address         29      29       0       0             1
 secret          24      24       0       0             0
 birthdate       14      14       0       0             0
 plate           12      12       0       0             0
-all            265     265       0       0             3
+all            265     265       0       0             4
 not fully hidden, but the page asks about them: 0
 fully hidden: 100.0%
-texts with nothing private: 28, of which something was hidden in 2
+texts with nothing private: 28, of which something was hidden in 3
 unchanged stand-ins restored to exactly the original text: 120 of 120
 
 heldout4: chatbot answers restored exactly as expected

@@ -17,7 +17,7 @@ const WORDS = {
     restore: "Put my details back", answer: "The answer", real: "For you", wrote: "As the chatbot wrote it", copied: "Copied",
     back: (n, bent) => `${n} ${n === 1 ? "detail" : "details"} put back.` + (bent ? ` The chatbot had changed ${bent} of the stand-ins. Still recognised.` : ""), noneBack: "The answer used none of your details.",
     guess: "Underlined: you never typed this spelling, so check it.", left: "Check these, they could not be put back:", swap: (a, b) => `The chatbot sees “${b}” instead of “${a}”.`, leave: "Leave it visible",
-    honest: "No filter catches everything. On 120 new test texts, 95 of every 100 private details were fully hidden. Always read the second box before you send it.",
+    honest: "No filter catches everything. On 140 new test texts, 94 of every 100 private details were fully hidden. Always read the second box before you send it.",
     failed: "CLOAK is not running any more. Start it again.", long: "That text is too long.",
   },
   ar: {
@@ -33,7 +33,7 @@ const WORDS = {
     restore: "أعد بياناتي", answer: "الجواب", real: "لك", wrote: "كما كتبه الروبوت", copied: "تم النسخ",
     back: (n, bent) => `عدد البيانات التي عادت: ${num(n)}.` + (bent ? ` غيّر الروبوت بعض البدائل (${num(bent)}) وتعرّفنا عليها.` : ""), noneBack: "لم يستخدم الجواب شيئًا من بياناتك.",
     guess: "ما تحته خط لم تكتبه أنت بهذه الحروف، فتأكد منه.", left: "تأكد من هذه، لم نستطع إعادتها:", swap: (a, b) => `يرى الذكاء الاصطناعي «${b}» بدل «${a}».`, leave: "اتركه ظاهرًا",
-    honest: "لا يوجد مرشّح يلتقط كل شيء. في ١٢٠ نصًا جديدًا أُخفيت بالكامل ٩٥ من كل ١٠٠ معلومة خاصة. اقرأ ما سيخرج قبل أن ترسله.",
+    honest: "لا يوجد مرشّح يلتقط كل شيء. في ١٤٠ نصًا جديدًا أُخفيت بالكامل ٩٤ من كل ١٠٠ معلومة خاصة. اقرأ ما سيخرج قبل أن ترسله.",
     failed: "توقف برنامج CLOAK. شغّله من جديد.", long: "النص أطول من اللازم.",
   },
 };

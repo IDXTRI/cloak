@@ -8,7 +8,7 @@ the answer -> restore.py (with the wall's table) -> your answer
 | File | Job |
 |---|---|
 | `text.py` | Reads Arabic digits as 0-9 and ignores vowel marks, while remembering where each letter was. |
-| `detect.py` | Finds numbers, emails, addresses, secrets, birth dates and car plates. |
+| `detect.py` | Finds numbers, emails, addresses, secrets, birth dates, car plates, network addresses, computer names and user names. |
 | `names.py`, `names.txt` | Find names from a word list (Arabic and Latin spellings side by side) and from hints nearby: a title, "my name is", a signature. |
 | `standins.py` | The invented names and the shapes of the codes. |
 | `wall.py` | Keeps the table of one conversation. |
@@ -26,6 +26,7 @@ the answer -> restore.py (with the wall's table) -> your answer
 - **A guess is shown as a guess.** If the answer uses a spelling you never typed, the page underlines it.
 
 - **A key is known by its shape or its place.** Random characters after a prefix, after a word like "secret", or in the line after somebody asks for the password.
+- **Not every network address is private.** Your own PC (127.0.0.1), network masks and the well-known public ones (8.8.8.8) stay visible, and so do numbers after a word like "version".
 - **A plate needs a car.** The same letters and digits could be an order number, so a word about a car must be on the same line, except for spaced Arabic letters.
 
 ## The page

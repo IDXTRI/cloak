@@ -20,4 +20,4 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q
-      - run: python -X utf8 bench/score.py heldout6
+      - run: python -X utf8 bench/score.py heldout7

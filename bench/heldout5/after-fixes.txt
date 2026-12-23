@@ -11,7 +11,9 @@ address         28      28       0       0             0
 secret          25      25       0       0             0
 birthdate       15      15       0       0             0
 plate           14      14       0       0             0
-all            271     271       0       0             0
+host             0       0       0       0             1
+username         0       0       0       0             1
+all            271     271       0       0             2
 not fully hidden, but the page asks about them: 0
 fully hidden: 100.0%
 texts with nothing private: 28, of which something was hidden in 0
