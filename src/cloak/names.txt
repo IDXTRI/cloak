@@ -3,6 +3,8 @@
 # Written by hand for this project. [woman] [man] [family] [western-first] [western-family]
 
 [woman]
+~تقى | Tuqa Tuka
+~حور | Hoor
 سارة ساره سارا | Sarah Sara Sarra
 نورة نوره نورا | Norah Noura Nora Nourah
 نوف | Nouf Nof
@@ -17,7 +19,7 @@
 منى | Mona Muna
 ~هدى | Huda Hoda
 ~لطيفة ~لطيفه | Latifah Latifa
-منيرة منيره | Munirah Munira Muneera
+منيرة منيره | Munirah Munira Muneera Mounira
 ~حصة | Hessa Hissah Hussah
 ~الجوهرة ~جوهرة | Aljohara Aljawhara Jawhara
 العنود عنود | Alanoud Alanood Anoud
@@ -56,7 +58,7 @@
 موضي | Moudi ~Mody Mudhi
 مها | Maha
 ~نهى | Noha Nuha
-~رحاب | Rehab
+~رحاب | Rehab Rihab
 ~رؤى | Roaa Ruaa
 روان | Rawan
 رزان | Razan
@@ -101,8 +103,8 @@
 نسرين | Nisreen Nesreen
 ~وجدان | Wejdan Wijdan
 ~سامية | Samia
-ليان | Layan
-لولوة اللولوة | Lulwa Lolwa Lulwah
+ليان | Layan Leyan
+لولوة اللولوة | Lulwa Lolwa Lulwah Loulwa
 وسن | Wasan
 ~عذراء | Athra
 رهام | Reham Riham
@@ -111,7 +113,7 @@
 كارما | ~Karma
 تالين | Taleen
 ~بيان | Bayan
-~أثير | Atheer
+~أثير | Atheer Athir
 ولاء | Walaa
 إسراء اسراء | Esraa Israa
 ~شذى | Shatha Shaza
@@ -162,14 +164,14 @@
 نجاة | Najat
 نوير | Nuwair
 هديل | Hadeel
-هيلة هيله | Haila
+هيلة هيله | Haila Hailah
 وضحى | Wadha
 يسرى | Yusra
 ~جواهر | Jawaher Jawahir
 ~ملك | Malakah
 ~آمنة امنة آمنه | Amna Amnah Aminah Amina
 ~صبا | Saba
-للوه للوة | 
+للوه للوة |
 ~عالية | ~Alia Aliyah Aaliyah
 سلمى | Salmaa
 جمانة | Jumana Joumana
@@ -220,17 +222,17 @@
 ~رفيف | Rafif
 ~زكية | Zakiyah Zakia
 زليخة زليخا | Zulaikha
-~زهرة |
+~زهرة | Zohreh
 ~ساجدة | Sajida
 سعدية | Saadia
 ~سكينة | Sakina
 سميحة | Samiha
 سندس | Sundus
 سوسن | Sawsan
-سيرين | Sirin Sereen
+سيرين | Sirin Sereen Sireen Cyrine
 ~سجى | Saja
 ~سما | Sama
-شيرين | Sherin Shereen Shirin
+شيرين | Sherin Shereen Shirin Sherine Shireen
 شيهانة | Shihana
 ~شريفة | Sharifa
 ~شمس | Shams
@@ -242,7 +244,7 @@
 عزة | Azza
 عفراء | Afra
 علياء | Alya Aliaa
-~عواطف | Awatif
+~عواطف | Awatif Awatef
 غيداء | Ghaida Ghaidaa Ghaydaa
 ~غزل | Ghazal
 ~فجر | Fajr
@@ -250,7 +252,7 @@
 ~فردوس | Firdous Ferdous
 فريال | Faryal Feryal
 ~فريدة | Farida
-فلوة | Falwah
+فلوة | Falwah Filwa
 فيروز | Fairouz Fayrouz
 ~قمر |
 ~كريمة | Karima
@@ -272,11 +274,11 @@
 نعيمة | Naima Naeema
 نهلة | Nahla
 نورهان | Nourhan Norhan
-~هتون | Hatoun
+~هتون | Hatoun Hatoon
 ~هيام | Hiyam
 ~وردة | Warda
 ~يقين | Yaqeen
-يمنى | Yomna Yumna
+يمنى | Yomna Yumna Youmna
 ~ريتال | Retal
 ~لين | Leen
 أميمة | Omaima Umaima
@@ -289,7 +291,7 @@
 فتحية | Fathia Fathiya
 ~لمار | Lamar
 نيفين | Nevine Neveen
-هويدا | Howaida
+هويدا | Howaida Huwaida
 ~وداد | Widad
 شهرزاد | Shahrazad
 كنزة | Kenza
@@ -306,7 +308,7 @@
 ~وفية | Wafiya
 ~نزيهة | Naziha
 ~مليكة | Malika
-~فضيلة | Fadila
+~فضيلة | Fadila Fadhila
 ~سهيلة | Souhila Suhaila
 ~رشيدة | Rachida
 ~زبيدة | Zubaida
@@ -325,7 +327,7 @@
 ~تولين | Toleen Tolin
 جولي |
 ~لوسيل |
-رتاج |
+رتاج | 
 فاديا | Fadia
 ~نوران | Nouran
 ~سجود | Sujoud
@@ -337,7 +339,7 @@
 ~شعاع | Shuaa
 ~ترفة | Tarfah
 ~سبيكة | Sabika
-~مضاوي | Modhawi
+~مضاوي | Modhawi Madawi Mudawi
 ~نفيسة | Nafisa
 ~شادية | Shadia
 ~غنى |
@@ -349,17 +351,62 @@
 ~زهيرة |
 ~ريناد | Renad
 ~ديالا | Diala
+فرزانة فرزانه | Farzana Farzaneh
+رخسانة | Ruksana
+~زينات | Zeenat
+| Taslima
+~ثمينة | Thamina
+~مهرين | Mehreen
+~عائزة | Aiza
+مهوش | Mahwish
+~سدرة | ~Sidra
+~أنعم | Anum
+~صبيحة | Sabiha
+نازنين | Nazneen
+ميمونة | Maimuna Maymuna
+~إشراق | Ishraq
+~ابتهاج | Ebtihaj
+~طيف | ~Taif
+~ديم | ~Deem
+~حنين | Haneen Hanin
+~ذكرى | Thekra ~Zikra
+~طرفة | Tarfa
+~شما | ~Shamma
+~غزلان | Ghizlane
+~سلسبيل | Salsabil
+~رولا | Rola Roula
+~رضوى | Radwa
+~تهامة |
+مناير | Manayer
+جوزاء | Jawza Jouza
+~رفعة | Rifah
+~بخيتة | Bakhita
+عيدة | Eida
+غزيل | Ghuzayyil
+~قماشة | Gmasha
+نشمية | Nashmiah
+وسمية | Wasmiah
+~أمجاد | 
+~أرياف | Aryaf
+أصايل | Asayel
+~رند | ~Rand
+~سمو | Somow
+ميرال | Miral
+~وتين | Wateen
+~وجد | Wajd
+~نسيبة | Nusaiba
+~شذا | 
 
 [man]
-محمد | Mohammed Muhammad Mohamed Mohammad Mohamad Muhammed
+محمد | Mohammed Muhammad Mohamed Mohammad Mohamad Muhammed Muhamad
 أحمد احمد | Ahmed Ahmad
 خالد | Khalid Khaled
 فهد | Fahad Fahd
 سعود | Saud Saoud
 ~سلطان | ~Sultan
 عبدالله | Abdullah Abdulla Abdallah
-عبدالرحمن | Abdulrahman Abdelrahman Abdurrahman Abdulrhman
-عبدالعزيز | Abdulaziz Abdelaziz
+عبدالرحمن | Abdulrahman Abdelrahman Abdurrahman Abdulrhman Abdulrehman
+عبدالعزيز | Abdulaziz Abdelaziz Abdulazeez
 عبدالمجيد | Abdulmajeed Abdulmajid
 عبدالإله | Abdulelah Abdulilah
 عبدالكريم | Abdulkarim Abdulkareem
@@ -374,9 +421,9 @@
 ~عمر | Omar Umar Omer
 علي | Ali
 ~حسن | Hassan Hasan
-حسين | Hussein Hussain Husain Hossein
-يوسف | Yousef Youssef Yusuf Yousuf Yosef Yusef
-إبراهيم ابراهيم | Ibrahim Ebrahim
+حسين | Hussein Hussain Husain Hossein Hosain
+يوسف | Yousef Youssef Yusuf Yousuf Yosef Yusef Yousif Youssif Yusif
+إبراهيم ابراهيم | Ibrahim Ebrahim Ibraheem
 إسماعيل اسماعيل | Ismail Ismael Esmail
 ~صالح | Saleh Salih
 سعد | Saad
@@ -384,7 +431,7 @@
 ناصر | Nasser Nasir Naser
 بندر | Bandar
 ~تركي ~التركي | Turki Turky
-فيصل | Faisal Faysal Feisal
+فيصل | Faisal Faysal Feisal Faysel
 ماجد | Majid Majed
 نايف | Naif Nayef
 مشعل | Mishal Meshal Mishaal
@@ -543,7 +590,7 @@
 تميم | Tamim
 ~جواد | Jawad
 ~حبيب | Habib
-داود داوود | Dawood Dawoud
+داود داوود | Dawood Dawoud Daoud
 ذياب | Theyab Dhiyab
 رامز | Ramez
 ~رعد | Raad
@@ -561,13 +608,13 @@
 عزام | Azzam
 عمير | Omair Umair
 ~غيث | Ghaith
-فالح | Faleh
+فالح | Faleh Falih
 فهيد | Fuhaid
 قصي | Qusai Qusay
 ~ليث | Laith Layth
 لقمان | Luqman Loqman
 مسفر | Misfer Musfer
-مشبب | Mushabbab
+مشبب | Mushabbab Meshabbab
 مهند | Muhannad Mohannad Mohanad
 ~نهار | Nahar
 نوح | Nouh Nooh
@@ -594,13 +641,13 @@
 ~مؤيد | Moayad Muayad
 مجاهد | Mujahid
 هيثم | Haytham
-أصيل | 
+أصيل |
 لافي | Lafi
 ملفي | Melfi
 بجاد | Bijad
-جلال | Galal
+جلال | Galal Jalal
 جهاد | Jihad Gehad
-زاهر | Zaher
+زاهر | Zaher Zahir
 شهاب | Shehab Shihab
 صفوان | Safwan
 ضياء | Diaa Dia
@@ -610,7 +657,7 @@
 نائل | Nael
 وجيه | Wagih
 بخيت | Bakhit
-مرزوق | Marzouq Marzouk
+مرزوق | Marzouq Marzouk Marzooq
 ~مبروك | Mabrouk
 جمعان | Jumaan
 عايد | Ayid
@@ -643,7 +690,7 @@
 ~خضر | Khader Khidr
 خلدون | Khaldoun
 ~خيري | Khairy Khairi
-دحام دهام | Daham
+دحام دهام | Daham Dahham
 ~ذيب | Theeb
 ~راجح | Rajeh
 رأفت | Raafat
@@ -651,7 +698,7 @@
 ~ربيع | Rabie Rabih Rabee
 ~رفعت | Refaat Rifaat
 ~رؤوف | Raouf Rauf
-زايد |
+زايد | Zayid
 ~زامل | Zamel
 ~زكي | Zaki Zaky
 ~زين | Zain Zayn
@@ -676,7 +723,7 @@
 ~عزيز | Aziz
 عليان | Olayan
 ~عيد | Eid
-~غالب | Ghaleb
+~غالب | Ghaleb Ghalib
 غسان | Ghassan
 فادي | Fadi Fady
 ~فاضل | Fadel Fadhel
@@ -702,9 +749,9 @@
 مصعب | Musab Mosab Musaab
 ~معن |
 ~معين | Moein
-~مفرح | Mufarreh Mufarrih
+~مفرح | Mufarreh Mufarrih Mufrih
 ~مكي | Makki
-~منذر | Munther Monther Munzer
+~منذر | Munther Monther Munzer Monzer
 مناحي | Manahi
 ~مطلق | Mutlaq
 مفلح | Mufleh
@@ -747,7 +794,7 @@
 مارون | Maroun
 ~نافع | Nafea
 ~نبهان | Nabhan
-~هارون |
+~هارون | Haroun Harun
 ~بهجة |
 ~فخري | Fakhri
 ~قدري | Kadri
@@ -783,11 +830,11 @@
 ~صنيتان | Sunaitan
 ~سياف | Sayaf
 ~غنام | Ghannam
-~زبن |
+~زبن | 
 ~معيض | Muaid
 ~محيسن |
 ~ردة |
-~هذال | Hathal
+~هذال | Hathal Hadhal
 ~جديع | Jadea
 ~خلفان | Khalfan
 ~سيفان |
@@ -809,7 +856,7 @@
 ~جمعة | Gomaa
 ~مسلط |
 ~مناور |
-~مبخوت |
+~مبخوت | Mabkhout
 عوضه |
 أبانوب | Abanoub
 جرجس | Gerges
@@ -820,6 +867,58 @@
 ~ساهر | Saher
 ~كنان | Kinan
 ~تيم | Taim
+پرویز برويز |
+سجاد | Sajjad Sajad
+~اعجاز ~إعجاز | Ijaz
+نوید نويد |
+~رحمت | Rehmat
+~شوكت | Shaukat
+~لياقت | Liaquat
+~نذير | Nazeer
+~بشير | Bashir Basheer
+~محبوب | Mahboob
+مصطفيز | Mustafiz
+عبدالقدوس | Abdulquddus
+~بابر | Babur
+~عبيدة | Obaida
+~ضيدان | Dhaidan
+عثمانو | Ousmane
+مامادو | Mamadou
+إدريسا | Idrissa
+موديبو | Modibo
+أمادو | Amadou
+~شيخو | Cheikhou Shehu
+سليمانو | Souleymane
+عبدو | Abdou
+برهانو | Berhanu
+عيضة عيضه | Aidha Aydhah
+منيف | Munif Mounif
+~منيع | Manea
+ملحان | Malhan
+~وسمي | Wasmi
+ودعان | Wadaan
+جزاع | Jazaa
+جلوي | Jalawi Jiluwi
+دليم | Dulaim
+رداد | Raddad
+رشود | Rashoud
+سحمي | Sahmi
+سويلم | Suwailem
+~شايع | Shaya
+~طلق | Talaq
+عواض | 
+كليب | Kulaib
+~ماطر | ~Mater
+~عبدالستار | Abdulsattar
+~عبدالغفور | Abdulghafoor
+~عبدالحفيظ | Abdulhafeez
+~عبدالباري | Abdulbari
+~عبدالحليم | Abdelhalim Abdulhaleem
+~شفيع | Shafee
+جسيم | 
+~سامر | Samer
+~غيلان | Ghailan
+~منتصر | Muntasir Montaser
 
 [family]
 القحطاني | Alqahtani Qahtani Alkahtani Kahtani
@@ -874,7 +973,7 @@
 الأحمد | Alahmed Alahmad
 المحمد | Almohammed Almuhammad
 الإبراهيم | Alibrahim Alebrahim
-اليوسف | Alyousef Alyusuf
+اليوسف | Alyousef Alyusuf Alyousif
 ~الخليفة | Alkhalifa Alkhalifah
 المهنا | Almuhanna Muhanna Almohanna
 البشير | Albashir Albasheer
@@ -932,7 +1031,7 @@
 الجاسر | Aljasser Aljaser
 المعمر | Almuammar
 السويلم | Alsuwailem
-العريفي | Alarifi Arifi
+العريفي | Alarifi Arifi Alareefi
 الهذلي | Alhuthali Huthali
 اللحياني | Allehyani Lehyani
 ~المنيع | Almanea
@@ -940,7 +1039,7 @@
 البارقي | Albariqi
 ~المدني | Almadani Madani
 الخثعمي | Alkhathami Khathami
-النهدي | Alnahdi
+النهدي | Alnahdi Nahdi
 الكثيري | Alkathiri Kathiri
 ~منسي | Mansi
 زيدان | Zidan Zeidan
@@ -949,7 +1048,7 @@
 درويش | Darwish Darwesh
 ~عطية | Attia Atiya Atiyah
 ~سليم | ~Selim Saleem
-~عوده ~عودة | Odeh Awda
+~عوده ~عودة | Odeh Awda Awdah
 قباني | Qabbani Kabbani
 جبران | Gebran Gibran
 طه | Taha
@@ -959,7 +1058,7 @@
 السليمان | Alsulaiman Alsuleiman
 الحارثي | Alharthi Harthi
 العوفي | Aloufi Oufi
-الصيعري | Alsaiari Saiari
+الصيعري | Alsaiari Saiari Alsayari
 الرفاعي | Alrifai Rifai Refai
 العمودي | Alamoudi Amoudi
 المحيسن | Almohaisen Almuhaisen
@@ -975,7 +1074,7 @@
 السالمي | Alsalmi Salmi
 ~اليحيى | Alyahya
 التويجري | Altuwaijri Tuwaijri
-الوهيبي | Alwohaibi Wohaibi Wahaibi
+الوهيبي | Alwohaibi Wohaibi Wahaibi Alwuhaibi
 العبيد | Alobaid
 ~الماجد | Almajed Almajid
 ~الجمعان | Aljamaan
@@ -1005,7 +1104,7 @@
 ~الدرويش | Aldarwish
 القصيبي | Algosaibi Gosaibi
 الزبيدي | Alzubaidi Zubaidi
-المقبل | Almuqbil
+المقبل | Almuqbil Almogbel
 الحازم | Alhazem
 ~الجمال | Elgammal
 التركستاني | Turkistani
@@ -1068,9 +1167,9 @@
 البوسعيدي | Albusaidi
 الرواحي | Alrawahi
 الريامي | Alriyami
-الحصين |
+الحصين | Alhosain
 ~الشايع | Alshaya
-~العقيل | Alaqeel
+~العقيل | Alaqeel Alageel
 ~السلمان | Alsalman
 ~الراشد | Alrashed
 ~المبارك | Almubarak
@@ -1081,7 +1180,7 @@
 الدغيثر | Aldughaither
 السلوم | Alsalloum
 السماري | Alsemari
-الشثري | Alshathri
+الشثري | Alshathri Alshithri
 المسند | Almisnad Almisned
 ~المفلح | Almufleh
 ~المانع | Almana
@@ -1103,7 +1202,7 @@
 ~الهاشمي | Alhashimi Alhashemi Hashimi
 ~الجزيري |
 التونسي | Tounsi
-الجزائري |
+الجزائري | Aldjazairi
 المغربي | Maghrabi Almaghrabi
 السوداني |
 ~اليماني | Alyamani
@@ -1135,7 +1234,7 @@
 الزبيري | Alzubairi
 الحمراني | Alhamrani
 الطلحي | Altalhi
-~المسعودي | Almasoudi
+~المسعودي | Almasoudi Masoudi
 ~الحكيم | Alhakim Alhakeem
 فلمبان | Felemban Filimban
 ~كردي |
@@ -1165,8 +1264,81 @@
 ~عرب |
 ~الجفري | Aljifri
 ~الحبشي | Alhabshi
+~حلواني ~الحلواني | Halawani Alhalawani Halwani
+~البخاري | Albukhari
+بامعروف | Bamaroof
+بارشيد | Barashed
+باجابر | Bajaber
+بالبيد | Balbaid
+بقشان | Bugshan
+نتو | ~Natto
+~زمزمي | Zamzami
+السندي | Alsindi
+~الكاف | Alkaff
+~السعدون | Alsaadoun
+~العثيم | Alothaim
+~البسام | Albassam
+~الجريسي | Aljeraisy
+~الشبيلي | Alshebeili
+~الهويمل | Alhuwaimel
+~الهمامي | Alhammami
+~المدخلي | Almadkhali Madkhali
+~الجدعاني | Aljadaani
+~السناني | Alsinani
+~الرحيلي | Alruhaili Ruhaili
+~البشري | Albishri Bishri
+~الودعاني | Alwadani
+~الدليمي | Dulaimi Aldulaimi
+~الساعدي | Alsaadi
+~السامرائي | Samarrai Alsamarrai
+~الزيدي | Alzaidi
+~العبيدي | Obeidi Alobaidi
+~المنشاوي | Menshawy
+~البدوي |
+~الطحان | Tahhan
+بوعزيزي | Bouazizi
+~زروق | Zarrouk
+~العلوي | Alaoui ~Alawi
+~الإدريسي | Idrissi
+~برادة | Berrada
+المشيقح | Almushaiqih Almushaigeh
+الجبرين | Aljibreen Aljebreen
+المهيزع | Almuhaiza
+الخليوي | Alkhlaiwi
+~العمر | Alomar
+~السلطان | Alsultan
+~الفرج | Alfaraj
+~السيف | Alsaif
+~السديس | Alsudais
+~اللحيدان | Alluhaidan
+~الهذلول | Alhathloul
+~الخميس | Alkhamis
+~الدبيان | Aldubayan
+~الروقي | Alruqi Alrougi
+~الصقعبي | 
+~الضبعان | Aldabaan
+~العسكر | Alaskar
+~العليان | Alolayan
+~العمير | Alomair
+~الغنام | Alghannam
+~المفرج | Almufarrij
+~النملة | Alnamlah
+~الهزاع | Alhazza
+الزايدي | Alzaidy
+الحميدي | Alhumaidi Humaidi
+المقاطي | Almuqati
+الظفيري | Aldhafiri Dhafiri
+المهيني | Almuhaini
+الحويطي | Alhuwaiti Huwaiti
+الدهاس | Aldahas
+~الحناوي | Hennawy
+~الشرقاوي | Sharkawy Elsharkawy
+~الطنطاوي | Tantawy
+~البحيري | Beheiry
+~الشاذلي | Shazly
 
 [western-first]
+هوب | ~Hope
 جون | John ~Jon
 جيمس | James
 روبرت | Robert ~Rob
@@ -1297,7 +1469,7 @@
 دييا | Divya Deepa
 كيران | Kiran
 فيكرام | Vikram
-~عمران | Imran
+~عمران | Imran Omran
 ~شهيد | ~Shahid
 ~نديم | Nadeem
 بلال | Bilal
@@ -1380,7 +1552,7 @@
 | Dominic
 دونالد | Donald
 | Douglas
-| Duncan
+دنكان | Duncan
 | Dwight
 | Edgar
 | Edmund
@@ -1396,7 +1568,7 @@
 | Fred
 | Frederick
 | Gavin
-| Gerald
+جيرالد | Gerald
 | Gerard
 | Gilbert
 | Glenn
@@ -1472,7 +1644,7 @@
 | Wayne
 | Wesley
 | Xavier
-| Zachary
+زكاري | Zachary
 أبيغيل | Abigail
 | Agnes
 ألكسندرا | Alexandra
@@ -1487,7 +1659,7 @@
 | Audrey
 آفا | Ava
 بياتريس | Beatrice
-| Bethany
+بيثاني | Bethany
 | Betty
 | Beverly
 | Bianca
@@ -1502,7 +1674,7 @@
 | Carrie
 | Cassandra
 | Cecilia
-| Celine
+~سيلين | Celine
 | Chelsea
 كلوي | Chloe
 سيندي | Cindy
@@ -1544,11 +1716,11 @@
 | Heather
 | Heidi
 | ~Holly
-| Imogen
+إيموجين | Imogen
 إنغريد | Ingrid
 إيرين | Irene
 | ~Iris
-| Isla
+إيلسا | Isla
 | ~Ivy
 جاكلين | Jacqueline
 جانيت | Janet
@@ -1557,9 +1729,9 @@
 | Jeanette
 | Jill
 جوان | Joan
-| Joanna
+~جوانا | Joanna
 | Joanne
-| Josephine
+جوزفين | Josephine
 | Judith
 | Judy
 | ~June
@@ -1588,11 +1760,11 @@
 ميا | Mia
 | Mildred
 | Miranda
-| Miriam
+ميريامو | Miriam
 | Molly
 مونيكا | Monica
 | Monique
-| Naomi
+ناعومي | Naomi
 نيكول | Nicole
 نينا | Nina
 | Norma
@@ -1639,9 +1811,9 @@
 زوي | Zoe
 | Aarav
 أبهيشيك | Abhishek
-| Aditya
+أديتيا | Aditya
 أجاي | Ajay
-| Akash
+أكاش | Akash
 | Akshay
 | Anand
 | Aniket
@@ -1656,21 +1828,21 @@
 آشا | Asha
 أشوك | Ashok
 | Ashwin
-| Bhavna
+بهافنا | Bhavna
 | Chandra
 | Chetan
 دينيش | Dinesh
-| Ganesh
-| Gaurav
+غانيش | Ganesh
+غاوراف | Gaurav
 | Geeta
 | Girish
-| Gopal
+غوبال | Gopal
 | Govind
-| Harish
+هاريش | Harish
 | Harpreet
 | Isha
 | Jaspreet
-| Jyoti
+جيوتي | Jyoti
 | Kamala
 كارتيك | Karthik
 | Kishore
@@ -1686,7 +1858,7 @@
 موكيش | Mukesh
 | Naresh
 نافين | Naveen
-| Nikhil
+~نيكيل | Nikhil
 نيشا | Nisha
 | Nitin
 | Pankaj
@@ -1700,7 +1872,7 @@
 راكيش | Rakesh
 | Ranjit
 ريخا | Rekha
-| Ritu
+ريتو | Ritu
 | Rohan
 روهيت | Rohit
 | Sachin
@@ -1711,24 +1883,24 @@
 | Satish
 | Shankar
 | Shilpa
-| Shreya
-| Shyam
-| Siddharth
+شريا | Shreya
+شيام | Shyam
+سيدهارث | Siddharth
 | Smita
-| Srinivas
+سرينيفاس | Srinivas
 | Subhash
-| Sudha
+سودها | Sudha
 | Sudhir
 | Sumit
 | Surya
 | Swati
 | Tejas
-| Uma
+أوما | Uma
 | Usha
 | Varun
 | Venkat
-| Vidya
-| Vikas
+فيديا | Vidya
+فيكاس | Vikas
 | Vinay
 فينود | Vinod
 | Vishal
@@ -1740,7 +1912,7 @@
 | Afzal
 | Aftab
 | Ahsan
-| Akhtar
+أختر | Akhtar
 | Altaf
 ~عارف | Arif
 | Arshad
@@ -1755,31 +1927,31 @@
 | ~Danish
 | Ejaz
 | Faheem
-| Faizan
+فيضان | Faizan
 فاروق | Farooq
 | Fazal
 | Habibur
 | Hafeez
-| Hammad
+حماد | Hammad
 | Haroon
-| Iftikhar
-| Ikram
-| Imtiaz
+~افتخار | Iftikhar
+~إكرام | Ikram
+~إمتياز ~امتياز | Imtiaz
 | Inam
 | Ishaq
 | Ishtiaq
-| Jahangir
+جهانغير | Jahangir
 جاويد | Javed
 جنيد | Junaid
 | Kabir
-| Kashif
-| Khurram
+~كاشف | Kashif
+~خرم | Khurram
 | Mahmudul
 | Majeed
 | Manzoor
 | Maqsood
 | Masood
-| Mizanur
+مزنور | Mizanur
 | Moin
 | Mubashir
 | Mudassar
@@ -1787,7 +1959,7 @@
 | Munawar
 | Muzaffar
 | Nasreen
-| Nazia
+~نازية | Nazia
 | Nazir
 | Noman
 | Parvez
@@ -1798,35 +1970,35 @@
 | Rashida
 | Raza
 | Rehana
-رضوان | Rizwan
-| Rubina
+رضوان | Rizwan Radwan Ridwan
+روبينا | Rubina
 | Sadia
 | Saima
-| Sajid
+~ساجد | Sajid
 | Samina
 | Saqib
 | Sarfraz
 | Shabana
 | Shafiq
-| Shahbaz
-| Shahzad
-| Shakeel
+شهباز | Shahbaz
+شهزاد | Shahzad
+شكيل | Shakeel
 | Shamim
 | Sharjeel
-| Shazia
+شازية | Shazia
 | Shehzad
 سهيل | Sohail
 طاهر | Tahir
-| Talha
+طلحة | Talha
 | Tauseef
 | Usman
 | Wajid
-| Waqar
+~وقار | Waqar
 | Wasim
 | Yasin
-| Zafar
+~ظفر | Zafar
 زاهد | Zahid
-| Zeeshan
+ذيشان | Zeeshan
 | Zia
 | Zulfiqar
 إيلين | Aileen
@@ -1842,22 +2014,22 @@
 | Cesar
 | ~Cherry
 | Cristy
-| Danilo
+دانيلو | Danilo
 | Danica
 | ~Darwin
 | Dindo
 | Editha
 | Eduardo
-| Efren
+إيفرين | Efren
 | Elmer
 إيمانويل | Emmanuel
-| Ernesto
+إرنستو | Ernesto
 | Erwin
 | Evangeline
 | Ferdinand
 | Gerardo
 | Glenda
-| Imelda
+إيملدا | Imelda
 | Jaime
 | Janine
 | Jasper
@@ -1877,7 +2049,7 @@
 | Luis
 | Luz
 | Manny
-| Marlon
+مارلون | Marlon
 | Marvin
 ماريبيل | Maribel
 | Marilou
@@ -1893,98 +2065,98 @@
 | Raul
 | Raymart
 | Regine
-| Reynaldo
+رينالدو | Reynaldo
 | Ricardo
 | Rico
 | Rizal
 | Roberto
-| Rodel
+رودل | Rodel
 | Rodolfo
 | Rogelio
 | Rolando
-| ~Romeo
-| Ronaldo
+روميو | ~Romeo
+رونالدو | Ronaldo
 | Ronnie
 | Rosario
 | Rowena
 | Ruel
 | Sheryl
-| Teodoro
+تيودورو | Teodoro
 | Virgilio
-| Wilfredo
-| Abebe
-| Abena
-| Adaeze
+ويلفريدو | Wilfredo
+أبيبي | Abebe
+أبينا | Abena
+أدايزي | Adaeze
 | Ade
 | Adebayo
 | Adwoa
-| Akosua
-| Amara
+أكوسوا | Akosua
+~أمارا | Amara
 | Ayodele
-| Babatunde
+باباتوندي | Babatunde
 | Bekele
-| Chika
+تشيكا | Chika
 | Chinedu
-| Chioma
-| Dawit
+تشيوما | Chioma
+داويت | Dawit
 | Desta
 | Efua
 | Ekene
-| Emeka
-| Esi
+إيميكا | Emeka
+إيسي | Esi
 | Femi
 | Folake
-| Getachew
-| Ifeoma
+غيتاتشو | Getachew
+إيفوما | Ifeoma
 | Ifeanyi
 | Kagiso
 | Kelechi
-| Kofi
+~كوفي | Kofi
 | Kwabena
-| Lerato
+ليراتو | Lerato
 | ~Mercy
 | Mulugeta
-| Mwangi
-| Naledi
-| Ngozi
-| Nkechi
+موانغي | Mwangi
+نالدي | Naledi
+نغوزي | Ngozi
+نكيتشي | Nkechi
 | Nnamdi
-| Obinna
-| Olumide
+أوبينا | Obinna
+أولومايد | Olumide
 | Oluwaseun
-| Otieno
-| Sipho
-| Tadesse
-| Temitope
-| Tendai
-| Tesfaye
-| Thabo
+أوتينو | Otieno
+سيفو | Sipho
+تاديسي | Tadesse
+تيميتوبي | Temitope
+تينداي | Tendai
+تسفاي | Tesfaye
+ثابو | Thabo
 | Thandiwe
-| Tigist
-| Tunde
-| Uche
-| Wanjiru
+تيغيست | Tigist
+تونديه | Tunde
+أوتشي | Uche
+وانجيرو | Wanjiru
 | Yaw
 | Zanele
 | Zola
-| Agnieszka
+أغنيشكا | Agnieszka
 | Aleksandra
 | Andrei
 | Andrzej
 | Anton
-| Astrid
-| Bjorn
+أستريد | Astrid
+بيورن | Bjorn
 | Bogdan
 | Boris
 | Dagmar
 | Dimitar
 | Ekaterina
-| Elif
-| Emre
+إليف | ~Elif
+ | Emre
 | Fatih
 | Freya
 | Gustav
-| Hakan
+هاكان | Hakan
 | Helga
 إيغور | Igor
 إيرينا | Irina
@@ -1994,18 +2166,18 @@
 | Johan
 | Johann
 | Jurgen
-| Katarzyna
+كاتارزينا | Katarzyna
 | Katya
-| Lars
+لارس | Lars
 | Luiza
 | Magda
 | Maja
 | Marek
 | Marta
 | Matteo
-| Mikhail
+ميخائيل | Mikhail
 | ~Milan
-| Milos
+ميلوش | Milos
 | Nadja
 ناتاليا | Natalia
 | Nikolai
@@ -2013,19 +2185,19 @@
 | Oksana
 | Olena
 | Paolo
-| Pavel
+بافل | Pavel
 | Petra
-| Piotr
+بيوتر | Piotr
 | Radoslav
 | ~Roman
 | Selin
 سيرغي | Sergei
 | Sergey
-| Sven
-| Svetlana
+سفين | Sven
+سفيتلانا | Svetlana
 | Tatiana
 | Thiago
-| Tomasz
+توماش | Tomasz
 | Ugur
 | Viktor
 فلاديمير | Vladimir
@@ -2035,25 +2207,25 @@
 | Zeynep
 | Akira
 | Aiko
-| Chiara
+كيارا | Chiara
 | Daisuke
 | Eun
-| Haruka
+هاروكا | Haruka
 | Haruki
-| Jing
+~جينغ | Jing
 | Jiho
 | Keiko
 | Kaito
 | Mei
-| Minh
+مينه | Minh
 | Naoki
-| Phuong
-| ~Sakura
-| Satoshi
+~فونغ | Phuong
+ساكورا | ~Sakura
+ساتوشي | Satoshi
 | Seung
 | Soo
 | Takashi
-| Takeshi
+تاكيشي | Takeshi
 | Thanh
 | Tomoko
 | Xiao
@@ -2070,16 +2242,16 @@
 | Idil
 | Ifrah
 | Nimco
-| Hawa
+~حواء | Hawa
 | Chidinma
-| Chukwuemeka Chukwudi
-| Damilola Oluwadamilola
+تشوكوديبيلو | Chukwuemeka Chukwudi
+أولوادامي | Damilola Oluwadamilola
 | Segun
 | Seun
 | Tobi
-| Yetunde
+ييتوندي | Yetunde
 | Aminu
-| Abubakar Abubakr
+أبوبكر | Abubakar Abubakr
 | Danjuma
 | Hauwa
 | Kabiru
@@ -2087,24 +2259,24 @@
 | Adamu
 | Wambui
 | Achieng
-| Akinyi
+أكينيي | Akinyi
 | Muthoni
 | Nyambura
-| Njeri
+نجيري | Njeri
 | Kipchoge
-| Selam
+سيلام | Selam
 | Hirut
-| Meseret
-| Almaz
+ميسيريت | Meseret
+ألماز | Almaz
 | Solomon
-| Yohannes
+يوهانس | Yohannes
 | Themba
 | Nomsa
-| Lindiwe
-| Bongani
+لينديوي | Lindiwe
+بونغاني | Bongani
 | Sibusiso
 | Mandla
-| Nomvula
+نومفوندو | Nomvula
 | Ayanda
 | Siyabonga
 | Kwesi
@@ -2118,11 +2290,11 @@
 | Nasrin
 | Farhad
 | Behnam
-| Bahram
+بهرام | Bahram
 | Babak
-| Kaveh
+كاوه | Kaveh
 | Arash
-| Darius Dariush
+داريوش | Darius Dariush
 | Cyrus Kourosh
 | Nima
 | Omid
@@ -2134,7 +2306,7 @@
 | Amirhossein
 | Golnaz
 | Niloofar Niloufar
-| Shabnam
+شبنم | Shabnam
 | Mahsa
 | Azadeh
 | Masoumeh
@@ -2143,7 +2315,7 @@
 | Hüseyin Huseyin
 | Ömer
 | Kemal
-| Burak
+بوراك | Burak
 | Ebru
 | Esra
 | Hatice
@@ -2153,9 +2325,9 @@
 | Sibel
 | Tuğba Tugba
 | Yasemin
-| Serkan
+سيركان | Serkan
 | Onur
-| Orhan
+أورهان | Orhan
 | Kerem
 | Baris
 | Gökhan Gokhan
@@ -2173,12 +2345,12 @@
 | Anusha
 | Archana
 | Arun
-| Balaji
+بالاجي | Balaji
 | Bharat Bharath
 | Bhaskar
 | Bhuvana
 | Chitra
-| Deepika
+ديبيكا | Deepika
 | Devika
 | Dhruv
 | Dilip
@@ -2201,21 +2373,21 @@
 | Mahendra
 | Manjula
 | Megha
-| Mithun
+ميثون | Mithun
 | Mohit
 | Murali
-| Murugan
-| Nandini
-| Narayan Narayanan
+موروغان | Murugan
+ناندني | Nandini
+ناراين | Narayan Narayanan
 | Navya
 | Nirmala
 | Padma
 | Pallavi
 | Pavithra
-| Pranav
-| Praveen
+براناف | Pranav
+برافين | Praveen
 | Priyanka
-| Radha Radhika
+راديكا | Radha Radhika
 | Raghav
 | Raghu
 | Rajeev Rajiv
@@ -2226,12 +2398,12 @@
 | Rashmi
 | Ritika
 | Roshni
-| Sahil
+ساهيل | Sahil
 | Sandhya
 | Sanjana
 | Saravanan
 | Selvam
-| Senthil
+سينثيل | Senthil
 | Shalini
 | Shantanu
 | Shekhar
@@ -2239,28 +2411,28 @@
 | Shruti Shruthi
 | Simran
 | Sindhu
-| Sridhar
+سريدهار | Sridhar
 | Sujatha Sujata
 | Suman
 | Supriya
 | Suraj
 | Surendra
 | Sushma
-| Tanvi
+تانفي | Tanvi
 | Trisha
 | Vaishnavi
 | Vandana
 | Veena
 | Vidhya
 | Vimal
-| Yamini
-| Yash
+ياميني | Yamini
+ياش | Yash
 | Jitendra
 | Devendra
 | Dharmendra
 | Hemant
 | Rajnish
-| Anwarul
+~انوار | Anwarul
 | Arifa
 | Ayaz
 | Fariha
@@ -2270,7 +2442,7 @@
 | Humaira
 | Hira
 | Iqra
-| Kamran
+كمران كامران | Kamran
 | Laiba
 | Mahnoor
 | Mahbub Mahbubur
@@ -2288,20 +2460,20 @@
 | Sanaullah
 | Shafqat
 | Shahida
-| Shahnaz
+شهناز | Shahnaz
 | Shamsul
-| Shumaila
+شمائلة | Shumaila
 | Sumaira
 | Taimur
 | Urooj
-| Uzma
+~عظمى | Uzma
 | Younus
 | Zakir
 | Zohaib
 | Tasnia
 | Kamrul
 | Monir
-| Nurul
+نورول | Nurul
 | Jahid
 | Jahanara
 | Delwar
@@ -2319,13 +2491,13 @@
 | Jocelyn
 | Rosemarie
 | Nenita
-| Corazon
+كورازون | Corazon
 | Jennylyn
 | Jonalyn
 | Arnold
 | Jeric
 | Jhon
-| Edgardo
+إدغاردو | Edgardo
 | Edwin
 | Reggie
 | Renato
@@ -2336,13 +2508,13 @@
 | Bernadette
 | Leilani
 | Mariel
-| Nathaniel
+ناثانيال | Nathaniel
 | Vilma
 | Jhoanna
 | Rizza
 | Aldrin
 | Jomel
-| Xiaoming
+شياو | Xiaoming
 | Xiaoli
 | Meiling
 | Minji
@@ -2357,22 +2529,22 @@
 | Yusuke
 | Masako
 | Sachiko
-| Akiko
+أكيكو | Akiko
 | Noriko
 | Haruto
-| Linh
-| Siti
-| Agus
+~لينه | Linh
+~سيتي | Siti
+~أغوس | Agus
 | Hafiz
 | Farhana
 | Syafiq
 | Azlan
 | Aisyah
 | Nurhaliza
-| Budi
-| Dewi
-| Putri
-| Jihoon
+~بودي | Budi
+~ديوي | Dewi
+بوتري | Putri
+جيهون | Jihoon
 | Yuna
 | Billy
 | ~Bob
@@ -2384,7 +2556,7 @@
 | Derrick
 | Dustin
 | Evan
-| Gareth
+غاريث | Gareth
 | Garrett
 | Geoff
 | Greta
@@ -2446,33 +2618,33 @@
 | Benedict
 | Clement
 | Cedric
-| Declan
+ديكلان | Declan
 | Finn
 | Gwyneth
-| Harriet
+هارييت | Harriet
 | Hazel
 | Isabelle
 | Jonas
 | Killian
 | Marcin
-| Niamh
+نيامه | Niamh
 | Oisin
-| Padraig
-| Rhys
+بادريغ | Padraig
+~ريس | Rhys
 | Saoirse
-| Siobhan
+شيفون | Siobhan
 | Tobias
 | Yvette
 | Mateo
 | Diego
-| Alejandro
+أليخاندرو | Alejandro
 | Valentina
 | Ximena
-| Joaquin
+خواكين | Joaquin
 | Esteban
 | Imane
 | Fadumo
-| Thulani
+ثولاني | Thulani
 | Hevin
 | Selamawit
 | Sathish Satheesh
@@ -2503,26 +2675,264 @@
 ~نيك |
 ~توم |
 ~جاك |
-| Rosalind
+روزاليند | Rosalind
 | Beatrix
-| Philippa
+فيليبا | Philippa
 | Cordelia
 | Eoin
 | Cillian
 | Henrik
 | Annika
-| Hyun
+هيون | Hyun
 | Thuy
+تشياماكا شياماكا | Chiamaka
+تشيدي |
+إيكينا | Ikenna
+أولوواسيون |
+فونميلايو | Funmi
+أديولا | Adeola
+كوبينا | Kobina
+~كوكو | Kweku
+| ~Ama
+أفوا | Afua
+| ~Yaa
+واثيرا | Wathira
+مواي | Mwai
+أتينو | Atieno
+أدهيامبو | Adhiambo
+تشيبيت | Chebet
+كيبروتو | Kiprotich Kiprop
+ثاندي | Thandi
+روتندو | Rutendo
+تافادزوا | Tafadzwa
+~أليم | Alemayehu
+هيوت | Hiwot
+ميكديس | Mekdes
+بيثلهم | ~Bethlehem
+~سابا |
+جينيث | Jenneth Jennelyn
+روزالي |
+جيراالدين |
+| Marivic
+~ميلاني | Melanie
+~ليزل | Liezel
+جونالين |
+| Annalyn
+شيرلين | Sherlyn Cherlyn
+~رومل |
+~جونجون | Jayson
+كارثيك |
+~فارون |
+ديفيا |
+| Kavitha
+شويتا | Shweta
+ميناكشي | Meenakshi
+نيميشا | Nimisha
+| Ruwan
+نوان | Nuwan
+تشامارا | Chamara
+ديلاني | Dilani
+نيلوفر | Nilufar
+بيبك | Bibek
+بيشنو | Bishnu
+سوديب | Sudip
+~رام |
+~سيتا | ~Sita
+| ~Hari
+بينود | Binod
+ديبندرا | Dipendra
+~لينغ |
+ترانغ | Trang
+~هونغ | Huong
+~توان | ~Tuan
+ويدودو | Widodo
+سوهارتو |
+إيكا | ~Eka
+نورحياتي | Nurhayati
+رحمواتي | Rahmawati
+~سري | ~Sri
+واهيو | Wahyu
+| Nataliya
+تاتيانا | Tatyana
+ديمتري |
+كشيشتوف | Krzysztof
+~يان |
+دراغان | Dragan
+يلينا | Jelena
+زوران | Zoran
+فرانشيسكا | Francesca
+أليساندرو | Alessandro
+خيمينا | Jimena
+غوادالوبي | ~Guadalupe
+روسيو | Rocio
+لوسيا |
+غييرمو | Guillermo
+إنريكي | Enrique
+خوليو | Julio
+| Beatriz
+أورييل | Aurelie
+أميلي | Amelie
+ماتيلد | Mathilde
+تيبو | Thibault
+غيوم | Guillaume
+إيتيان | Etienne
+ماتيو | Mathieu
+سيغريد | Sigrid
+| Aoife
+| Ciaran Kieran
+إيوان | Ewan Euan
+ألاسدير | Alasdair
+هاميش | Hamish
+كاريس | Carys
+سيوان | Sioned
+~بنتو | Bintou Binta
+فاتو | Fatou
+أميناتا | Aminata
+عائشاتو | Aissatou
+مريامة | Mariama
+خادياتو | Khadijatou
+بوكولا | Bukola
+ييواندي | Yewande
+| Oyin Oyinkan
+أنسلم | Anselm
+ديميترا | Dimitra
+رانجيث | 
+إيشان | Ishaan Ishan
+هيمانث | Hemanth
+~شاشي | Shashi
+ديليب | Dileep
+إيشا | Ishita
+أنانيا | Ananya
+أديتي | Aditi
+نيدهي | Nidhi
+ريكا | 
+شيلا | Sheela
+شوبها | Shobha
+غيتا | Gita Geetha
+ريشمي | Reshmi
+سميثا | Smitha
+بيندو | Bindu
+شيبو | Shibu
+بيجو | Biju
+جوبي | Joby Jobin
+شاجي | Shaji
+أنوب | Anoop Anup
+سوجيث | Sujith Sujit
+أرجونا | 
+شانيكا | Shanika
+ثيلينا | Thilina
+كاسون | Kasun
+لاكمال | Lakmal
+ديلشان | Dilshan
+نادون | Nadun
+إيروم | Irum Erum
+جانت | Jannat
+موحسينا | Mohsina
+شريفول | Shariful
+عزيزول | Azizul
+أمينول | Aminul
+~روبيل | Rubel
+سوهيل | Sohel
+بابلو | Bablu
+ألامغير | Alamgir
+ماريكار | 
+ | Rowenna
+لوزفيميندا | Luzviminda
+فلوردليزا | Flordeliza
+ميلاغروس | Milagros
+كونسويلو | Consuelo
+بينينو | Benigno
+كريسانتو | Crisanto
+رينانتي | Renante
+جوفانيه | Jovanie
+جويسلين | Joselyn
+~نيوت | Niko
+تشيبو | Chipo
+فاراي | Farai
+كودزاي | Kudzai
+نياشا | Nyasha
+تاكودزوا | Takudzwa
+تشيلوبا | Chileshe
+مولينغا | Mulenga
+بواليا | Bwalya
+نيوتا | ~Neema
+جوما | Juma
+~باراكا | ~Baraka
+زاوادي | Zawadi
+فوراها | Furaha
+أيانا | Ayana
+زنيبي | Zenebe
+سيساي | Sisay
+فيكادو | Fikadu
+يوناس | Yonas
+ماهليت | Mahlet
+سيناييت | Senait
+~كبرا | Kibra
+غبرييل | Gabriele
+~تكلي | Tekle
+~فيوري | ~Fiori
+أوزان | Ozan
+محمت | 
+فاطما | 
+أوموت | Umut
+ | ~Can
+| Alireza
+~بارفين | Parvin
+نسترن | Nastaran
+ديارا | Diarra
+| ~Cheikh
+ماكيبا | Makeba
+ميجين | Mijin
+مينجون | Minjun
+سويون | Soyeon Seoyeon
+شياويي | Xiaoyi
+هاويو | Haoyu
+يوتونغ | Yutong
+ | ~Lan
+ثاو | Thao
+~دونغ | ~Dung
+~خوا | Khoa
+ | ~Anh
+سومتشاي | Somchai
+~نونغ | ~Nong
+~أيي | ~Aye
+~زاو | Zaw
+| Margarete
+غريتشن | Gretchen
+فيليسيتي | Felicity
+تابيثا | Tabitha
+كليمنتين | Clementine
+ويلهلمينا | Wilhelmina
+كونستانس | ~Constance
+بارنابي | Barnaby
+| Rupert
+ألجيرنون | Algernon
+كورنيليوس | Cornelius
+سيباستيان | Sebastian
+دومينيك | Dominik
+ليوبولد | Leopold
+ماغنوس | Magnus
+ثيودور | Theo
+تريستان | Tristan
+~كولين | 
+فيرغوس | Fergus
+موراغ | Morag
+كيرستي | Kirsty
+مايريد | Mairead
+أورلا | Orla
+داراغ | Darragh
+كونور | Conor
+رونان | Ronan
 
 [western-family]
-تراوري |
-ديالو |
-كوليبالي |
+تراوري | 
+ديالو | 
+كوليبالي | Coulibaly
 كيتا |
 سيسيه |
 ~توري |
-ندياي |
-ديوب |
+ندياي | Ndiaye
+ديوب | 
 ~كونتي |
 كمارا |
 ~باري |
@@ -2638,7 +3048,7 @@
 توريس | Torres
 ~تان |
 نغوين | Nguyen
-تران |
+تران | 
 كيم | ~Kim
 ~لي | ~Lee
 ~بارك | ~Park
@@ -2662,68 +3072,68 @@
 ~صديقي | Siddiqui
 | Siddique
 | Mirza
-| Malhotra
-| Mehta
-| Shah
-| Joshi
-| Desai
+ملهوترا | Malhotra
+ميهتا | Mehta
+~شاه | Shah
+جوشي | Joshi
+ديساي | Desai
 | Agarwal
 | Aggarwal
-| Banerjee
-| Mukherjee
-| Chatterjee
+بانيرجي | Banerjee
+موخرجي | Mukherjee
+تشاترجي | Chatterjee
 | Chatterji
-| Dutta
-| Ghosh
+~دوتا | Dutta
+غوش | Ghosh
 | Bose
-| Rao
-| Naidu
-| Pillai
+~راو | Rao
+نايدو | Naidu
+بيلاي | Pillai
 | Kapoor
 | Kapur
-| Khanna
-| Chopra
+خانا | Khanna
+تشوبرا | Chopra
 | Bhatia
-| Saxena
-| Srivastava
-| Tiwari
-| Mishra
-| Pandey
-| Trivedi
-| Verma
+ساكسينا | Saxena
+سريفاستافا | Srivastava
+تيواري | Tiwari
+ميشرا | Mishra
+باندي | Pandey
+ترافيدي | Trivedi
+فيرما | Verma
 | Varma
 | Yadav
 | Chauhan
-| Thakur
+ثاكور | Thakur
 | Rathore
 | Jain
-| Kulkarni
-| Deshmukh
-| Deshpande
+كولكارني | Kulkarni
+ديشموخ | Deshmukh
+ديشباندي | Deshpande
 | Jadhav
 | Pawar
-| Shetty
-| Hegde
+شيتي | Shetty
+هيغدي | Hegde
 | Kamath
 | Bhat
 | Subramanian
-| Venkataraman
-| Venkatesh
-| Krishnan
+فينكاتارامان | Venkataraman
+فينكاتيش | Venkatesh
+كريشنان | Krishnan
 | Krishnamurthy
 | Ramanathan
 | Raman
 | Rajan
-| Nambiar
-| Varghese
-| Kurian
-| Thapa
-| Gurung
-| Tamang
-| Shrestha
-| Adhikari
+نامبيار | Nambiar
+فارغيز | Varghese
+~كوريان | Kurian
+ثابا | Thapa
+غورونغ | Gurung
+تامانغ | Tamang
+شريسثا | Shrestha
+أديكاري | Adhikari
 | Bhattarai
-| Magar
+ماغار | Magar
 | Alam
 | Baig
 | Bajwa
@@ -2731,20 +3141,20 @@
 | Chaudhary
 | Chaudhari
 | Farooqi
-| Gill
+~غيل | Gill
 | Hashmi
 | Hussaini
 | Janjua
 | Javaid
-| Kazmi
+كاظمي | Kazmi
 | Kiani
 | Lodhi
 | Memon
 | Mughal
-| Naqvi
+نقوي | Naqvi
 | Niazi
-| Rajput
-| Rizvi
+راجبوت | Rajput
+رضوي | Rizvi
 | Sarwar
 | Shafi
 | Uddin
@@ -2753,18 +3163,18 @@
 | Miah
 | Sarkar
 | Sarker
-| Mondal
+موندال | Mondal
 | Talukder
-| Biswas
+بيسواس | Biswas
 | Akter
-| Begum
-| Khatun
+~بيغم | Begum
+~خاتون | Khatun
 | Sultana
 | Abad
 | Aguilar
 | Alcantara
 | Alonzo
-| Alvarez
+ألفاريز | Alvarez
 | Andrade
 | Arellano
 | ~Austria
@@ -2773,7 +3183,7 @@
 | Bernardo
 | Bondoc
 | Buenaventura
-| Cabrera
+كابريرا | Cabrera
 | Calderon
 | Concepcion
 | Cordero
@@ -2781,60 +3191,60 @@
 | Cortez
 | Guzman
 | Delgado
-| Diaz
-| Domingo
+دياز | Diaz
+~دومينغو | ~Domingo
 | Enriquez
 | Espinosa
 | Estrada
-| Evangelista
-| Flores
-| Gutierrez
+إيفانجليستا | Evangelista
+فلوريس | Flores
+غوتيريز | Gutierrez
 | Ignacio
 | Javier
-| Jimenez
-| Lacson
-| Legaspi
+خيمينيز | Jimenez
+لاكسون | Lacson
+ليغاسبي | Legaspi
 | Lim
-| Lorenzo
+لورنزو | Lorenzo
 | Lozano
 | ~Luna
-| Macaraeg
-| Magno
+ماكاراغ | Macaraeg
+ماغنو | Magno
 | Malonzo
-| Manalo
+ماناسا | Manalo
 | Mangubat
 | Marquez
 | ~Medina
 | Mercado
 | Molina
-| Morales
-| Navarro
-| Ocampo
+موراليس | Morales
+~نافارو | Navarro
+أوكامبو | Ocampo
 | Ortega
-| Ortiz
+أورتيز | Ortiz
 | Pacheco
 | Padilla
-| Pangilinan
-| Pascual
+بانغيلينان | Pangilinan
+باسكوال | Pascual
 | Peralta
-| Perez
+بيريز | Perez
 | Pineda
 | Quiambao
-| Ramirez
+راميريز | Ramirez
 | Rivera
 | Robles
 | Romero
 | Rosales
 | Salazar
-| ~Salvador
+~سالفادور | ~Salvador
 | Samson
-| ~Santiago
+سانتياغو | ~Santiago
 | Sarmiento
-| Soriano
+سوريانو | Soriano
 | Suarez
-| Tolentino
+تولينتينو | Tolentino
 | Valdez
-| Valencia
+فالنسيا | ~Valencia
 | Vargas
 | Vasquez
 | Velasco
@@ -2867,9 +3277,9 @@
 | Buchanan
 | Burke
 | Burns
-| Burton
+بيرتون | Burton
 | Butler
-| Byrne
+~بيرن | Byrne
 | Caldwell
 | Carlson
 | Carpenter
@@ -2883,15 +3293,15 @@
 | Coleman
 | Connolly
 | Cole
-| Crawford
-| Cunningham
+كروفورد | Crawford
+كانينغهام | Cunningham
 | Curry
 | Dalton
 | Daniels
 | Dawson
 | Dean
 | Dixon
-| Donovan
+دونوفان | Donovan
 | Doyle
 | Drake
 | Duffy
@@ -2915,7 +3325,7 @@
 | Freeman
 | Frost
 | Fuller
-| Gallagher
+غالاغر | Gallagher
 | Gardner
 | Garner
 | Gibbs
@@ -2955,10 +3365,10 @@
 | Hudson
 | Hunt
 | ~Hunter
-| Hutchinson
+هاتشينسون | Hutchinson
 | Jacobs
 | Jenkins
-| Jennings
+جيننغز | Jennings
 | Jensen
 | Keller
 | Kennedy
@@ -2975,9 +3385,9 @@
 | Lowe
 | Lynch
 | Lyons
-| MacDonald
+ماكدونالد | MacDonald
 | McDonald
-| McCarthy
+ماكارثي | McCarthy
 | McCoy
 | McKenzie
 | McLean
@@ -2992,7 +3402,7 @@
 | Mcgregor
 | Meyer
 | Mills
-| Montgomery
+مونتغمري | Montgomery
 | Moran
 | Morgan
 | Mullen
@@ -3007,7 +3417,7 @@
 | Oakley
 | Olsen
 | Olson
-| Osborne
+أوزبورن | Osborne
 | Owens
 | ~Page
 | Palmer
@@ -3048,7 +3458,7 @@
 | ~Short
 | Simmons
 | Simpson
-| Sinclair
+سينكلير | Sinclair
 | Snyder
 | Steele
 | Stephens
@@ -3062,10 +3472,10 @@
 | Tate
 | Townsend
 | Tucker
-| Underwood
-| Vaughan
+أندروود | Underwood
+فاوغن | Vaughan
 | Wade
-| Wagner
+واغنر | Wagner
 | Wallace
 | Walsh
 | Walters
@@ -3082,7 +3492,7 @@
 | ~West
 | Wheeler
 | Whitaker
-| Whitehead
+وايتهيد | Whitehead
 | Whitfield
 | Whitmore
 | Wilkinson
@@ -3091,42 +3501,42 @@
 | Wolfe
 | Woodward
 | Yates
-| Adeyemi
-| Afolabi
+أدييمي | Adeyemi
+أفولابي | Afolabi
 | Agyeman
-| Appiah
-| Asante
-| Balogun
-| Boateng
+أبياه | Appiah
+أسانتي | Asante
+بالوغون | Balogun
+بواتينغ | Boateng
 | Danso
 | Diallo
 | Diop
 | Gebre
-| Haile
-| Kamau
-| Kariuki
-| Kimani
+هايلي | Haile
+كاماو | Kamau
+كاريوكي | Kariuki
+كيماني | Kimani
 | Mbeki
 | Mokoena
-| Moyo
-| Mutua
+مويو | Moyo
+موتوا | Mutua
 | Ncube
-| Ndlovu
-| Nkosi
-| Nwosu
+ندلوفو | Ndlovu
+نكوسي | Nkosi
+نووسو | Nwosu
 | Oduya
 | Okeke
-| Oladipo
+أولاديبو | Oladipo
 | Omondi
 | Onyango
 | Osei
-| Owusu
+أوسو | Owusu
 | Oyelaran
 | Sesay
 | Toure
 | Traore
-| Wanjiku
-| Zulu
+وانجيكو | Wanjiku
+~زولو | Zulu
 | Andersson
 | Bauer
 | Becker
@@ -3134,7 +3544,7 @@
 | Brandt
 | Dahl
 | Eriksson
-| Esposito
+إسبوزيتو | Esposito
 | Fontana
 | Gomes
 | Gustafsson
@@ -3152,11 +3562,11 @@
 | Laurent
 | Lefebvre
 | Leroy
-| Lindberg
+لندبرغ | Lindberg
 | Lombardi
 | Martins
 | Mazur
-| Moreau
+مورو | Moreau
 | Moretti
 | Morozov
 | Neumann
@@ -3167,7 +3577,7 @@
 | Papadopoulos
 | Popov
 | Ribeiro
-| Ricci
+ريتشي | Ricci
 | Richter
 | Romano
 | Schäfer
@@ -3180,13 +3590,13 @@
 | Weiss
 | Wolf
 | Zimmermann
-| Demir
-| Kaya
-| Ozturk
+ديمير | Demir
+~كايا | Kaya
+أوزتورك | Ozturk
 | Şahin
 | Sahin
 | Yildiz
-| Aydin
+أيدين | Aydin
 | Choi
 | Chung
 | Chan
@@ -3205,7 +3615,7 @@
 | Kang
 | Kato
 | Kimura
-| Kobayashi
+كوباياشي | Kobayashi
 | Lai
 | Lam
 | Lau
@@ -3214,9 +3624,9 @@
 | Luo
 | Matsumoto
 | Mori
-| Nakamura
+ناكامورا | Nakamura
 | Ogawa
-| Pham
+~فام | Pham
 | Phan
 | Saito
 | Sasaki
@@ -3232,36 +3642,36 @@
 | Yang
 | Yoon
 | Yoshida
-| Zhao
+تشاو | Zhao
 | Zheng
-| Zhou
+تشو | Zhou
 | Zhu
 | Warsame
 | Duale
 | Hersi
 | Samatar
-| Eze
+إيزي | Eze
 | Adeleke
 | Adesina
-| Ogunleye
+أوغونليي | Ogunleye
 | Okoro
 | Nwachukwu
 | Achebe
 | Abiola
 | Olawale
-| Njoroge
+نجوروغي | Njoroge
 | Cheruiyot
-| Odhiambo
-| Ochieng
+أودينغا | Odhiambo
+أوتشينغ | Ochieng
 | Alemu
 | Hailu
-| Girma
+جيرما | Girma
 | Mekonnen
-| Kebede
+كيبيدي | Kebede
 | Assefa
 | Berhane
-| Dlamini
-| Khumalo
+دلاميني | Dlamini
+خومالو | Khumalo
 | Mthembu
 | Sithole
 | Nyong
@@ -3275,12 +3685,12 @@
 | Ghasemi
 | Hashemi
 | Tehrani
-| Shirazi
+شيرازي | Shirazi
 | Farahani
 | Yılmaz
 | Çelik Celik
 | Yıldırım Yildirim
-| Arslan Aslan
+ارسلان أرسلان | Arslan Aslan
 | Doğan Dogan
 | Kılıç Kilic
 | Çetin Cetin
@@ -3290,7 +3700,7 @@
 | Korkmaz
 | Aksoy
 | Awan
-| Bhatti
+بهتي | Bhatti
 | Cheema
 | Gilani
 | Gondal
@@ -3303,7 +3713,7 @@
 | Yousafzai
 | Acharya
 | Ahuja
-| Arora
+أرورا | Arora
 | Bajaj
 | Balakrishnan
 | Bhardwaj
@@ -3315,14 +3725,14 @@
 | Dwivedi
 | Garg
 | Goel
-| Gowda
+غوودا | Gowda
 | Iyengar
 | Jha
 | Kaur
 | Khatri
-| Kutty
+كوتي | Kutty
 | Mahajan
-| Majumdar
+موزومدار | Majumdar
 | Mathur
 | Mittal
 | Mohanty
@@ -3334,31 +3744,31 @@
 | Raghavan
 | Raghunathan
 | Ramachandran
-| Ramaswamy
+راماسوامي | Ramaswamy
 | Rastogi
 | Ravindran
 | Rawat
 | Sarma
-| Sethi
+سيثي | Sethi
 | Shukla
 | Sinha
-| Sundaram
+سوندارام | Sundaram
 | Tandon
 | Tripathi
 | Unnikrishnan
 | Upadhyay
 | Venkatesan
 | Wadhwa
-| Karki
-| Khadka
-| Basnet
+كاركي | Karki
+خادكا | Khadka
+باسنت | Basnet
 | Poudel
 | Regmi
 | Dahal
-| Sherpa
-| Jayawardena
-| Wickramasinghe
-| Bandara
+شيربا | Sherpa
+جاياواردينا | Jayawardena
+ويكراماسينغي | Wickramasinghe
+بانديرا | Bandara
 | Dissanayake
 | Gunawardena
 | Senanayake
@@ -3374,7 +3784,7 @@
 | Cayabyab
 | Clemente
 | Dalisay
-| Dimaculangan
+ديماكولانغان | Dimaculangan
 | Espiritu
 | Esguerra
 | Galang
@@ -3404,7 +3814,7 @@
 | Villaluz
 | Zulueta
 | Takahashi
-| Watanabe
+واتانابي | Watanabe
 | Kondo
 | Fujimoto
 | Nishimura
@@ -3504,9 +3914,9 @@
 | Livingston
 | Lovell
 | Mccormick
-| McGrath
+ماكغراث | McGrath
 | McGuire
-| McIntyre
+ماكينتاير | McIntyre
 | McKay
 | McKinney
 | McLaughlin
@@ -3533,7 +3943,7 @@
 | Robson
 | Rosenberg
 | Rowland
-| Russo
+روسو | Russo
 | Rutherford
 | Sawyer
 | Schaefer
@@ -3549,7 +3959,7 @@
 | Stokes
 | Sykes
 | Tanner
-| Thornton
+ثورنتون | Thornton
 | Vance
 | Wallis
 | Walton
@@ -3560,10 +3970,139 @@
 | Winslow
 | Wyatt
 | Zimmerman
-| Benali
+بنعلي | Benali
 أوزدمير |
 أوكونكو |
 شودري |
 ~نير |
 ~دمير |
 ~أنصاري |
+نوانكو | Nwankwo
+~أوبي | ~Obi
+أكينوولي | Akinwale
+أديكونلي | Adekunle
+منساه |
+أغييمانغ | Agyemang
+أمواه | Amoah
+موسيوكا | Musyoka
+كيبيت | Kibet
+رونو | ~Rono
+مخيزي | Mkhize
+بهاتاشاريا | Bhattacharjee
+سينغوبتا | Sengupta
+داسغوبتا | Dasgupta
+أغاروال |
+ثوماس |
+تشاكو | Chacko
+إييار |
+سوبرامانيان | Subramaniam
+بهاندري | Bhandari
+بودل | Paudel
+| Siddiqi
+~جعفري | Jafri
+~بوت |
+خٹك | Khattak
+أفريدي | Afridi
+يوسفزي | Yusufzai
+~وزير |
+| Haque Huq
+سركار |
+ميندوزا |
+أغبايانى | Agbayani
+مالدونادو | Maldonado
+هيريرا | Herrera
+| Rodrigues
+فاسكيز | Vazquez
+كوفالسكي | Kowalska
+نوفاك |
+بيتروف |
+سوكولوف | Sokolova
+هورفات | Horvath
+يوفانوفيتش | Jovanovic
+بوبيسكو | Popescu
+| Muller
+لارسن | Larsson
+يوهانسون | Johansen
+أندرسن | Andersen
+نيلسن |
+لوفيفر | Lefevre
+غيرين | Guerin
+أوبراين |
+أونيل |
+ماكليود | MacLeod McLeod
+~ماكنزي | MacKenzie
+فيرغسون | Fergusson
+ميرفي |
+كاسيدي | Cassidy
+أشوورث | Ashworth
+هارغريفز | Hargreaves
+تشادويك | Chadwick
+إلينغتون | ~Ellington
+هوثورن | Hawthorn
+لوكهارت | Lockhart
+بيمبرتون | Pemberton
+ريدفيرن | Redfern
+ستانهوب | Stanhope
+ويندهام | Wyndham
+ييتس | Yeates
+غيبريماريام | Gebremariam
+تسيغاي | Tsegaye
+فيشنيفسكي | Wisniewski Wisniewska
+بيترسن | Pietersen
+أياينده | Ayinde
+أولاتونجي | Olatunji
+أديلاكون | Adelakun
+أوغوندي | Ogunde
+فاسولا | Fashola
+نجوكو | Njoku
+إيبي | Ibe
+أوزور | Ozoemena
+مامان | Maman
+~سيك | Seck
+ | ~Sow
+| 
+تشيبيتو | Chepkoech
+روتو | Ruto
+ونجالا | Wanjala Wafula
+بارازا | Baraza
+سيموالا | Simwala
+بانداء | ~Banda
+~فيري | Phiri
+تيمبو | Tembo
+كابور | 
+سيدهو | Sidhu
+غريوال | Grewal
+راثور | Rathod
+ثيروماليسامي | Thirumalai
+كانان | Kannan
+ناتاراجان | Natarajan
+غوناسيكيرا | Gunasekara
+راجاباكسا | Rajapaksa
+ويراسينغي | Weerasinghe
+~مالا | Malla
+رانا | 
+لاما | 
+ماسكينيو | Mascarenhas
+دالوز | Dalusung
+باكونغ | Bacani
+كاتاكوتان | Katigbak
+غيريرو | Guerrero
+سانشيز | Sanchez
+~كاسترو | 
+هوانغ | 
+وو | ~Wu
+فيتزجيرالد | 
+كالاهان | Callaghan
+دوهرتي | Doherty
+موريسون | 
+أليستر | 
+لانغفورد | Langford
+برادشو | Bradshaw
+~كندال | Kendall
+ليفينغستون | Livingstone
+نورثكوت | Northcote
+براتشيت | Pratchett
+كويغلي | Quigley
+رولينسون | Rawlinson
+تيمبلتون | Templeton
+ويتاكر | Whittaker

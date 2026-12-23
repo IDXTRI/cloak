@@ -95,6 +95,9 @@ def _initials(entries: list, t: str, hits: list[Hit]) -> list[Hit]:  # type: ign
     return found
 
 
+STARRED = {"phone": r"0?5", "iban": "SA", "secret": "KEY", "birthdate": "DATE", "plate": "PLATE", "ip": "IP", "host": "HOST", "username": "user", "national_id": "[12]", "card": "4"}
+
+
 # --- Codes ----------------------------------------------------------------------------------------------------------------
 def _code_hits(e, t: str):  # type: ignore[no-untyped-def]
     digits = SEP.join(str(e.number))
@@ -118,15 +121,23 @@ def _code_hits(e, t: str):  # type: ignore[no-untyped-def]
         front = rf"(?:PLATE{SEP})?"
     elif e.kind == "username":
         front = rf"(?:user{SEP})?"
+    elif e.kind in ("ip", "host"):
+        front = rf"(?:{e.kind}{SEP})?"
     elif e.kind == "address":
-        front, back = r"(?:شارع(?:\*\*\s+\*\*|\s+))?", r"(?:(?:\*\*\s+\*\*|\s+)(?:Street|St\b\.?))?"
+        front, back = r"(?:(?:(?:ال|(?<=ل)ل)?شارع|\b(?:Street|St\.))(?:\*\*\s+\*\*|\s+))?", r"(?:(?:\*\*\s+\*\*|\s+)(?:Street|Str?\b\.?|شارع(?!\s+[ء-يX])))?"
     for m in re.finditer(rf"(?<![^\W_اأإآبةتثجحخدذرزسشصضطظعغفقكلمنهويىئؤء])(?:{front})(?:{core}){back}", t, re.I):
         if len(re.sub(rf"[^{X[1:-1]}]", "", m.group())) < 4 and t[m.start()] in X:
             continue  # three X's and nothing in front could be anybody's error code
         start = m.start()
         while start < m.end() and t[start] in " *_-.":
             start += 1
-        yield Hit(start, m.end(), _written_like(e, m), e.kind)
+        real = _written_like(e, m)
+        if m.group().count("**") == 1 and t.startswith("**", m.end()) and not t.startswith("**", max(0, start - 2)):
+            real = "**" + real  # "SA**XXXX103**"
+        yield Hit(start, m.end(), real, e.kind)
+    if start_word := STARRED.get(e.kind):  # "05****101": some chatbots draw the X's as stars or dots
+        for m in re.finditer(rf"(?<![^\W_])(?:{start_word})[ -]?[*•●∙·]{{3,8}}[ -]?{e.number}(?!\d)", t, re.I):
+            yield Hit(m.start(), m.end(), e.real[""], e.kind)
 
 
 def _written_like(e, m: re.Match[str]) -> str:  # type: ignore[no-untyped-def]
@@ -181,9 +192,12 @@ def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
     words = "|".join(sorted({_loose(w) for w in bare}, key=len, reverse=True))
     glue = rf"(?P<glue>[وف]?{M}[بكل]?{M})"
     article = rf"(?P<article>[اأ]{M}ل{M} ?|(?<=ل)ل{M}|(?<=ل{chr(0x650)})ل{M})?" if family else "(?P<article>)"
-    ending = "(?:[ةه]|ين|ون)?" if family else ""
+    ending = "(?:[ةه]|ين|ون)?" if family else "(?P<extra>[ةه])?" if e.group == "woman" and not stand.endswith(("ة", "ه", "ا")) else ""
     for m in re.finditer(rf"{LEFT}{glue}{article}(?P<name>{words})(?P<tail>{ending}{M}ا?{M}){RIGHT}", t):
         real, guess = _real(e, "ar")
+        if not family and ending and m.group("extra"):  # "لجينة" for "لجين"
+            yield Hit(m.start() + len(m.group("glue")), m.end(), _real(e, "ar")[0], "person", _real(e, "ar")[1])
+            continue
         glue_text, art, tail = m.group("glue"), m.group("article") or "", m.group("tail")
         kept = "".join(re.findall(rf"[{MARKS}]+$", m.group("name")))  # the vowel at the end belongs to the grammar, not to the name
         tail = kept + tail
@@ -204,6 +218,11 @@ def _arabic_hits(e, t: str):  # type: ignore[no-untyped-def]
         if e.group == "woman" or real in NO_TANWEEN:  # "لعمر", never "لعمرٍ"
             tail = re.sub("[ًٍ]|ا(?=[ً]?$)", "", tail.replace("ٌ", "ُ"))
         yield Hit(m.start() + len(glue_text), m.end(), real + tail, "person", guess)
+    if e.group.startswith("western") and len(stand) >= 5:
+        for m in re.finditer(rf"{LEFT}[وفبلك]?(?P<name>[ء-ي]{{5,}}){RIGHT}", t):
+            name = key(m.group("name"))
+            if name != key(stand) and re.sub(r"(.)\1", r"\1", name) == key(stand):
+                yield Hit(m.start("name"), m.end(), *(lambda r: (r[0], "person", r[1]))(_real(e, "ar")))
     if e.group.startswith("western") and len(stand) >= 6:  # long foreign names lose or change a letter in Arabic
         for m in re.finditer(rf"{LEFT}[وفبلك]?(?P<name>{key(stand)[0]}[ء-ي]{{4,}}){RIGHT}", t.translate(str.maketrans("أإآ", "ااا"))):
             if key(m.group("name")) != key(stand) and _distance(key(m.group("name")), key(stand)) == 1:

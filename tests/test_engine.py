@@ -1,6 +1,7 @@
 """Everything here is invented."""
 import json
 import pathlib
+import time
 
 import pytest
 from score import fixed_wall
@@ -78,6 +79,30 @@ def sent(text: str) -> str:
     ("متى توصل الشحنة يا ذيبانة؟", "متى توصل الشحنة يا فراس؟"),
     ("name,team\nSarah Orvellin,QA\nZorvandi Quell,Ops", "name,team\nLujain Ashcombe,QA\nAvery Thistlewood,Ops"),
     ("Signed, Thomas K. Whitfield", "Signed, Avery X. Ashcombe"),
+    ("The passphrase: correct horse battery staple", "The passphrase: KEYXXXX101"),
+    ("Username is lwilson, pw is Marble-Tuesday-9", "Username is userXXXX101, pw is KEYXXXX102"),
+    ("موقعي: https://maps.app.goo.gl/kF9sT2xLm1", "موقعي: XXXX101 Street"),
+    ("notified it.hamad about it", "notified userXXXX101 about it"),
+    ("العنوان الوطني: 3344 الأمير سلطان", "العنوان الوطني: شارع XXXX101"),
+    ("the server is at 192.168.1.20", "the server is at IPXXXX101"),
+    ("الايبي حقه ١٠٫٢٠٫٣٠٫٤٠", "الايبي حقه IPXXXX101"),
+    ("IPv6: 2001:db8:85a3::8a2e:370:7334", "IPv6: IPXXXX101"),
+    ("Computer name: MUNA-WORKPC", "Computer name: HOSTXXXX101"),
+    ("ping nas.home.arpa and DESKTOP-4KX9QTB", "ping HOSTXXXX101 and HOSTXXXX102"),
+    ("ssh hamad@45.77.120.9", "ssh userXXXX101@IPXXXX102"),
+    ("سنابي sara_x99", "سنابي userXXXX101"),
+    ("Authorization: Basic bm91cmE6cGFzczEyMzQ=", "Authorization: Basic KEYXXXX101"),
+    ('wifi_pass = "najd-Kite-4482"', 'wifi_pass = "KEYXXXX101"'),
+    ("DOB 1991/3/7, height 170", "DOB DATEXXXX101, height 170"),
+    ("Next of kin, Dilnoza, is on her way", "Next of kin, Avery, is on her way"),
+    ("The tenant (Yerlan Seitkali) has not paid", "The tenant (Avery Ashcombe) has not paid"),
+    ("Attendees: Dilnoza, Marat, Sarah", "Attendees: Avery, Quinn, Lujain"),
+    ("its for ahmeds wedding", "its for Firas wedding"),
+    ("patient Kwabena Osei-Bonsu", "patient Avery Ashcombe-Thistlewood"),
+    ("أبغى إجازة بكره\nأخوك دعيج", "أبغى إجازة بكره\nأخوك فراس"),
+    ("الطالبة رغد عبدالله المشيقح", "الطالبة لجين فراس الياسميني"),
+    ("22/4 Lakshmi Nagar, Kochi", "XXXX101 Street, Kochi"),
+    ("بيتي في الملقا، فيلا رقم 88", "بيتي في شارع XXXX101"),
     (r"C:\Users\noura.s\cv.docx", r"C:\Users\userXXXX101\cv.docx"),
 ])
 def test_hides(text, expected):
@@ -91,6 +116,7 @@ def test_hides(text, expected):
     "إيميلي هو الأفضل للتواصل", 'He sent a "password reset" email and "try again" message', "https://shop.test/item?code=SUMMER2026&color=red", "user: postgres", "Hope to meet you soon", "Pick good user names. You can change them", "راتبي 9000 والقسط الشهري 800", "يا شيخ وش السالفة", "الاشتراك السنوي أرخص من الشهري", "use XXX 0000 as a car plate placeholder", "يسكن الناس قرب الأنهار", "What did Neil Armstrong say?", "أحفظه بطريقة آمنة", "حساسية من الفول السوداني", "max_tokens=4096", "وش الرمز البريدي؟\n12345 حق الرياض",
     "I bought a car, model GLE 450, for SAR 210000 in MAR 2024", "order ABC 1234 for car mats", "primary key user_accounts_2024_idx_main", "09:15:23 nginx: restarted", "What is the password policy?\nIt changed in 2026", "The Dean of Science will speak", "راحت فلوسي كلها", "طلعت النتيجة اليوم", "Order account number 12", "ما علي دين لأحد", "أنا محتاج مساعدة في الواجب", "الموعد يوم الأحد الساعة 5", "Our toll-free line is 800 123 4567",
     "Meeting on 14 March 2026 at 5", "عيد الفطر 1 شوال 1447", "2 people on the road", "name,size\nDEBUG,3\nVite,4", "رمز المنتج 48213", "رمز الخصم SAVE2026", "أ ب ج",
+    "listen on 127.0.0.1, mask 255.255.255.0, dns 8.8.8.8", "version 3.12.4.1 is out", "الاصدار 3.12.4.1 من البرنامج", "React-18, node-20 and web-app-2 on Windows 10.0.19045", r"the range \x00-\x7F]", "the host is gone", "GitHub: issues, pull requests", "run as code", "BLAKE3 is fast", "Riyadh, Jeddah, Dammam", "from @media and @property", "قرأت العمر والمبلغ في الجدول",
 ])
 def test_leaves_alone(text):
     assert sent(text) == text
@@ -107,7 +133,8 @@ BENT = [
     ("لـLujain", "لـSarah"), ("tell Firās", "tell Khalid"), ("engineer F. Al-Yasmini", "engineer K. Al-Qahtani"), ("**شارع** **XXXX105**", "**حي النرجس، شارع الندى 12**"),
     ("Dear Mr. al-Yasmini", "Dear Mr. al-Qahtani"), ("born DATE XXXX 108.", "born 14/03/1998."), ("(datexxxx108)", "(14/03/1998)"), ("plate-xxxx-109", "ح د ر 4821"),
     ("لوحة PLATEXXXX١٠٩", "لوحة ح د ر 4821"), ("لمازنٍ", "لعمر"), ("lujain.alyasmini", "sarah.alqahtani"), ("| lujain alyasmini |", "| sarah al-qahtani |"), ("Firass is here", "Khalid is here"),
-    ("الشعاب المرجانية جميلة", "الشعاب المرجانية جميلة"), ("الياسمينيين", "القحطانيين"), ("عزيزتي روينا آشكوم", "عزيزتي إيميلي كارتر"),
+    ("الشعاب المرجانية جميلة", "الشعاب المرجانية جميلة"), ("Street XXXX105", "حي النرجس، شارع الندى 12"), ("XXXX105 شارع", "حي النرجس، شارع الندى 12"), ("إلى الشارع XXXX105", "إلى حي النرجس، شارع الندى 12"),
+    ("XXXX106 Str.", "14 Palm Street, Flat 3"), ("SA**XXXX103**", f"**{IBAN}**"), ("05****101", "0551234567"), ("أهلا لجينة", "أهلا سارة"), ("رووينا آشكومب", "إيميلي كارتر"), ("two * three * 101", "two * three * 101"), ("الياسمينيين", "القحطانيين"), ("عزيزتي روينا آشكوم", "عزيزتي إيميلي كارتر"),
     ("Error code XXX101", "Error code XXX101"), ("Rowan trees", "Rowan trees"), ("بفراسة عالية", "بفراسة عالية"), ("Section 101", "Section 101"), ("Fires are out", "Fires are out"), ("لجنة الفرسان", "لجنة الفرسان"),
 ]
 
@@ -193,6 +220,20 @@ def test_two_numbers_in_words_stay_two():
     text = "zero five five one two three four five six seven, or: one two three four five six seven eight"
     out = wall.hide(text).text
     assert out == "05XXXX101, or: 05XXXX102" and wall.restore(out).text == text
+
+
+def test_computers_round_trip():
+    text = "ssh hamad@45.77.120.9, then \\\\nas-home\\media and DESKTOP-4KX9QTB"
+    wall = Wall()
+    out = wall.hide(text).text
+    assert not any(x in out for x in ("hamad", "45.77", "nas-home", "4KX9QTB")) and wall.restore(out).text == text
+
+
+@pytest.mark.parametrize("text", ["a" * 30000, "XX" * 15000, "AB-" * 10000, "Aa, " * 8000, "Aa: b\n" * 5000, "server is " * 3000, "10." * 10000], ids=str.__len__)
+def test_hostile_text_is_not_slow(text):
+    start = time.perf_counter()
+    Wall().hide(text)
+    assert time.perf_counter() - start < 6
 
 
 def test_every_listed_name_has_a_group():

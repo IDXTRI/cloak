@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_left
 from dataclasses import dataclass
 from functools import cache
 from importlib import resources
@@ -45,7 +46,7 @@ TITLE = words("""الدكتور الدكتوره دكتور دكتوره الا�
     اسمي اسمه اسمها البروفيسور الكابتن د م أ أ.د mr mrs ms miss dr prof professor eng engr sir madam auntie aunty uncle coach captain capt sgt pastor sheikh sheikha""")
 FEMALE_TITLE = words("الدكتوره دكتوره الاستاذه استاذه المهندسه السيده الاخت الشيخه اسمها الموظفه العميله المريضه الطالبه المستاجره ام بنت mrs ms miss")
 ROLE = words("""عمتك عمتي عمته عمتها خالتك خالته خالتها عمك عمه عمها خالك خاله خالها اخوك اخوه اخوها اختك اخته اختها ولدك ولده ولدها بنتك بنته بنتها ابنك ابنها جارك جاركم صديقك صاحبك صاحبي صاحبتي زوجتك زوجك زميلك مديرك امك ابوك ربيعي خويي السباك الكهربائي النجار الحلاق الطباخ المدرب المدربه الخياط الخياطه البواب الميكانيكي الدهان الحداد المزارع الخباز الجزار الصيدلي المربيه الطباخه الكوافيره المصور المصوره المترجم المترجمه
-    السمسار الوسيط البائع البائعه المالك المالكه الكاشير الجار الجاره جاري جارتي جارنا جارتنا سباك كهربائي نجار mom mum dad mother father brother sister wife husband son daughter fiance fiancee landlady plumber
+    معك معكم معاك معاكم السمسار الوسيط البائع البائعه المالك المالكه الكاشير الجار الجاره جاري جارتي جارنا جارتنا سباك كهربائي نجار mom mum dad mother father brother sister wife husband son daughter fiance fiancee landlady plumber
     electrician driver nanny tutor dentist accountant lawyer العم العمه الموظف الموظفه العميل العميله المريض المريضه المستاجر المستاجره الطالب الطالبه المدير المديره المدعو المدعوه المؤجر
     جدي جدتي السواق الشغاله الخادمه خطيبي خطيبتي حماتي عمي مرت roommate boss neighbour neighbor landlord nephew niece uncle aunt cousin
     اخو اخت زوج زوجه ابنه ولد خال خاله عم عمه صديق صديقه زميل زميله الحارس المعلم المعلمه المحاسب المحاسبه الممرض الممرضه السكرتيره المشرف
@@ -59,8 +60,8 @@ TITLE_BEFORE_NAME = words("السيد السيده باسم الشيخ الشر�
 LOWER_WORDS = words("""said rehab lama nada martin salem rose grace faith dean dale grant drew frank jack robin tiffany mercy cherry dawn
     crystal amber heather hazel misty penny sandy sunny rocky buddy basil angel lance miles chase chance pierce wade norm gene duke earl carol
     marina gloria florence sage iris jade pearl opal melody harmony destiny trinity autumn stuart clay reed cliff glen heath forest woody
-    dusty randy rusty chuck skip buck hans pascal julia ruby swift kotlin perl anand prakash asha maya usha varun""")  # only a name with a capital letter
-JOIN = words("بن بنت ابن آل ابو ابي بو ولد ديلا دي دا دو فان فون bin bint ibn abu al el de dela del la van von der da dos san st")
+    dusty randy rusty chuck skip buck hans pascal julia ruby swift kotlin perl anand prakash asha maya usha varun clementine felicity constance elif magnus theo rubel gill valencia burton""")  # only a name with a capital letter
+JOIN = words("بن بنت ابن آل ابو ابي بو ولد ديلا دي دا دو فان فون bin bint ibn abu al el de dela del la van von der da dos san st ul ur")
 # "علي" is a name, and also "on me". After these words it is the second.
 ON_ME = words("""يدق دق دقت دقوا تدق دقي يكلم رن يرن احول حول حولت يحول رد ردت ردوا يرد ترد سلم اتصل دخل طلع زعل يجب لازم واجب صعب سهل حرام غصب يطلع تطلع مر حسبت انخصم خصم خصموا يخصم ينطبق تنطبق انطبق ينقص نزل نزلت ضاع يبان واضح سجلوا تاخر
     تاخرت اقترح اقترحت طلب عرض اشر قل قال وفر يوفر عندي لي ضحك كذب عتب يعز تعز وصلني حق دين باقي ما لا ليس اللي الذي التي فرض يطلب صار ارد يصرف""")
@@ -69,10 +70,11 @@ ON_ME_BEFORE = words("""الله دين ديون ان اني انه قسط اق�
 TELL = words("tell ask told asked met thank remind invite message text ping dm call email")  # then a capital: probably somebody
 HAND = words("send give forward hand show reply talk speak report sent gave forwarded handed spoke wrote write")  # "... it to X"
 GREET = words("hi hey hello dear tell ask thanks thank told met")
-SAID = words("said says asked told replied agreed thinks wants wrote called")
+SAID = words("said says asked told replied agreed thinks wants wrote called signed resigned texted emailed phoned insisted refused promised forgot complained apologised apologized")
 CALL_AR = words("""كلم كلمت كلمي كلمني كلمنا كلمتني دق دقيت اتصلت اتصلي اسال اسالي اسالوا عط عطي اعطي اعطت عطيت اهدي خبر خبري خبرت بلغ بلغي بلغت شفت شكرت قابلت راسلت راسلي ارسلي
     عطوا سلموا سلمي ذكر ذكري عزمت عزمنا زرنا زرت""")  # after these, a name that is also a word is taken as a name
-SAID_AR = words("يقول تقول قال قالت يبي تبي يبغى تبغى راح راحت جا جات جت جاء جاءت اتصل اتصلت ارسل ارسلت طلب طلبت سال سالت رد ردت كلمني كلمتني وافق وافقت سافر سافرت تخرج تخرجت يحتاج تحتاج")
+SAID_AR = words("يقول تقول قال قالت يبي تبي يبغى تبغى راح راحت جا جات جت جاء جاءت اتصل اتصلت ارسل ارسلت طلب طلبت سال سالت رد ردت كلمني كلمتني وافق وافقت سافر سافرت تخرج تخرجت يحتاج تحتاج غاب غابت حضر حضرت داوم داومت وصل وصلت تعب تعبت مرض مرضت نسي نسيت كتب كتبت دفع دفعت استلم استلمت وقع وقعت")
+KINSHIP = words("mother father mom mum dad husband wife son daughter brother sister cousin nephew niece uncle aunt friend colleague boss manager neighbour neighbor roommate teacher tutor doctor driver nanny baby fiance fiancee")
 SPEAKS = words("said says asked asks told tells called calls wants needs wrote sent replied joined left thinks agreed will is was has")
 PLACE_BEFORE = words("""النبي الرسول سيدنا الملك الملكه الامير الاميره الامام جامعه بجامعه مستشفى بمستشفى مطار بمطار مدرسه مسجد جامع شركه بنك مصرف مؤسسه مدينه
     محل مطعم حديقه ميدان ملعب نادي معرض برج king queen prince princess saint lake mount port san fort university ibn""")
@@ -92,7 +94,7 @@ Crystal Palace|Florence Nightingale|Rosa Parks|Sam Altman|Mark Zuckerberg|Satya 
 Linus Torvalds|Guido van Rossum|Grace Hopper|Stephen Hawking|Michael Jackson|محمد بن سلمان|كريستيانو رونالدو|ليونيل ميسي|تركي آل الشيخ|نزار قباني|أم كلثوم|محمد عبده|ألبرت أينشتاين
 Mahatma Gandhi|Leonardo da Vinci|Naguib Mahfouz|Khalil Gibran|Kahlil Gibran|Ibn Battuta|Ibn Khaldun|Omar Khayyam|Agatha Christie""".replace("\n", "|").split("|"))
 
-NOT_NAMES = words("""المقدم المقدمه الاشتراك القسط السنوي الاسبوعي اليومي وجود بوجود روي روى رايت سكوت بقول اذا نسبا رضاعا شيخنا دليل بني لي له لك لنا به بي سعاده رييس رييسه بريدي ايميلي بارك هاني aws i the a an it he she we you they this that my your our his her their is are was am be not no yes ok please thanks thank regards
+NOT_NAMES = words("""reems رييس بعدي بعيده العمر المقبل مبلغ بمبلغ قيمه بقيمه بتاريخ بخصوص بشان المقدم المقدمه الاشتراك القسط السنوي الاسبوعي اليومي وجود بوجود روي روى رايت سكوت بقول اذا نسبا رضاعا شيخنا دليل بني لي له لك لنا به بي سعاده رييس رييسه بريدي ايميلي بارك هاني aws i the a an it he she we you they this that my your our his her their is are was am be not no yes ok please thanks thank regards
     best kind warm sincerely yours dear hi hello hey sir madam team all everyone hiring customer support manager hr admin service sales
     registrar dean professor editor recruiter landlord neighbour neighbor resident residents passenger sirs both everybody colleague colleagues
     monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november
@@ -121,7 +123,7 @@ NOT_NAMES = words("""المقدم المقدمه الاشتراك القسط ا�
     رقم رقمه رقمها رقمي جوال جواله جوالها هاتف بريد عنوان هويه اقامه والله يعني طيب شكرا مرحبا اهلا سلام السلام عليكم صباح مساء""")
 
 WORD = re.compile(
-    r"عبد ال[ء-ي]+|(?:نور|صلاح|علاء|عز|سيف|شمس|بهاء|جمال|حسام|محي|تقي|ضياء|عماد|فخر|كمال|خير|شهاب|ناصر) الدين|(?:رفيق|نور|سيف|شمس|عز|شفيق|نظر|فخر|رشيد) الإسلام|ضيف الله|[ء-ي]+"
+    r"عبد ال[ء-ي]+|(?:نور|صلاح|علاء|عز|سيف|شمس|بهاء|بدر|زين|نصر|تاج|حميد|قمر|جلال|برهان|رياض|جمال|حسام|محي|تقي|ضياء|عماد|فخر|كمال|خير|شهاب|ناصر) الدين|(?:رفيق|نور|سيف|شمس|عز|شفيق|نظر|فخر|رشيد) الإسلام|(?:ضيف|غرم|يعن|عطا|جاد|عبيد|شفيع|عطية|هبة) الله|[ء-ي]+"
     r"|\b[Aa]bd(?:[aeu]l)?[ -](?:[AaEe]l[ -]?)?[A-Z][a-z]+|\b(?:[AaEe]l|AL|EL)[ -][A-Z][A-Za-z]+"
     r"|\b(?:O|D)'[A-Z][a-z]+|\b[A-Z][a-z]{1,5}-[a-z]{2,5}\b|[A-Za-zÀ-ÖØ-öø-ɏ]+"
 )
@@ -196,6 +198,12 @@ def _split(text: str) -> list[Word]:
                     break
         if entry is None and arabic and raw.endswith((" الدين", " الإسلام", " الله")):
             entry = Known(10**6 + crc32(key(raw).encode()), "man", False, raw, "")  # "نور الدين", "رفيق الإسلام"
+        if entry is None and not arabic and len(raw) > 4 and raw.endswith("s") and key(raw) not in NOT_NAMES and raw[:-1].lower() not in LOWER_WORDS:
+            hit = known.get(key(raw[:-1]))  # "ahmeds wedding gift"
+            if hit and hit.group in {"woman", "man"} and not hit.everyday:
+                entry = hit
+        if entry and not arabic and raw.isupper() and text[end : end + 1].isdigit():
+            entry = None  # BLAKE3
         near = bool(found) and GAP.fullmatch(text[last:start]) is not None
         found.append(Word(start + glued, end, raw[glued:], key(raw[glued:]), arabic, entry, near and not glued, glued))
         last = end
@@ -216,6 +224,15 @@ TO_DO = re.compile(r" to (?:send|check|book|call|write|review|update|fix|rotate|
 THEIR_NUMBER = re.compile(r"[ ،,:(-]{0,3}(?:رقمه|رقمها|جواله|جوالها|هاتفه|هاتفها|واتسابه)(?![ء-ي])")
 WHERE_ARE_YOU = re.compile(r"[ ،,]{1,2}(?:وينك|وينج|فينك|كيفك|كيف حالك|شلونك|شخبارك|وش اخبارك|ردي|رد علي|ردي علي|تعال|تعالي|اتصلي|كلميني|كلمني|جاوبي|لو سمحتي|لو سمحت|ارسلي|ارسل لي|ترى|صباح الخير|مساء الخير|حبيبتي|حبيبي)(?![ء-ي])")
 MONTHLY = re.compile(r"(?:السنوي|سعر|[اإ]شتراك|قسط|دخل|راتب|[إا]يجار|تقرير|مبلغ|رسوم|دفع|هدف|اجتماع|فاتور[ةه]|معدل|بدل|سنوي)[ء-ي]*(?: [ء-ي]+){0,3} *$")
+KIN = (r"(?:mother|father|mom|mum|dad|parents|husband|wife|son|daughter|brother|sister|kids?|children|family|birthday|wedding|passport|visa|iqama|salary|leave|contract|phone|number|mobile|laptop|email|address|house|flat|car|manager|boss"
+       r"|surgery|appointment|results?|cv|resume|shift|desk|application|interview|funeral|condition|medication|dose|baby|teacher|landlord)")
+UNLISTED = re.compile(  # places where an English sentence can only hold a person
+    r"(?:(?i:\bnext of kin|\bemergency contact|\b(?:book(?:ed|ing)|reserv(?:ed|ation)|register(?:ed)?|table|appointment|policy|account|lease|tickets?) (?:is |are |was |made )?under(?: the name(?: of)?)?|\bin the name of|\bunder the name(?: of)?|\bon behalf of)(?: is|:|,)? ?"
+    r"|(?i:\b(?:my|our|his|her|their|your) (?:\w+ )?(?:mother|father|husband|wife|son|daughter|brother|sister|cousin|nephew|niece|uncle|aunt|friend|colleague|neighbou?r|manager|boss|supervisor|assistant|landlord|landlady|roommate|flatmate|tenant|nanny|driver|maid|tutor|teacher|student|client|patient|partner|fianc[eé]e?)),? )(?P<name>[A-Z][a-zà-ÿ]{2,})(?![\w-])"
+    rf"|(?<![.!?] )(?<!^)\b(?P<owner>[A-Z][a-zà-ÿ]{{3,}})(?=['’]s (?:\w+ )?{KIN}\b)"
+    r"|(?i:\b(?:tenant|landlord|landlady|manager|supervisor|driver|patient|client|customer|colleague|neighbou?r|teacher|doctor|nurse|employee|student|contractor|owner|boss|assistant|agent|guest|candidate|applicant)) \((?P<inside>[A-Z][a-zà-ÿ]{2,})(?= [A-Z][a-zà-ÿ]+\)|\))"
+    r"|\b(?P<aged>[A-Z][a-zà-ÿ]{2,})(?=,? \(?(?:aged? \d|\d{1,2}[- ]years?[- ]old|\d{1,2} ?y/?o\b))"
+)
 INITIAL = re.compile(r"(?<![\w.])[A-Z]\. ?(?=[A-Z][a-z]{2})([A-Z][a-z]+)")
 
 
@@ -276,6 +293,19 @@ def _tables(text: str, ws: list[Word]) -> None:
                         if (w.known or _unknown_ok(w) or (w.arabic and k)) and (w.key not in NOT_NAMES or k):
                             w.name, w.joined = True, k > 0
             break
+
+
+SPEAKER = re.compile(r"(?m)^[ \t]*(?:\[?[\d/.,: -]{4,22}(?: ?[ap]m| ?[صم])?\]?[ -]*)?(?P<who>[^\W\d_]+(?: [^\W\d_]+){0,2})[ \t]?:(?=\s)")
+
+
+def _chat(text: str, ws: list[Word], off: list[bool]) -> None:
+    """Two or more lines that begin "X: ...", one of them with a sure name: the others are people as well."""
+    starts = [w.start for w in ws]
+    turns = [list(range(bisect_left(starts, m.start("who")), bisect_left(starts, m.end("who")))) for m in SPEAKER.finditer(text)]
+    if len(turns) > 1 and any(turn and ws[turn[0]].name for turn in turns):
+        for turn in turns:
+            if turn and ws[turn[0]].known and not off[turn[0]] and ws[turn[0]].key not in NOT_NAMES:
+                ws[turn[0]].name = True
 
 
 def _in_an_email(text: str, ws: list[Word]) -> None:
@@ -369,7 +399,8 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
             w.name = w.key not in NOT_NAMES and not text[max(0, w.start - 8) : w.start].rstrip().endswith((".", "!", "?", ":"))
         elif not w.known and _unknown_ok(w):
             bare_letter = len(before) == 1 and "." not in text[w.start - 2 : w.start]  # "م" alone is not a title, "م." is
-            if (before in TITLE and not bare_letter) or (before in OPEN_LATIN and not w.arabic) or w.key in seen:
+            surname = before == key("السيد") and i > 1 and ws[i - 1].near and ws[i - 2].name  # "Adel Mahmoud Al-Sayed, ..."
+            if (before in TITLE and not bare_letter and not surname) or (before in OPEN_LATIN and not w.arabic) or w.key in seen:
                 w.name = True
             elif not w.arabic and w.text[1:].islower() and ((before in TELL and w.near) or after in SAID or (before == "to" and w.near and any(p.key in HAND for p in ws[max(0, i - 5) : i]))):
                 w.name = True
@@ -390,6 +421,14 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
         for w in ws:
             if w.start == m.start(1) and _unknown_ok(w):
                 w.name = True
+    spots = {m.start(g) for m in UNLISTED.finditer(text) for g in ("name", "owner", "aged", "inside") if m.group(g)}
+    for w in ws:
+        if w.start in spots and not w.name and (w.known or _unknown_ok(w)) and w.key not in NOT_NAMES:
+            w.name = True
+    for i, w in enumerate(ws):  # "my son yousif has a fever"
+        if i > 1 and w.near and ws[i - 1].near and not w.arabic and not w.title_case and w.known and w.known.group in {"woman", "man"} and len(w.key) > 3 and w.key not in LOWER_WORDS | NOT_NAMES:
+            w.name = w.name or (ws[i - 1].key in KINSHIP and ws[i - 2].key in {"my", "our", "his", "her", "their", "your"})
+    _chat(text, ws, off)
     if any(w.name for w in ws):
         for i, w in enumerate(ws):  # "رنيم (testing)" in a list of people
             if w.known and w.known.group in {"woman", "man"} and not w.name and not off[i] and w.key not in NOT_NAMES and re.match(r" ?\([^()\n]{1,30}\)", text[w.end : w.end + 34]):
@@ -400,10 +439,17 @@ def find_names(text: str, seen: frozenset[str] = frozenset()) -> list[Part]:
     for a, b in zip(ws, ws[1:], strict=False):  # "Jun-ho Park"
         if "-" in a.text and not a.arabic and not a.known and b.near and b.known and b.title_case and _unknown_ok(a):
             a.name = b.name = b.joined = True
+    for m in OWN_SIGN.finditer(text):  # "اخوك X" alone on the last line
+        inside = [w for w in ws if m.start("who") <= w.start - w.glued and w.end <= m.end("who")]
+        if inside and all(w.key not in NOT_NAMES for w in inside):
+            for k, w in enumerate(inside):
+                w.name, w.joined = True, k > 0
     _in_an_email(text, ws)
     _tables(text, ws)
     _introductions(text, ws)
     _spread(text, ws, off)
+    if _lists(text, ws, off):
+        _spread(text, ws, off)
     return _with_initials(text, _parts(ws))
 
 
@@ -454,6 +500,9 @@ INTRODUCED = re.compile(
 SIGNED = re.compile(r"(?i)(?:regards|sincerely|thanks|thank you|cheers|best|yours|faithfully|تحياتي|التحيه|التحية|شكرا|تقديري|الاحترام|المخلص|المخلصه)(?:[,،.!]?\s*\n+\s*|, (?=[A-Z][a-z]+ [A-Z]))")
 
 
+SIGNED_BESIDE = re.compile(r"(?:تحياتي|تحياتنا|شكرا|شكرًا|مع التحي[ةه]|مع الشكر|تقديري|المخلص[ةه]?|أخوكم|اخوكم|أختكم|اختكم|محبكم|ابنكم)[ ،,:.-]{1,3}(?:أخوك[م]?|أختك[م]?|اخوك[م]?|اختك[م]?)? ?(?=[ء-ي]+(?: [ء-ي]+){0,2}\s*(?:\n|$))")
+
+
 _AR_WHO = r"(?:موظف|عميل|مريض|طالب|مستأجر|مستاجر|مستفيد|مستلم|مرسل|سائق|مندوب|محامي|مراجع|متقدم|مرشح|ضيف|راكب|مؤجر|مدير|معلم|كفيل|عامل|والد|ممرض|طبيب|مشترك|مالك|بائع|مشتري|شاهد|متدرب|مشرف)[ةه]?"
 LABEL = re.compile(  # the start of a field that holds a person: "Patient: ...", "customer": "..."
     r"(?im)(?:(?<![\w-])(?:full[ _]?name|(?:first|last|sur|family|customer|client|patient|employee|student|guest|contact|user|account|card ?holder)[ _]?name|customer|client|patient|tenant|landlord"
@@ -466,6 +515,10 @@ LABEL = re.compile(  # the start of a field that holds a person: "Patient: ...",
 
 def _introductions(text: str, ws: list[Word]) -> None:
     """After "my name is", in a chat log or under "Regards", take up to four words even if none is on the list."""
+    for m in SIGNED_BESIDE.finditer(text):
+        for w in ws:
+            if m.end() <= w.start - w.glued + 0 <= m.end() + 1 and w.known and w.key not in NOT_NAMES:
+                w.name = True
     for pattern, loose in ((INTRODUCED, True), (SIGNED, False), (LABEL, False)):
         for m in pattern.finditer(text):
             capital_only = not loose or m.group().strip().lower() in {"this is", "i am", "i'm", "named", "name:"}
@@ -493,6 +546,33 @@ def _introductions(text: str, ws: list[Word]) -> None:
                 taken += 1
 
 
+OWN_SIGN = re.compile(r"(?m)(?:^|[.،,!] ?)(?:[أا]خوك|[أا]ختك|[أا]خوكم|[أا]ختكم|ابنك|ابنكم|ابنتكم|زميلكم|زميلتكم|جاركم|محبك|محبكم|طالبكم|طالبتكم)[ :،]{1,2}(?P<who>[ء-ي]{3,}(?: [ء-ي]{3,}){0,2})[ .]*\Z")
+LIST_LABEL = re.compile(r"(?im)\b(?:attendees|participants|guests|members|passengers|invited|present|absent|names|cc|team)\s?:\s?$")
+LIST = re.compile(r"(?<![^\W_])[^\W\d_]{1,30}+(?:[ '’-][^\W\d_]{1,30}+){0,2}(?:\s?[,،]\s?(?:and |و)?[^\W\d_]{1,30}+(?:[ '’-][^\W\d_]{1,30}+){0,2}){2,}")
+
+
+def _lists(text: str, ws: list[Word], off: list[bool]) -> bool:
+    """ "Dilnoza, Marat, Aigerim": in a list of three or more, the names speak for the rest."""
+    found = False
+    starts = [w.start for w in ws]
+    for m in LIST.finditer(text):
+        labelled = LIST_LABEL.search(text[max(0, m.start() - 30) : m.start()]) is not None
+        items, at = [], m.start()
+        for part in re.split(r"[,،]", m.group()):
+            items.append(list(range(bisect_left(starts, at), bisect_left(starts, at + len(part)))))
+            at += len(part) + 1
+        sure = sum(any(ws[i].name for i in item) for item in items)
+        if not sure or (sure * 2 < len(items) and not labelled):
+            continue
+        for item in items:
+            if not item or len(item) > 2 or any(ws[i].name or off[i] for i in item):
+                continue
+            first = ws[item[0]]
+            if first.title_case and first.key not in NOT_NAMES and (first.known if first.arabic else first.known or _unknown_ok(first) and first.text[1:].islower()) and (len(item) == 1 or labelled):
+                first.name = found = True
+    return found
+
+
 def _spread(text: str, ws: list[Word], off: list[bool]) -> None:
     """Let one sure name vouch for its neighbours."""
     for _ in range(3):
@@ -500,6 +580,8 @@ def _spread(text: str, ws: list[Word], off: list[bool]) -> None:
             if not w.name:
                 continue
             j = i + 1
+            if j < len(ws) and not w.arabic and not ws[j].arabic and not ws[j].name and text[w.end : ws[j].start] == "-" and w.title_case and re.match(r"[A-Z][a-z]", ws[j].text) and ws[j].key not in NOT_NAMES:
+                ws[j].name = ws[j].joined = True  # "Osei-Bonsu"
             if j < len(ws) and ws[j].near and ws[j].key in JOIN and j + 1 < len(ws) and ws[j + 1].near:
                 if ws[j + 1].known or _unknown_ok(ws[j + 1]) or ws[j + 1].key in JOIN:
                     ws[j].name = ws[j].joined = True
@@ -513,6 +595,8 @@ def _spread(text: str, ws: list[Word], off: list[bool]) -> None:
                     n.name = n.joined = True
                 elif same_script and n.arabic and n.text.startswith("ال") and n.key not in NOT_NAMES and _labelled(text, ws, i):
                     n.name = n.joined = True  # "Landlord: Abdulmohsen Alrajeh". In running text this would be an ordinary noun.
+                elif same_script and n.arabic and w.joined and n.text.startswith("ال") and len(n.key) > 4 and n.key not in NOT_NAMES | ROLE | TITLE | PLACE_AFTER and not n.text.endswith(("ة", "ه", "ات", "ين", "ون", "ان")):
+                    n.name = n.joined = True  # a third word with "Al" after two names is nearly always the family
                 elif same_script and not n.arabic and w.title_case and _unknown_ok(n) and len(n.text) > 1:
                     n.name = n.joined = True
             elif j < len(ws) and ws[j].near and ws[j].name:

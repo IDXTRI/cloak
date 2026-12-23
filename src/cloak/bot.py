@@ -10,7 +10,7 @@ import re
 from .standins import POOLS
 from .text import is_arabic
 
-CODE = re.compile(r"(?:\+9665|05|[A-Z\d]|SA|KEY|DATE|PLATE|mail|user|شارع )?XXXX\d{3}(?:@example\.com| Street)?")
+CODE = re.compile(r"(?:\+9665|05|[A-Z\d]|SA|KEY|DATE|PLATE|HOST|IP|mail|user|شارع )?XXXX\d{3}(?:@example\.com| Street)?")
 
 
 def people(text: str) -> list[tuple[str, str]]:
@@ -54,7 +54,7 @@ def _sender_first(text: str) -> list[tuple[str, str]]:
 
 
 def codes(text: str) -> dict[str, str]:
-    kinds = {"phone": r"^(?:\+9665|05)", "iban": "^SA", "email": "^mail", "secret": "^KEY", "address": "شارع|Street", "birth": "^DATE", "plate": "^PLATE", "id": r"^[A-Z\d]XXXX"}
+    kinds = {"phone": r"^(?:\+9665|05)", "iban": "^SA", "email": "^mail", "secret": "^KEY", "address": "شارع|Street", "birth": "^DATE", "plate": "^PLATE", "ip": "^IP", "host": "^HOST", "user": "^user", "id": r"^[A-Z\d]XXXX"}
     found: dict[str, str] = {}
     for m in CODE.finditer(text):
         kind = next((k for k, p in kinds.items() if re.search(p, m.group())), "other")
@@ -119,7 +119,7 @@ def _facts(sent: str, arabic: bool) -> list[tuple[str, str]]:
     who, c = people(sent), codes(sent)
     names = "، ".join(p[0] for p in who) if arabic else ", ".join(p[1] for p in who)
     labels = [("الأشخاص", "People", names)] if who else []
-    for kind, ar, en in (("phone", "الجوال", "Phone"), ("email", "البريد", "Email"), ("id", "رقم الهوية", "ID"), ("birth", "تاريخ الميلاد", "Date of birth"), ("plate", "لوحة السيارة", "Car plate"), ("iban", "الآيبان", "IBAN"), ("address", "العنوان", "Address"), ("secret", "كلمة سر", "Secret")):
+    for kind, ar, en in (("phone", "الجوال", "Phone"), ("email", "البريد", "Email"), ("id", "رقم الهوية", "ID"), ("birth", "تاريخ الميلاد", "Date of birth"), ("plate", "لوحة السيارة", "Car plate"), ("iban", "الآيبان", "IBAN"), ("address", "العنوان", "Address"), ("host", "الجهاز", "Computer"), ("ip", "عنوان الشبكة", "Network address"), ("user", "اسم المستخدم", "User name"), ("secret", "كلمة سر", "Secret")):
         if kind in c:
             labels.append((ar, en, _spaced(c[kind]).strip() if kind in ("phone", "iban") else c[kind]))
     return [(ar if arabic else en, value) for ar, en, value in labels]

@@ -1,4 +1,4 @@
-"""Score the engine. Usage: python bench/score.py [practice|practice2|heldout|heldout2|heldout3|heldout4] [--show] [--json]
+"""Score the engine. Usage: python bench/score.py [practice|practice2|heldout|heldout2|...|heldout7] [--show] [--json]
 
 --show prints the misses. Never use it on a sealed set before the engine is frozen.
 """
@@ -31,7 +31,8 @@ def strip_tags(marked: str) -> tuple[str, list[tuple[str, int, int]]]:
     return text + marked[last:], gold
 
 
-KINDS = ["person", "phone", "national_id", "iban", "card", "email", "address", "secret", "birthdate", "plate"]
+KINDS = ["person", "phone", "national_id", "iban", "card", "email", "address", "secret", "birthdate", "plate", "ip", "host", "username"]
+NEW = {"ip", "host", "username"}  # tagged from the seventh set on; the line "without" leaves them out, to compare with older scores
 
 
 def grade(text: str, a: int, b: int, hidden: list[tuple[int, int]]) -> str:
@@ -84,6 +85,9 @@ def detection(name: str, show: bool) -> dict:
             continue  # the first sets have no birth dates or plates
         print(f"{kind:12}{c['items']:6}{c['hidden']:8}{c['partly']:8}{c['missed']:8}{c['alarms']:14}")
     print(f"{'all':12}{total['items']:6}{total['hidden']:8}{total['partly']:8}{total['missed']:8}{total['alarms']:14}")
+    if any(count.get(k, {}).get("items") for k in NEW):
+        old = sum((c for k, c in count.items() if k not in NEW), collections.Counter())
+        print(f"{'without*':12}{old['items']:6}{old['hidden']:8}{old['partly']:8}{old['missed']:8}{old['alarms']:14}   {100 * old['hidden'] / old['items']:.1f}%   (*without ip, host and username)")
     print(f"not fully hidden, but the page asks about them: {total['asked']}")
     print(f"fully hidden: {100 * total['hidden'] / total['items']:.1f}%")
     print(f"texts with nothing private: {clean['texts']}, of which something was hidden in {clean['touched']}")

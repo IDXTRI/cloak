@@ -37,6 +37,6 @@ POOLS = {"woman": WOMEN, "man": MEN, "family": FAMILIES, "western-first": WESTER
 # The X's make sure that no stand-in is ever somebody's real number.
 SHAPES = {
     "phone": "05XXXX{n}", "national_id": "{lead}XXXX{n}", "iban": "SAXXXX{n}", "card": "4XXXX{n}", "email": "mailXXXX{n}@example.com",
-    "address-ar": "شارع XXXX{n}", "address-en": "XXXX{n} Street", "secret": "KEYXXXX{n}", "username": "userXXXX{n}", "birthdate": "DATEXXXX{n}", "plate": "PLATEXXXX{n}", "person": "XXXX{n}",
+    "address-ar": "شارع XXXX{n}", "address-en": "XXXX{n} Street", "secret": "KEYXXXX{n}", "username": "userXXXX{n}", "ip": "IPXXXX{n}", "host": "HOSTXXXX{n}", "birthdate": "DATEXXXX{n}", "plate": "PLATEXXXX{n}", "person": "XXXX{n}",
     "other": "XXXX{n}",
 }

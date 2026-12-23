@@ -14,6 +14,8 @@ CASES = {
     "practice": normal, "practice-x5": normal * 5, "digits": "1 " * 20000, "dashes": "1-" * 20000, "one-word": "a" * 40000, "capitals": "Aa " * 13000,
     "district": "حي " * 13000, "streets": "5 Aa Bb Cc Dd " * 3000, "at-signs": "a.@" * 13000, "x": "XX" * 15000, "thanks": "thanks\n\n" * 4000,
     "names": "Sarah محمد " * 3000, "equals": "token=" * 6000,
+    "dots": "10." * 13000, "colons": "a1:" * 13000, "hyphens": "AB-" * 13000, "handles": "@a.b_" * 8000, "backslashes": "\\\\ab" * 8000, "commas": "Aa, " * 10000, "lines": "Aa: b\n" * 6000,
+    "hosts": "server is " * 4000, "brackets": "tenant (Aa " * 3500,
 }
 if len(sys.argv) < 2:
     print(*CASES)
