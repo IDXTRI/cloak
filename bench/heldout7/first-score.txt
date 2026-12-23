@@ -1,0 +1,27 @@
+
+heldout7: 140 texts
+type         items  hidden  partly  missed  false alarms
+person         118     108       4       6             5
+phone           29      29       0       0             0
+national_id     19      19       0       0             0
+iban            13      13       0       0             0
+card             8       8       0       0             0
+email           21      21       0       0             0
+address         33      32       1       0             0
+secret          28      26       0       2             0
+birthdate       15      13       0       2             0
+plate           12      12       0       0             0
+ip              19      19       0       0             2
+host            17      15       1       1             1
+username        15      11       0       4             0
+all            347     326       6      15             8
+without*       296     281       5      10             5   94.9%   (*without ip, host and username)
+not fully hidden, but the page asks about them: 3
+fully hidden: 93.9%
+texts with nothing private: 32, of which something was hidden in 3
+unchanged stand-ins restored to exactly the original text: 140 of 140
+
+heldout7: chatbot answers restored exactly as expected
+  exact    15 of 15   (if capitals do not matter: 15)
+  changed  58 of 60   (if capitals do not matter: 58)
+  none     15 of 15   (if capitals do not matter: 15)
